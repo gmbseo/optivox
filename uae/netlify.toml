@@ -1,0 +1,71 @@
+# Second Netlify site for https://optivox.io.
+# In the Netlify UI, set this site's base directory to `uae` so this file is
+# the one that builds. Do not point the existing optivox.co.il site here.
+# The Israel site keeps the repo-root netlify.toml and `npm run build`.
+
+[build]
+command = "cd .. && npm ci && npm run build:uae"
+publish = "dist"
+
+[build.environment]
+NODE_VERSION = "24"
+UAE_SITE_URL = "https://optivox.io"
+
+# PUBLIC_MAKE_WEBHOOK_URL is set in the Netlify UI, not in this file.
+# Use the same webhook as optivox.co.il. UAE leads include "market": "uae".
+
+[[redirects]]
+from = "https://www.optivox.io/*"
+to = "https://optivox.io/:splat"
+status = 301
+force = true
+
+# The old mirror sometimes exposed /en/ URLs. This site is English at the root.
+[[redirects]]
+from = "/en/"
+to = "/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/en/*"
+to = "/:splat"
+status = 301
+force = true
+
+[[redirects]]
+from = "/audit/"
+to = "/contact/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/audit/thanks/"
+to = "/contact/thanks/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/services/"
+to = "/#services"
+status = 301
+force = true
+
+[[redirects]]
+from = "/sitemap.xml"
+to = "/sitemap-index.xml"
+status = 301
+force = true
+
+# Keep ?service= from becoming a second indexable contact URL.
+[[redirects]]
+from = "/contact/"
+to = "/contact/#service=:service"
+status = 301
+force = true
+query = {service = ":service"}
+
+[[headers]]
+for = "/_astro/*"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"

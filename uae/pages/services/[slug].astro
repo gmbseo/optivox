@@ -1,0 +1,11 @@
+---
+import type { GetStaticPaths } from "astro";
+import { services, type ServiceSlug } from "../../content/services";
+import ServicePage from "../../views/ServicePage.astro";
+
+export const getStaticPaths = (() => services.map((service) => ({ params: { slug: service.slug } }))) satisfies GetStaticPaths;
+
+const slug = Astro.params.slug as ServiceSlug;
+---
+
+<ServicePage slug={slug} />

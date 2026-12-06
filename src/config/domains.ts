@@ -4,8 +4,10 @@ export function israelOrigin(): string {
 }
 
 /**
- * International mirror. Netlify serves the English pages here at `/`.
- * Canonical, hreflang, sitemap and schema URLs stay on the Israel host.
+ * optivox.io host. The Israel build does not use this for canonicals.
+ * The UAE site is a separate Astro build (`astro.config.uae.mjs`).
+ * Root `netlify.toml` still rewrites this host only while the domain
+ * is attached to the Israel Netlify site.
  */
 export function intlOrigin(): string {
   return stripSlash(process.env.INTL_SITE_URL ?? "https://optivox.io");

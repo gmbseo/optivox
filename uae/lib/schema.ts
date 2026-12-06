@@ -1,0 +1,131 @@
+import { brandName, israelSiteUrl, logoPath, ogImagePath, uaeOrigin, uaeUrl } from "./site";
+
+type Json = Record<string, unknown>;
+
+const areaServed: Json[] = [
+  {
+    "@type": "City",
+    name: "Dubai",
+    containedInPlace: { "@type": "Country", name: "United Arab Emirates" },
+  },
+  {
+    "@type": "City",
+    name: "Abu Dhabi",
+    containedInPlace: { "@type": "Country", name: "United Arab Emirates" },
+  },
+  { "@type": "Country", name: "United Arab Emirates" },
+];
+
+function abs(path: string): string {
+  return new URL(path, `${uaeOrigin()}/`).toString();
+}
+
+export function organizationId(): string {
+  return `${uaeOrigin()}/#organization`;
+}
+
+export function websiteId(): string {
+  return `${uaeOrigin()}/#website`;
+}
+
+/**
+ * Same brand as optivox.co.il, described for the UAE market.
+ * No street address, phone, email, or LocalBusiness — there is no UAE office.
+ */
+export function organizationNode(): Json {
+  return {
+    "@type": ["Organization", "ProfessionalService"],
+    "@id": organizationId(),
+    name: brandName,
+    url: `${uaeOrigin()}/`,
+    logo: {
+      "@type": "ImageObject",
+      "@id": `${uaeOrigin()}/#logo`,
+      url: abs(logoPath),
+      contentUrl: abs(logoPath),
+      width: 1280,
+      height: 472,
+    },
+    image: {
+      "@type": "ImageObject",
+      url: abs(ogImagePath),
+      width: 1280,
+      height: 1085,
+    },
+    description:
+      "Optivox designs and builds websites and works on SEO, local SEO and AI search for businesses in Dubai, Abu Dhabi and the wider UAE, including Israeli companies expanding there.",
+    areaServed,
+    knowsLanguage: ["en", "he"],
+    sameAs: [israelSiteUrl],
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      url: uaeUrl("/contact/"),
+      availableLanguage: ["en", "he"],
+      areaServed: "AE",
+    },
+  };
+}
+
+export function websiteNode(): Json {
+  return {
+    "@type": "WebSite",
+    "@id": websiteId(),
+    name: brandName,
+    url: `${uaeOrigin()}/`,
+    inLanguage: "en",
+    publisher: { "@id": organizationId() },
+  };
+}
+
+export function serviceNode(service: { name: string; description: string; path: string }): Json {
+  const url = uaeUrl(service.path);
+  return {
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: service.name,
+    description: service.description,
+    url,
+    serviceType: service.name,
+    provider: { "@id": organizationId() },
+    areaServed,
+    inLanguage: "en",
+  };
+}
+
+export function faqNode(path: string, faqs: readonly { q: string; a: string }[]): Json | null {
+  if (faqs.length === 0) return null;
+  const url = uaeUrl(path);
+  return {
+    "@type": "FAQPage",
+    "@id": `${url}#faq`,
+    url,
+    inLanguage: "en",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: { "@type": "Answer", text: faq.a },
+    })),
+  };
+}
+
+export function breadcrumbNode(items: readonly { name: string; path: string }[]): Json {
+  const page = uaeUrl(items[items.length - 1]?.path ?? "/");
+  return {
+    "@type": "BreadcrumbList",
+    "@id": `${page}#breadcrumb`,
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: uaeUrl(item.path),
+    })),
+  };
+}
+
+export function buildPageGraph(extra: readonly (Json | null | undefined)[]): Json {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [organizationNode(), websiteNode(), ...extra.filter((node): node is Json => Boolean(node))],
+  };
+}

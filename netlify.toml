@@ -8,7 +8,11 @@ SITE_URL = "https://optivox.co.il"
 ISRAEL_SITE_URL = "https://optivox.co.il"
 INTL_SITE_URL = "https://optivox.io"
 
-# International host: English lives in /en/ on disk but is served at the root.
+# Mirror rewrites for optivox.io. They run only while that domain is still
+# attached to THIS Netlify site. The UAE site is a second build and a second
+# Netlify site (base directory `uae`, config in uae/netlify.toml). Moving the
+# domain is the cutover. These rules do not change optivox.co.il HTML, and
+# they can be deleted once the domain no longer points here.
 # Use full https://optivox.io/... from-URLs — Netlify does not support Host conditions.
 # force=true is required because Hebrew files already occupy those paths.
 

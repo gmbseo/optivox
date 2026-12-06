@@ -1,0 +1,97 @@
+---
+import Icon from "../../src/components/Icon.astro";
+import Topo from "../../src/components/Topo.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { services } from "../content/services";
+import { ui } from "../content/ui";
+import Base from "../layouts/Base.astro";
+import { breadcrumbNode } from "../lib/schema";
+import { israelEnglishUrl } from "../lib/site";
+
+const crumbs = [
+  { name: ui.common.home, path: "/" },
+  { name: ui.nav.about, path: "/about/" },
+];
+
+const values = [
+  { icon: "chart" as const, title: "Start from what is already true", body: "A project starts with the site, the listing, and the searches, not with a template proposal." },
+  { icon: "message" as const, title: "Say it in plain English", body: "You should know what changed and why. The pages we publish for you have to meet that bar too." },
+  { icon: "shield" as const, title: "Decline work that would be a lie", body: "No virtual-office map pins, and no bought reviews." },
+  { icon: "layers" as const, title: "Build something you keep", body: "A clear site and a consistent public record outlast a month of rankings. That is the asset." },
+];
+---
+
+<Base
+  title="About Optivox in the UAE"
+  description="Optivox is one company in two markets. This English site is for the UAE. The Israel site is optivox.co.il. There is no Dubai office."
+  path="/about/"
+  jsonLd={[breadcrumbNode(crumbs)]}
+>
+  <section class="relative isolate overflow-hidden bg-paper">
+    <Topo class="text-brand/[0.07]" />
+    <div class="container-site pt-16 pb-20 sm:pt-20 sm:pb-24 lg:pt-28 lg:pb-32">
+      <div class="mx-auto max-w-4xl text-center">
+        <h1 class="h-display">One company. A site written for the UAE.</h1>
+        <p class="lead mx-auto mt-7 max-w-2xl">
+          Optivox is based in Tel Aviv. <a href={israelEnglishUrl} class="font-semibold text-brand hover:text-accent">Optivox Israel</a> is the site for that market, in Hebrew and English. This site is the English one for Dubai, Abu Dhabi, and the rest of the UAE. The pages were written for here. They are not a translation.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-site grid gap-10 lg:grid-cols-2 lg:gap-20">
+      <h2 class="h-section">Why there is no Dubai address on this site</h2>
+      <div class="prose-body text-lg leading-relaxed text-muted-foreground">
+        <p>
+          Because there isn't a Dubai office. Publishing a serviced-office address, a phone that rings in another country, or a map pin for a city we don't work from would be the same mistake we refuse to make for anyone else.
+        </p>
+        <p>
+          The Tel Aviv office, the phone number, and the Google Business Profile for that office live on optivox.co.il. They are not repeated here, so this site is not mistaken for a local UAE storefront. You still reach a person: the contact form, or WhatsApp.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-20 sm:pb-24 lg:pb-32">
+    <div class="container-site">
+      <h2 class="h-section">How the work is done</h2>
+      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          values.map((value) => (
+            <article class="rounded-[var(--radius-card)] bg-muted p-7 sm:p-8">
+              <span class="flex size-12 items-center justify-center rounded-full bg-white text-brand shadow-sm">
+                <Icon name={value.icon} class="size-5" strokeWidth={1.75} />
+              </span>
+              <h3 class="mt-6 text-lg">{value.title}</h3>
+              <p class="mt-2 leading-relaxed text-muted-foreground">{value.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-4" aria-labelledby="services-title">
+    <div class="container-site">
+      <h2 id="services-title" class="h-section">What you can hire</h2>
+      <ul class="mt-8 grid gap-4 md:grid-cols-2">
+        {
+          services.map((service) => (
+            <li>
+              <a href={`/services/${service.slug}/`} class="block rounded-[var(--radius-card)] bg-muted p-7 sm:p-8">
+                <h3 class="text-xl">{service.name}</h3>
+                <p class="mt-2 leading-relaxed text-muted-foreground">{service.short}</p>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Tell us which market you are selling in"
+    body="UAE business, or an Israeli company opening here. Either way, send the site and where you actually operate. We'll reply with what is worth doing first."
+  />
+</Base>

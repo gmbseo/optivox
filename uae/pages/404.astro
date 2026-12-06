@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+
+const title = "Page not found";
+const description = "That page is not on the Optivox UAE site. The link may be old, or the address may be mistyped.";
+---
+
+<Base title={title} description={description} path="/404/" noindex>
+  <section class="section bg-paper">
+    <div class="container-site max-w-2xl text-center">
+      <p class="font-display text-8xl font-medium text-brand/20 sm:text-9xl">404</p>
+      <h1 class="mt-2 text-4xl sm:text-5xl">{title}</h1>
+      <p class="lead mt-5">{description}</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href="/" class="btn-primary">Go to the home page</a>
+        <a href="/#services" class="btn-secondary">Explore the services</a>
+      </div>
+    </div>
+  </section>
+</Base>

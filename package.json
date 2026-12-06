@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro check && astro build",
+    "build:uae": "astro check --config astro.config.uae.mjs && astro build --config astro.config.uae.mjs",
     "preview": "astro preview"
   },
   "dependencies": {
