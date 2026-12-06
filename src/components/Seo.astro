@@ -1,7 +1,7 @@
 ---
-import { israelEnglishUrl, publicUrl } from "@/config/domains";
+import { publicUrl } from "@/config/domains";
 import { site } from "@/config/site";
-import { langMeta, locales, type Lang } from "@/i18n";
+import { langMeta, type Lang } from "@/i18n";
 
 interface Props {
   lang: Lang;
@@ -10,13 +10,15 @@ interface Props {
   /** Locale-neutral path, e.g. "/services/seo/". */
   path: string;
   noindex?: boolean;
-  jsonLd?: Record<string, unknown>[];
+  jsonLd?: Record<string, unknown>;
 }
 
-const { lang, title, description, path, noindex = false, jsonLd = [] } = Astro.props;
+const { lang, title, description, path, noindex = false, jsonLd } = Astro.props;
 const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
 const canonical = publicUrl(lang, path);
-const ogImage = new URL(site.ogImage, publicUrl(lang, "/")).toString();
+const ogImage = new URL(site.ogImage, `${publicUrl("he", "/")}`).toString();
+const other = lang === "he" ? "en" : "he";
+const json = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : "";
 ---
 
 <title>{fullTitle}</title>
@@ -24,19 +26,30 @@ const ogImage = new URL(site.ogImage, publicUrl(lang, "/")).toString();
 <link rel="canonical" href={canonical} />
 {noindex && <meta name="robots" content="noindex, follow" />}
 {
-  !noindex &&
-    locales.map((l) => <link rel="alternate" hreflang={langMeta[l].hreflang} href={publicUrl(l, path)} />)
+  !noindex && (
+    <>
+      <link rel="alternate" hreflang="he-IL" href={publicUrl("he", path)} />
+      <link rel="alternate" hreflang="en" href={publicUrl("en", path)} />
+      <link rel="alternate" hreflang="x-default" href={publicUrl("he", path)} />
+    </>
+  )
 }
-{!noindex && <link rel="alternate" hreflang="en-IL" href={israelEnglishUrl(path)} />}
-{!noindex && <link rel="alternate" hreflang="x-default" href={publicUrl("en", path)} />}
+<link rel="alternate" type="text/plain" href={lang === "he" ? "/llms.txt" : "/en/llms.txt"} title="LLMs.txt" />
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content={site.name} />
 <meta property="og:locale" content={langMeta[lang].ogLocale} />
+<meta property="og:locale:alternate" content={langMeta[other].ogLocale} />
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={ogImage} />
+<meta property="og:image:alt" content={site.name} />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="1085" />
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
 
-{jsonLd.map((data) => <script type="application/ld+json" is:inline set:html={JSON.stringify(data)} />)}
+{json && <script type="application/ld+json" is:inline set:html={json} />}

@@ -10,7 +10,7 @@ import { getService, type ServiceSlug } from "@/content/services";
 import { localePath, type Lang } from "@/i18n";
 import { t } from "@/i18n/ui";
 import Base from "@/layouts/Base.astro";
-import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/schema";
+import { breadcrumbNode, faqNode, serviceNode } from "@/lib/schema";
 
 interface Props {
   lang: Lang;
@@ -23,11 +23,10 @@ const href = (path: string) => localePath(lang, path);
 const service = getService(slug);
 const c = service.content[lang];
 const path = `/services/${slug}/`;
-const base = Astro.site ?? Astro.url;
 const crumbs = [
-  { name: ui.common.home, href: href("/") },
-  { name: ui.nav.services, href: href("/services/") },
-  { name: c.name, href: href(path) },
+  { name: ui.common.home, path: "/" },
+  { name: ui.nav.services, path: "/services/" },
+  { name: c.name, path },
 ];
 const local = {
   he: {
@@ -51,9 +50,9 @@ const local = {
   description={c.metaDescription}
   path={path}
   jsonLd={[
-    serviceSchema(lang, base, { name: c.name, description: c.metaDescription, path }),
-    faqSchema(c.faqs),
-    breadcrumbSchema(base, crumbs),
+    serviceNode(lang, { name: c.name, description: c.intro, path }),
+    faqNode(lang, path, c.faqs),
+    breadcrumbNode(lang, crumbs),
   ]}
 >
   <section class="bg-paper">
@@ -64,7 +63,7 @@ const local = {
           <h1 class="mt-5 text-[2.6rem] leading-[1.06] sm:text-5xl lg:text-6xl">{c.h1}</h1>
           <p class="lead mt-6 max-w-xl">{c.intro}</p>
           <div class="mt-9 flex flex-wrap gap-3">
-            <a href={`${href("/contact/")}?service=${slug}`} class="btn-primary">
+            <a href={`${href("/contact/")}#service=${slug}`} class="btn-primary">
               {ui.cta.audit}
               <Icon name="arrow" class="size-4 flip-rtl" />
             </a>

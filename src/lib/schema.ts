@@ -5,75 +5,118 @@ import { t } from "@/i18n/ui";
 
 type Json = Record<string, unknown>;
 
-export function absolute(path: string, base: URL | string): string {
-  return new URL(path, base).toString();
+function origin(): string {
+  return israelOrigin();
 }
 
-export function organizationSchema(lang: Lang, _base?: URL | string): Json {
-  const origin = israelOrigin();
-  const url = publicUrl(lang, "/");
-  return {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "@id": absolute("/#organization", origin),
+function abs(path: string): string {
+  return new URL(path, `${origin()}/`).toString();
+}
+
+export function organizationId(): string {
+  return `${origin()}/#organization`;
+}
+
+export function websiteId(): string {
+  return `${origin()}/#website`;
+}
+
+/** One business entity. NAP identifiers are identical in both languages. */
+export function organizationNode(lang: Lang): Json {
+  const gbp = site.googleBusinessProfile.trim();
+  const address = site.address;
+  const node: Json = {
+    "@type": ["Organization", "LocalBusiness", "ProfessionalService"],
+    "@id": organizationId(),
     name: site.name,
-    url,
-    logo: absolute(site.logo, origin),
-    image: absolute(site.ogImage, origin),
+    url: `${origin()}/`,
+    logo: {
+      "@type": "ImageObject",
+      "@id": `${origin()}/#logo`,
+      url: abs(site.logo),
+      contentUrl: abs(site.logo),
+      width: 1280,
+      height: 472,
+    },
+    image: {
+      "@type": "ImageObject",
+      url: abs(site.ogImage),
+      width: 1280,
+      height: 1085,
+    },
     description: t(lang).footer.tagline,
-    ...(site.email ? { email: site.email } : {}),
-    ...(site.phone ? { telephone: site.phone } : {}),
-    ...(site.address.mapsUrl
-      ? {
-          address: {
-            "@type": "PostalAddress",
-            name: "WeWork Midtown",
-            addressLocality: lang === "he" ? "תל אביב" : "Tel Aviv",
-            addressCountry: "IL",
-          },
-          hasMap: site.address.mapsUrl,
-        }
-      : {}),
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: address.street[lang],
+      addressLocality: address.locality[lang],
+      postalCode: address.postalCode,
+      addressCountry: address.countryCode,
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: address.geo.latitude,
+      longitude: address.geo.longitude,
+    },
     areaServed: { "@type": "Country", name: lang === "he" ? "ישראל" : "Israel" },
     knowsLanguage: ["he", "en"],
   };
+
+  if (site.phoneInternational.trim()) {
+    node.telephone = site.phoneInternational;
+    node.contactPoint = {
+      "@type": "ContactPoint",
+      telephone: site.phoneInternational,
+      contactType: "customer service",
+      availableLanguage: ["he", "en"],
+      areaServed: address.countryCode,
+    };
+  }
+
+  if (gbp) {
+    node.hasMap = gbp;
+    node.sameAs = [gbp];
+  }
+
+  return node;
 }
 
-export function websiteSchema(lang: Lang, _base?: URL | string): Json {
-  const url = publicUrl(lang, "/");
+export function websiteNode(): Json {
   return {
-    "@context": "https://schema.org",
     "@type": "WebSite",
-    "@id": `${url}#website`,
+    "@id": websiteId(),
     name: site.name,
-    url,
-    inLanguage: langMeta[lang].hreflang,
-    publisher: { "@id": absolute("/#organization", israelOrigin()) },
+    url: `${origin()}/`,
+    inLanguage: ["he-IL", "en"],
+    publisher: { "@id": organizationId() },
   };
 }
 
-export function serviceSchema(
+export function serviceNode(
   lang: Lang,
-  base: URL | string,
   service: { name: string; description: string; path: string },
 ): Json {
+  const url = publicUrl(lang, service.path);
   return {
-    "@context": "https://schema.org",
     "@type": "Service",
+    "@id": `${url}#service`,
     name: service.name,
     description: service.description,
-    url: publicUrl(lang, service.path),
+    url,
     serviceType: service.name,
-    provider: { "@id": absolute("/#organization", israelOrigin()) },
+    provider: { "@id": organizationId() },
     areaServed: { "@type": "Country", name: lang === "he" ? "ישראל" : "Israel" },
-    inLanguage: langMeta[lang].hreflang,
   };
 }
 
-export function faqSchema(faqs: readonly { q: string; a: string }[]): Json {
+/** Only call with the FAQ pairs that are rendered on the page. */
+export function faqNode(lang: Lang, path: string, faqs: readonly { q: string; a: string }[]): Json | null {
+  if (faqs.length === 0) return null;
+  const url = publicUrl(lang, path);
   return {
-    "@context": "https://schema.org",
     "@type": "FAQPage",
+    "@id": `${url}#faq`,
+    url,
+    inLanguage: langMeta[lang].hreflang,
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,
@@ -82,18 +125,23 @@ export function faqSchema(faqs: readonly { q: string; a: string }[]): Json {
   };
 }
 
-export function breadcrumbSchema(
-  base: URL | string,
-  items: readonly { name: string; href: string }[],
-): Json {
+export function breadcrumbNode(lang: Lang, items: readonly { name: string; path: string }[]): Json {
+  const page = publicUrl(lang, items[items.length - 1]?.path ?? "/");
   return {
-    "@context": "https://schema.org",
     "@type": "BreadcrumbList",
+    "@id": `${page}#breadcrumb`,
     itemListElement: items.map((item, i) => ({
       "@type": "ListItem",
       position: i + 1,
       name: item.name,
-      item: absolute(item.href, base),
+      item: publicUrl(lang, item.path),
     })),
+  };
+}
+
+export function buildPageGraph(lang: Lang, extra: readonly (Json | null | undefined)[]): Json {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [organizationNode(lang), websiteNode(), ...extra.filter((node): node is Json => Boolean(node))],
   };
 }

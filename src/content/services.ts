@@ -123,7 +123,7 @@ export const services: Service[] = [
       en: {
         name: "Website development",
         short: "Fast, clear websites built to be found and to bring in enquiries.",
-        metaTitle: "Website development for businesses that need to be found",
+        metaTitle: "Website development for Google and AI",
         metaDescription:
           "Websites for small and mid-sized businesses: fast, mobile-first, built for Google and AI search from day one, with a clear path to getting in touch.",
         eyebrow: "Website development",
@@ -304,7 +304,7 @@ export const services: Service[] = [
         short: "Rank on Google Search and Maps when people look for exactly what you do.",
         metaTitle: "Organic SEO for Google Search and Google Maps",
         metaDescription:
-          "Organic SEO for small and mid-sized businesses: keyword research, technical SEO, content, local SEO and Google Business Profile, with a plain-language monthly report.",
+          "Organic SEO for small and mid-sized businesses: keyword research, technical SEO, content, local SEO and Google Business Profile, with a monthly report.",
         eyebrow: "Search engine optimization",
         h1: "Show up on Google exactly when customers search for what you do",
         intro:
@@ -481,9 +481,9 @@ export const services: Service[] = [
       en: {
         name: "AI search optimization",
         short: "Get recommended in ChatGPT, Gemini, Perplexity and Google AI Overviews.",
-        metaTitle: "AI search optimization (GEO) for ChatGPT, Gemini and AI Overviews",
+        metaTitle: "AI search optimization (GEO) for ChatGPT",
         metaDescription:
-          "Generative engine optimization for businesses: we check what ChatGPT, Gemini, Perplexity and Google AI Overviews say about your market, then build the information and authority that gets you recommended.",
+          "GEO for businesses: we check what ChatGPT, Gemini, Perplexity and Google AI Overviews say about your market, then build what gets you recommended.",
         eyebrow: "AI search optimization (GEO)",
         h1: "When customers ask ChatGPT, make sure your business is in the answer",
         intro:

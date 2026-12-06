@@ -24,14 +24,16 @@ npm run preview    # serve dist/ locally
 
 Build-time origins (set in Netlify):
 
-- `SITE_URL` / `ISRAEL_SITE_URL` — `https://optivox.co.il` (Hebrew at `/`, English at `/en/`)
-- `INTL_SITE_URL` — `https://optivox.io` (English at `/`; later locales can be added here too)
+- `SITE_URL` / `ISRAEL_SITE_URL` — `https://optivox.co.il` (canonical host: Hebrew at `/`, English at `/en/`)
+- `INTL_SITE_URL` — `https://optivox.io` (English mirror at `/`; not the canonical host)
 
 ---
 
 ## Languages and routes
 
-Hebrew is the default language on `optivox.co.il` (RTL at `/`). English also lives on `.co.il` under `/en/`, and is the only language on `optivox.io` (served at `/`). Canonical English URLs point at `.io`. `hreflang` links Hebrew, English, `en-IL`, and `x-default` (English / `.io`).
+Hebrew is the default language on `optivox.co.il` (RTL at `/`). English is at `/en/` on the same host. Canonical URLs, `hreflang` and the sitemap all use `https://optivox.co.il`. `hreflang` is `he-IL`, `en`, and `x-default` (Hebrew).
+
+`optivox.io` still serves the English pages at `/` through Netlify rewrites. That host is a mirror: the shared HTML points canonical and `hreflang` at `optivox.co.il`, and the sitemap does not list `.io` URLs.
 
 | Hebrew | English | Page |
 |--------|---------|------|
@@ -44,7 +46,7 @@ Hebrew is the default language on `optivox.co.il` (RTL at `/`). English also liv
 | `/contact/` | `/en/contact/` | Contact form with two submit actions (`flow=contact` or `flow=audit`) |
 | `/accessibility/` | `/en/accessibility/` | Accessibility statement |
 
-Also generated: `/sitemap-index.xml`, `/robots.txt` (explicitly allows AI crawlers) and `/llms.txt`.
+Also generated: `/sitemap-index.xml` (Hebrew and English URLs on `optivox.co.il`, with `hreflang`), `/robots.txt` (allows AI crawlers and points at the sitemap) and `/llms.txt` plus `/en/llms.txt`.
 
 ---
 
@@ -65,7 +67,7 @@ src/
 
 ### Common edits
 
-- **Contact details:** `src/config/site.ts`. Empty `phone` / `whatsapp` values are hidden automatically.
+- **Contact details and Google Business Profile:** `src/config/site.ts`. `googleBusinessProfile` is the Maps CID URL used for schema `sameAs` / `hasMap`, the map embed, and the “view on Google Maps” links. Empty `phone` / `whatsapp` values are hidden automatically. Do not add opening hours until they are confirmed.
 - **Service copy:** `src/content/services.ts`
 - **Navigation and UI strings:** `src/i18n/ui.ts`
 - **Adding a service:** add an entry to `services` in `src/content/services.ts` and add its slug to `ServiceSlug`. Pages, navigation, sitemap and `llms.txt` pick it up automatically.

@@ -4,7 +4,7 @@ export const defaultLang: Lang = "he";
 
 export const langMeta = {
   he: { dir: "rtl", hreflang: "he-IL", ogLocale: "he_IL", name: "עברית" },
-  en: { dir: "ltr", hreflang: "en", ogLocale: "en_US", name: "English" },
+  en: { dir: "ltr", hreflang: "en", ogLocale: "en_IL", name: "English" },
 } as const satisfies Record<Lang, { dir: "rtl" | "ltr"; hreflang: string; ogLocale: string; name: string }>;
 
 /** `path` is locale-neutral and must start and end with "/". */

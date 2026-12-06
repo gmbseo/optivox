@@ -10,7 +10,7 @@ import { services } from "@/content/services";
 import { localePath, type Lang } from "@/i18n";
 import { t } from "@/i18n/ui";
 import Base from "@/layouts/Base.astro";
-import { faqSchema } from "@/lib/schema";
+import { faqNode } from "@/lib/schema";
 
 interface Props {
   lang: Lang;
@@ -109,7 +109,7 @@ const copy = {
   en: {
     metaTitle: "Optivox | Websites, SEO and AI search optimization",
     metaDescription:
-      "Optivox helps small and mid-sized businesses get found: fast websites, organic SEO for Google Search and Maps, and visibility in ChatGPT, Gemini and Google AI Overviews.",
+      "Optivox helps small and mid-sized businesses get found with fast websites, SEO for Google and Maps, and visibility in ChatGPT, Gemini and AI Overviews.",
     h1Lines: ["More organic traffic.", "More leads."],
     h1Mark: "More sales.",
     lead: "We help businesses reach the top of Google and turn anonymous searchers into paying customers.",
@@ -197,7 +197,7 @@ const platforms = ["Google", "Google Maps", "ChatGPT", "Gemini", "Claude", "Grok
 const heroCard = "rounded-2xl bg-white p-4 shadow-2xl shadow-black/40 ring-1 ring-black/5";
 ---
 
-<Base lang={lang} title={copy.metaTitle} description={copy.metaDescription} path="/" jsonLd={[faqSchema(copy.faqs)]}>
+<Base lang={lang} title={copy.metaTitle} description={copy.metaDescription} path="/" jsonLd={[faqNode(lang, "/", copy.faqs)]}>
   <section class="relative isolate overflow-hidden rounded-b-[2.5rem] bg-brand-deep text-paper lg:rounded-b-[4rem]">
     <Topo class="text-paper/[0.06]" />
     <div class="pointer-events-none absolute -end-48 -top-24 -z-10 size-[42rem] rounded-full bg-accent/25 blur-[140px]" aria-hidden="true"></div>

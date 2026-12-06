@@ -2,10 +2,10 @@
 import CtaBand from "@/components/CtaBand.astro";
 import Icon, { type IconName } from "@/components/Icon.astro";
 import Topo from "@/components/Topo.astro";
-import { localePath, type Lang } from "@/i18n";
+import { type Lang } from "@/i18n";
 import { t } from "@/i18n/ui";
 import Base from "@/layouts/Base.astro";
-import { breadcrumbSchema } from "@/lib/schema";
+import { breadcrumbNode } from "@/lib/schema";
 
 interface Props {
   lang: Lang;
@@ -13,16 +13,14 @@ interface Props {
 
 const { lang } = Astro.props;
 const ui = t(lang);
-const href = (path: string) => localePath(lang, path);
-const base = Astro.site ?? Astro.url;
 const crumbs = [
-  { name: ui.common.home, href: href("/") },
-  { name: ui.nav.about, href: href("/about/") },
+  { name: ui.common.home, path: "/" },
+  { name: ui.nav.about, path: "/about/" },
 ];
 
 const copy = {
   he: {
-    metaTitle: "אודות Optivox",
+    metaTitle: "אודות Optivox | בניית אתרים וקידום בגוגל",
     metaDescription:
       "Optivox היא סוכנות לבניית אתרים, קידום בגוגל וקידום במנועי AI לעסקים קטנים ובינוניים. מכירים את הדרך שבה אנחנו עובדים.",
     h1: "אנחנו עוזרים לעסקים טובים להימצא",
@@ -43,7 +41,7 @@ const copy = {
     ctaBody: "ספרו לנו על העסק שלכם, ונחזור אליכם עם בדיקת נראות אישית.",
   },
   en: {
-    metaTitle: "About Optivox",
+    metaTitle: "About Optivox | Websites, SEO and AI search",
     metaDescription:
       "Optivox is an agency for websites, SEO and AI search optimization for small and mid-sized businesses. Learn how we work.",
     h1: "We help good businesses get found",
@@ -67,7 +65,7 @@ const copy = {
 const valueIcons: IconName[] = ["chart", "message", "shield", "layers"];
 ---
 
-<Base lang={lang} title={copy.metaTitle} description={copy.metaDescription} path="/about/" jsonLd={[breadcrumbSchema(base, crumbs)]}>
+<Base lang={lang} title={copy.metaTitle} description={copy.metaDescription} path="/about/" jsonLd={[breadcrumbNode(lang, crumbs)]}>
   <section class="relative isolate overflow-hidden bg-paper">
     <Topo class="text-brand/[0.07]" />
     <div class="container-site pt-16 pb-20 sm:pt-20 sm:pb-24 lg:pt-28 lg:pb-32">

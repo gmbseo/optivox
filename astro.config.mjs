@@ -2,7 +2,8 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
-import { intlOrigin } from "./src/config/domains.ts";
+import { publicUrl } from "./src/config/domains.ts";
+import { stripLang } from "./src/i18n/index.ts";
 
 const site = process.env.SITE_URL ?? process.env.ISRAEL_SITE_URL ?? "https://optivox.co.il";
 
@@ -14,17 +15,18 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (page) => !page.includes("/thanks/"),
+      filter: (page) => {
+        const path = new URL(page).pathname;
+        return !path.includes("/thanks/") && !path.endsWith("/404/") && path !== "/404";
+      },
       serialize(item) {
-        const url = new URL(item.url);
-        if (url.pathname === "/en/" || url.pathname.startsWith("/en/")) {
-          const intl = new URL(intlOrigin());
-          url.protocol = intl.protocol;
-          url.host = intl.host;
-          url.pathname = url.pathname.replace(/^\/en/, "") || "/";
-          if (!url.pathname.endsWith("/")) url.pathname += "/";
-          item.url = url.toString();
-        }
+        const path = stripLang(new URL(item.url).pathname);
+        const neutral = path.endsWith("/") ? path : `${path}/`;
+        item.links = [
+          { lang: "he-IL", url: publicUrl("he", neutral) },
+          { lang: "en", url: publicUrl("en", neutral) },
+          { lang: "x-default", url: publicUrl("he", neutral) },
+        ];
         return item;
       },
     }),
