@@ -1,5 +1,5 @@
 import { publicUrl } from "@/config/domains";
-import { addressLines, site } from "@/config/site";
+import { addressLines, openingHours, site } from "@/config/site";
 import { services } from "@/content/services";
 import { type Lang } from "@/i18n";
 
@@ -40,8 +40,10 @@ export function llmsBody(): string {
     "Canonical host: https://optivox.co.il",
     "Hebrew is the default language at /. English pages are under /en/ on the same host.",
     "",
+    `Email: ${site.email}`,
     `Phone: ${site.phone} (${site.phoneInternational})`,
     `WhatsApp: https://wa.me/${site.whatsapp}`,
+    `Hours: Open 24/7 (פתוח 24/7). ${openingHours.dayOfWeek[0]}–${openingHours.dayOfWeek.at(-1)}, ${openingHours.opens}–${openingHours.closes}.`,
     `Address (en): ${addressLines("en").join(", ")}`,
     `Address (he): ${addressLines("he").join(", ")}`,
   ];
@@ -51,8 +53,6 @@ export function llmsBody(): string {
   }
 
   lines.push(
-    "",
-    "No email address is published on the site. No opening hours are published here.",
     "",
     ...section("en", "Pages (English)"),
     ...section("he", "עמודים (עברית)"),

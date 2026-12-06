@@ -44,6 +44,7 @@ const col = "flex flex-col items-start gap-3 text-start";
       <p class={heading}>{copy.footer.contact}</p>
       {site.email && <a href={`mailto:${site.email}`} class={link} dir="ltr">{site.email}</a>}
       {site.phone && <a href={`tel:${site.phone.replace(/[^\d+]/g, "")}`} class={link} dir="ltr">{site.phone}</a>}
+      <p class="text-sm text-paper/55">{copy.footer.open247}</p>
       {site.whatsapp && <a href={`https://wa.me/${site.whatsapp}`} class={link} rel="noopener">WhatsApp</a>}
       {
         site.googleBusinessProfile && (

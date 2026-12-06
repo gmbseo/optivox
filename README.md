@@ -67,7 +67,7 @@ src/
 
 ### Common edits
 
-- **Contact details and Google Business Profile:** `src/config/site.ts`. `googleBusinessProfile` is the Maps CID URL used for schema `sameAs` / `hasMap`, the map embed, and the “view on Google Maps” links. Empty `phone` / `whatsapp` values are hidden automatically. Do not add opening hours until they are confirmed.
+- **Contact details and Google Business Profile:** `src/config/site.ts`. `googleBusinessProfile` is the Maps CID URL used for schema `sameAs` / `hasMap`, the map embed, and the “view on Google Maps” links. Empty `phone` / `whatsapp` / `email` values are hidden automatically. Opening hours are confirmed as 24/7.
 - **Service copy:** `src/content/services.ts`
 - **Navigation and UI strings:** `src/i18n/ui.ts`
 - **Adding a service:** add an entry to `services` in `src/content/services.ts` and add its slug to `ServiceSlug`. Pages, navigation, sitemap and `llms.txt` pick it up automatically.

@@ -1,6 +1,7 @@
 type SiteConfig = {
   name: string;
   /** Leave empty to hide. */
+  /** Published business email. Leave empty to hide. */
   email: string;
   /** Leave empty to hide. Local display format, e.g. "055-245-2289". */
   phone: string;
@@ -16,8 +17,7 @@ type SiteConfig = {
    * contact “view on Google Maps” links, and the contact map embed
    * (`&output=embed`). Leave empty to hide those links.
    *
-   * Do not add opening hours. The profile lists 24/7 and that still needs
-   * the owner’s confirmation.
+   * Opening hours are confirmed 24/7. See `openingHours`.
    */
   googleBusinessProfile: string;
   /**
@@ -42,7 +42,7 @@ type SiteConfig = {
 
 export const site: SiteConfig = {
   name: "Optivox",
-  email: "",
+  email: "optivox.manage@gmail.com",
   phone: "055-245-2289",
   phoneInternational: "+972-55-245-2289",
   whatsapp: "972552452289",
@@ -68,6 +68,13 @@ export const site: SiteConfig = {
   logo: "/menu_logo.webp",
   ogImage: "/icon.jpeg",
 };
+
+/** Owner-confirmed hours: every day, 00:00–23:59. */
+export const openingHours = {
+  dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+  opens: "00:00",
+  closes: "23:59",
+} as const;
 
 export function mapEmbedUrl(): string {
   const url = site.googleBusinessProfile.trim();

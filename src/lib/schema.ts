@@ -1,5 +1,5 @@
 import { israelOrigin, publicUrl } from "@/config/domains";
-import { site } from "@/config/site";
+import { openingHours, site } from "@/config/site";
 import { langMeta, type Lang } from "@/i18n";
 import { t } from "@/i18n/ui";
 
@@ -59,13 +59,24 @@ export function organizationNode(lang: Lang): Json {
     },
     areaServed: { "@type": "Country", name: lang === "he" ? "ישראל" : "Israel" },
     knowsLanguage: ["he", "en"],
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: [...openingHours.dayOfWeek],
+      opens: openingHours.opens,
+      closes: openingHours.closes,
+    },
   };
 
-  if (site.phoneInternational.trim()) {
-    node.telephone = site.phoneInternational;
+  const email = site.email.trim();
+  if (email) node.email = email;
+
+  if (site.phoneInternational.trim()) node.telephone = site.phoneInternational.trim();
+
+  if (site.phoneInternational.trim() || email) {
     node.contactPoint = {
       "@type": "ContactPoint",
-      telephone: site.phoneInternational,
+      ...(site.phoneInternational.trim() ? { telephone: site.phoneInternational.trim() } : {}),
+      ...(email ? { email } : {}),
       contactType: "customer service",
       availableLanguage: ["he", "en"],
       areaServed: address.countryCode,
