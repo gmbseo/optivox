@@ -42,7 +42,7 @@ type SiteConfig = {
 
 export const site: SiteConfig = {
   name: "Optivox",
-  email: "optivox.manage@gmail.com",
+  email: "",
   phone: "055-245-2289",
   phoneInternational: "+972-55-245-2289",
   whatsapp: "972552452289",
