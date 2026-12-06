@@ -29,6 +29,9 @@ export const ui = {
       contact: "יצירת קשר",
       accessibility: "הצהרת נגישות",
       rights: "כל הזכויות שמורות.",
+      viewOnMaps: "לצפייה בגוגל מפות",
+      mapTitle: "המיקום של Optivox בגוגל מפות",
+      open247: "פתוח 24/7",
     },
     floating: {
       label: "יצירת קשר מהירה",
@@ -77,6 +80,9 @@ export const ui = {
       contact: "Contact",
       accessibility: "Accessibility statement",
       rights: "All rights reserved.",
+      viewOnMaps: "View on Google Maps",
+      mapTitle: "Optivox on Google Maps",
+      open247: "Open 24/7",
     },
     floating: {
       label: "Quick contact",

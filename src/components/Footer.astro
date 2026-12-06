@@ -1,4 +1,5 @@
 ---
+import AddressLines from "@/components/AddressLines.astro";
 import { site } from "@/config/site";
 import { services } from "@/content/services";
 import { localePath, type Lang } from "@/i18n";
@@ -43,12 +44,16 @@ const col = "flex flex-col items-start gap-3 text-start";
       <p class={heading}>{copy.footer.contact}</p>
       {site.email && <a href={`mailto:${site.email}`} class={link} dir="ltr">{site.email}</a>}
       {site.phone && <a href={`tel:${site.phone.replace(/[^\d+]/g, "")}`} class={link} dir="ltr">{site.phone}</a>}
+      <p class="text-sm text-paper/55">{copy.footer.open247}</p>
       {site.whatsapp && <a href={`https://wa.me/${site.whatsapp}`} class={link} rel="noopener">WhatsApp</a>}
       {
-        site.address.mapsUrl && (
-          <a href={site.address.mapsUrl} class={`il-only ${link}`} target="_blank" rel="noopener">
-            {site.address[lang]}
-          </a>
+        site.googleBusinessProfile && (
+          <div class="il-only flex flex-col gap-2">
+            <AddressLines lang={lang} class="text-sm text-paper/55" />
+            <a href={site.googleBusinessProfile} class={link} target="_blank" rel="noopener">
+              {copy.footer.viewOnMaps}
+            </a>
+          </div>
         )
       }
     </div>

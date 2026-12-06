@@ -96,6 +96,22 @@ to = "/en/contact/thanks/"
 status = 301
 force = true
 
+# ?service= used to be a separate crawlable URL. Send it to the canonical contact
+# page. The hash preselects the form and is not a second indexable URL.
+[[redirects]]
+from = "/contact/"
+to = "/contact/#service=:service"
+status = 301
+force = true
+query = {service = ":service"}
+
+[[redirects]]
+from = "/en/contact/"
+to = "/en/contact/#service=:service"
+status = 301
+force = true
+query = {service = ":service"}
+
 [[redirects]]
 from = "https://optivox.io/services/"
 to = "/en/services/"
@@ -118,6 +134,19 @@ force = true
 from = "https://optivox.io/services/ai-search-optimization/"
 to = "/en/services/ai-search-optimization/"
 status = 200
+force = true
+
+# /404/ on disk is the Hebrew 404. On the mirror, serve the English one.
+[[redirects]]
+from = "https://optivox.io/404"
+to = "/en/404/"
+status = 404
+force = true
+
+[[redirects]]
+from = "https://optivox.io/404/"
+to = "/en/404/"
+status = 404
 force = true
 
 [[redirects]]

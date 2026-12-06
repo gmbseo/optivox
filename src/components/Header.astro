@@ -2,7 +2,7 @@
 import { israelOrigin } from "@/config/domains";
 import { site } from "@/config/site";
 import { services } from "@/content/services";
-import { localePath, otherLang, stripLang, type Lang } from "@/i18n";
+import { langMeta, localePath, otherLang, stripLang, type Lang } from "@/i18n";
 import { t } from "@/i18n/ui";
 import Icon from "./Icon.astro";
 
@@ -90,7 +90,7 @@ const mobileLink = `${mobileLinkBase} text-foreground`;
       <a
         href={switchHref}
         class:list={[navLink, "px-2 py-2"]}
-        hreflang={otherLang(lang)}
+        hreflang={langMeta[otherLang(lang)].hreflang}
         lang={otherLang(lang)}
         aria-label={copy.nav.switchLangLabel}
         data-lang-switch={switchToIsrael ? "to-he" : undefined}
@@ -147,7 +147,7 @@ const mobileLink = `${mobileLinkBase} text-foreground`;
         <a
           href={switchHref}
           class={mobileLink}
-          hreflang={otherLang(lang)}
+          hreflang={langMeta[otherLang(lang)].hreflang}
           lang={otherLang(lang)}
           data-lang-switch={switchToIsrael ? "to-he" : undefined}
           data-israel-origin={switchToIsrael ? israelOrigin() : undefined}

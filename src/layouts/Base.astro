@@ -6,7 +6,7 @@ import Header from "@/components/Header.astro";
 import Seo from "@/components/Seo.astro";
 import { langMeta, type Lang } from "@/i18n";
 import { t } from "@/i18n/ui";
-import { organizationSchema, websiteSchema } from "@/lib/schema";
+import { buildPageGraph } from "@/lib/schema";
 
 interface Props {
   lang: Lang;
@@ -14,12 +14,11 @@ interface Props {
   description: string;
   path: string;
   noindex?: boolean;
-  jsonLd?: Record<string, unknown>[];
+  jsonLd?: (Record<string, unknown> | null | undefined)[];
 }
 
 const { lang, title, description, path, noindex, jsonLd = [] } = Astro.props;
-const base = Astro.site ?? Astro.url;
-const schemas = [organizationSchema(lang, base), websiteSchema(lang, base), ...jsonLd];
+const graph = buildPageGraph(lang, jsonLd);
 ---
 
 <!doctype html>
@@ -35,7 +34,7 @@ const schemas = [organizationSchema(lang, base), websiteSchema(lang, base), ...j
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/icon.jpeg" type="image/jpeg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <Seo lang={lang} title={title} description={description} path={path} noindex={noindex} jsonLd={schemas} />
+    <Seo lang={lang} title={title} description={description} path={path} noindex={noindex} jsonLd={graph} />
   </head>
   <body class="flex min-h-dvh flex-col">
     <a

@@ -1,0 +1,15 @@
+---
+import { addressLines } from "@/config/site";
+import type { Lang } from "@/i18n";
+
+interface Props {
+  lang: Lang;
+  class?: string;
+}
+
+const { lang, class: className } = Astro.props;
+---
+
+<span class:list={className}>
+  {addressLines(lang).map((line) => <span class="block">{line}</span>)}
+</span>

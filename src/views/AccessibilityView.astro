@@ -1,14 +1,17 @@
 ---
 import { site } from "@/config/site";
 import { type Lang } from "@/i18n";
+import { t } from "@/i18n/ui";
 import Base from "@/layouts/Base.astro";
+import { breadcrumbNode } from "@/lib/schema";
 
 interface Props {
   lang: Lang;
 }
 
 const { lang } = Astro.props;
-const updated = "2026-10-14";
+const ui = t(lang);
+const updated = "2026-12-06";
 
 const copy = {
   he: {
@@ -31,14 +34,20 @@ const copy = {
         ],
       },
       {
+        h: "ניווט במקלדת",
+        p: "בכל עמוד יש בהתחלה קישור «דלגו לתוכן הראשי». הוא מוסתר עד שמגיעים אליו עם מקש Tab, ואז הוא מעביר ישר אל התוכן בלי לעבור על התפריט. את התפריט, את כפתורי הפעולה ואת השדות בטופס יצירת הקשר אפשר להפעיל במקלדת. הרכיב שבפוקוס מסומן בקו ברור, כך שרואים איפה נמצאים בעמוד. תמונות שמוסרות מידע מקבלות טקסט חלופי, וציורים דקורטיביים מוסתרים מקוראי מסך כדי לא להפריע לקריאה.",
+      },
+      {
+        h: "שפה ותצוגה",
+        p: "האתר נפתח בעברית ובכיוון מימין לשמאל. מכל עמוד אפשר לעבור לאנגלית, והגרסה האנגלית נקראת משמאל לימין. עמוד הבית, השירותים, אודות, יצירת הקשר והצהרה זו קיימים בשתי השפות. העמודים מותאמים למסך טלפון ולמסך רחב, ואפשר להגדיל את הטקסט מהדפדפן בלי שהמילים נחתכות. קורא מסך וניווט במקלדת מגיעים לאותו תוכן.",
+      },
+      {
         h: "מגבלות ידועות",
         p: "אנחנו ממשיכים לבדוק ולשפר את האתר. אם נתקלתם ברכיב שאינו נגיש, נשמח שתעדכנו אותנו ונפעל לתקן אותו בהקדם.",
       },
       {
         h: "יצירת קשר בנושא נגישות",
-        p: site.email
-          ? "לפניות בנושא נגישות אפשר לכתוב לנו לכתובת:"
-          : "לפניות בנושא נגישות אפשר ליצור איתנו קשר בטלפון או דרך טופס יצירת הקשר באתר.",
+        p: "לפנייה בנושא נגישות אפשר להתקשר למספר שמופיע באתר, לשלוח הודעה בוואטסאפ, או למלא את טופס יצירת הקשר. בפנייה עוזר לציין את כתובת העמוד, את הדפדפן או המכשיר, ומה שניסיתם לעשות.",
       },
     ],
     updatedLabel: "ההצהרה עודכנה לאחרונה בתאריך",
@@ -63,14 +72,20 @@ const copy = {
         ],
       },
       {
+        h: "Keyboard navigation",
+        p: "Every page starts with a “Skip to main content” link. It stays hidden until you reach it with the Tab key, and then it jumps past the menu to the main content. The menu, the action buttons and the fields on the contact form all work from the keyboard. The focused control is marked with a visible outline, so you can see where you are. Images that carry information have alternative text, and decorative drawings are hidden from screen readers.",
+      },
+      {
+        h: "Language and layout",
+        p: "The site opens in Hebrew, right to left. You can switch to English from any page, and the English version reads left to right. Home, services, about, contact and this statement exist in both languages. Pages adapt to a phone screen and a wide screen, and text scales with your browser settings.",
+      },
+      {
         h: "Known limitations",
         p: "We keep testing and improving the site. If you come across something that isn't accessible, please let us know and we'll fix it as soon as we can.",
       },
       {
         h: "Contact us about accessibility",
-        p: site.email
-          ? "For accessibility questions or feedback, email us at:"
-          : "For accessibility questions or feedback, call us or use the contact form on this site.",
+        p: "For an accessibility question, call the phone number on this site, message us on WhatsApp, or use the contact form. It helps if you include the page address, the browser or device, and what you were trying to do.",
       },
     ],
     updatedLabel: "Last updated",
@@ -78,7 +93,18 @@ const copy = {
 }[lang];
 ---
 
-<Base lang={lang} title={copy.title} description={copy.description} path="/accessibility/">
+<Base
+  lang={lang}
+  title={copy.title}
+  description={copy.description}
+  path="/accessibility/"
+  jsonLd={[
+    breadcrumbNode(lang, [
+      { name: ui.common.home, path: "/" },
+      { name: copy.title, path: "/accessibility/" },
+    ]),
+  ]}
+>
   <section class="border-b border-border/60 bg-paper">
     <div class="container-site py-14 sm:py-20">
       <h1 class="text-5xl sm:text-6xl">{copy.title}</h1>

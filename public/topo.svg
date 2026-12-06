@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none" stroke="#000" stroke-width="1">
+  <defs>
+    <path id="topo-blob" d="M50 0C52 26 33 51 3 49C-27 47-56 31-52 2C-48-27-28-50 4-49C33-48 48-27 50 0Z" vector-effect="non-scaling-stroke"/>
+    <path id="topo-blob-2" d="M48 4C46 30 22 47-6 46C-34 45-50 24-47-3C-44-29-20-48 8-46C34-44 50-22 48 4Z" vector-effect="non-scaling-stroke"/>
+  </defs>
+  <use href="#topo-blob" transform="translate(980 140) rotate(-12) scale(0.8100 0.6000)"/>
+  <use href="#topo-blob" transform="translate(980 140) rotate(-12) scale(1.8225 1.3500)"/>
+  <use href="#topo-blob" transform="translate(980 140) rotate(-12) scale(2.8350 2.1000)"/>
+  <use href="#topo-blob" transform="translate(980 140) rotate(-12) scale(3.8475 2.8500)"/>
+  <use href="#topo-blob" transform="translate(980 140) rotate(-12) scale(4.8600 3.6000)"/>
+  <use href="#topo-blob" transform="translate(980 140) rotate(-12) scale(5.8725 4.3500)"/>
+  <use href="#topo-blob" transform="translate(980 140) rotate(-12) scale(6.8850 5.1000)"/>
+  <use href="#topo-blob" transform="translate(980 140) rotate(-12) scale(7.8975 5.8500)"/>
+  <use href="#topo-blob" transform="translate(980 140) rotate(-12) scale(8.9100 6.6000)"/>
+  <use href="#topo-blob" transform="translate(980 140) rotate(-12) scale(9.9225 7.3500)"/>
+  <use href="#topo-blob" transform="translate(980 140) rotate(-12) scale(10.9350 8.1000)"/>
+  <use href="#topo-blob" transform="translate(980 140) rotate(-12) scale(11.9475 8.8500)"/>
+  <use href="#topo-blob" transform="translate(980 140) rotate(-12) scale(12.9600 9.6000)"/>
+  <use href="#topo-blob" transform="translate(980 140) rotate(-12) scale(13.9725 10.3500)"/>
+  <use href="#topo-blob-2" transform="translate(160 720) rotate(18) scale(0.6000 0.5000)"/>
+  <use href="#topo-blob-2" transform="translate(160 720) rotate(18) scale(1.4400 1.2000)"/>
+  <use href="#topo-blob-2" transform="translate(160 720) rotate(18) scale(2.2800 1.9000)"/>
+  <use href="#topo-blob-2" transform="translate(160 720) rotate(18) scale(3.1200 2.6000)"/>
+  <use href="#topo-blob-2" transform="translate(160 720) rotate(18) scale(3.9600 3.3000)"/>
+  <use href="#topo-blob-2" transform="translate(160 720) rotate(18) scale(4.8000 4.0000)"/>
+  <use href="#topo-blob-2" transform="translate(160 720) rotate(18) scale(5.6400 4.7000)"/>
+  <use href="#topo-blob-2" transform="translate(160 720) rotate(18) scale(6.4800 5.4000)"/>
+  <use href="#topo-blob-2" transform="translate(160 720) rotate(18) scale(7.3200 6.1000)"/>
+  <use href="#topo-blob-2" transform="translate(160 720) rotate(18) scale(8.1600 6.8000)"/>
+</svg>
