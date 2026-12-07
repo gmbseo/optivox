@@ -4,6 +4,7 @@ import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { publicUrl } from "./src/config/domains.ts";
 import { stripLang } from "./src/i18n/index.ts";
+import { hasEnglishPage } from "./src/i18n/routes.ts";
 
 const site = process.env.SITE_URL ?? process.env.ISRAEL_SITE_URL ?? "https://optivox.co.il";
 
@@ -22,6 +23,7 @@ export default defineConfig({
       serialize(item) {
         const path = stripLang(new URL(item.url).pathname);
         const neutral = path.endsWith("/") ? path : `${path}/`;
+        if (!hasEnglishPage(neutral)) return item;
         item.links = [
           { lang: "he-IL", url: publicUrl("he", neutral) },
           { lang: "en", url: publicUrl("en", neutral) },

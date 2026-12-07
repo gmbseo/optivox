@@ -105,6 +105,7 @@ export function websiteNode(): Json {
 export function serviceNode(
   lang: Lang,
   service: { name: string; description: string; path: string },
+  areaServed?: Json | readonly Json[],
 ): Json {
   const url = publicUrl(lang, service.path);
   return {
@@ -115,7 +116,7 @@ export function serviceNode(
     url,
     serviceType: service.name,
     provider: { "@id": organizationId() },
-    areaServed: { "@type": "Country", name: lang === "he" ? "ישראל" : "Israel" },
+    areaServed: areaServed ?? { "@type": "Country", name: lang === "he" ? "ישראל" : "Israel" },
   };
 }
 
@@ -132,6 +133,63 @@ export function faqNode(lang: Lang, path: string, faqs: readonly { q: string; a:
       "@type": "Question",
       name: f.q,
       acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+}
+
+export function articleNode(
+  lang: Lang,
+  article: {
+    title: string;
+    description: string;
+    path: string;
+    published: string;
+    updated?: string;
+  },
+): Json {
+  const url = publicUrl(lang, article.path);
+  return {
+    "@type": ["Article", "BlogPosting"],
+    "@id": `${url}#article`,
+    headline: article.title,
+    description: article.description,
+    datePublished: article.published,
+    dateModified: article.updated ?? article.published,
+    inLanguage: langMeta[lang].hreflang,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    url,
+    image: {
+      "@type": "ImageObject",
+      url: abs(site.ogImage),
+      width: 1280,
+      height: 1085,
+    },
+    author: { "@id": organizationId() },
+    publisher: { "@id": organizationId() },
+    isPartOf: { "@id": `${publicUrl(lang, "/blog/")}#blog` },
+  };
+}
+
+export function blogNode(
+  lang: Lang,
+  posts: readonly { title: string; path: string; published: string }[],
+): Json {
+  const url = publicUrl(lang, "/blog/");
+  return {
+    "@type": "Blog",
+    "@id": `${url}#blog`,
+    name: "הבלוג של Optivox",
+    url,
+    inLanguage: langMeta[lang].hreflang,
+    publisher: { "@id": organizationId() },
+    blogPost: posts.map((post) => ({
+      "@type": "BlogPosting",
+      "@id": `${publicUrl(lang, post.path)}#article`,
+      headline: post.title,
+      url: publicUrl(lang, post.path),
+      datePublished: post.published,
+      author: { "@id": organizationId() },
+      publisher: { "@id": organizationId() },
     })),
   };
 }

@@ -1,0 +1,190 @@
+---
+import AddressLines from "@/components/AddressLines.astro";
+import CtaBand from "@/components/CtaBand.astro";
+import Faq from "@/components/Faq.astro";
+import Icon from "@/components/Icon.astro";
+import ServiceCard from "@/components/ServiceCard.astro";
+import Topo from "@/components/Topo.astro";
+import { site } from "@/config/site";
+import { areas } from "@/content/areas";
+import { googleMaps, googleMapsPath } from "@/content/google-maps";
+import { getService } from "@/content/services";
+import { localePath } from "@/i18n";
+import { t } from "@/i18n/ui";
+import Base from "@/layouts/Base.astro";
+import { breadcrumbNode, faqNode, serviceNode } from "@/lib/schema";
+
+const lang = "he" as const;
+const ui = t(lang);
+const href = (path: string) => localePath(lang, path);
+const c = googleMaps;
+const crumbs = [
+  { name: ui.common.home, path: "/" },
+  { name: ui.nav.services, path: "/services/" },
+  { name: c.name, path: googleMapsPath },
+];
+const reading = [
+  { href: "/areas/tel-aviv/", label: "קידום אתרים בתל אביב" },
+  { href: "/areas/center/", label: "קידום אתרים במרכז" },
+  { href: "/blog/seo-for-small-business/", label: "קידום אתרים לעסקים קטנים" },
+  { href: "/blog/what-is-geo/", label: "מה זה GEO" },
+];
+---
+
+<Base
+  lang={lang}
+  title={c.metaTitle}
+  description={c.metaDescription}
+  path={googleMapsPath}
+  jsonLd={[
+    serviceNode(lang, { name: c.name, description: c.intro, path: googleMapsPath }),
+    faqNode(lang, googleMapsPath, c.faqs),
+    breadcrumbNode(lang, crumbs),
+  ]}
+>
+  <section class="bg-paper">
+    <div class="container-site pt-16 pb-16 sm:pt-20 sm:pb-20 lg:pt-24 lg:pb-24">
+      <div class="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+        <div>
+          <p class="eyebrow">{c.eyebrow}</p>
+          <h1 class="mt-5 text-[2.6rem] leading-[1.06] sm:text-5xl lg:text-6xl">{c.h1}</h1>
+          <p class="lead mt-6 max-w-xl">{c.intro}</p>
+          <div class="mt-9 flex flex-wrap gap-3">
+            <a href={`${href("/contact/")}#service=google-maps`} class="btn-primary">
+              {ui.cta.audit}
+              <Icon name="arrow" class="size-4 flip-rtl" />
+            </a>
+            <a href="#included-title" class="btn-secondary">{ui.common.whatsIncluded}</a>
+          </div>
+        </div>
+        <div class="panel-dark flex min-h-[26rem] flex-col justify-center px-8 pt-10 pb-16 sm:px-14">
+          <Topo class="text-paper/[0.08]" />
+          <span class="flex size-12 items-center justify-center rounded-full bg-paper text-brand">
+            <Icon name="pin" class="size-6" />
+          </span>
+          <p class="mt-6 font-display text-4xl leading-snug text-paper">פרופיל העסק בגוגל</p>
+          <ul class="mt-6 flex flex-col gap-3 text-lg text-paper/85">
+            <li>קטגוריה שמתארת את השירות</li>
+            <li>כתובת או אזור שירות אמיתיים</li>
+            <li>ביקורות ותמונות מהשטח</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-site grid gap-8 lg:grid-cols-2 lg:gap-20">
+      <div>
+        <p class="eyebrow">האתגר</p>
+        <h2 class="h-section mt-4">{c.problem.title}</h2>
+      </div>
+      <p class="lead lg:pt-12">{c.problem.body}</p>
+    </div>
+  </section>
+
+  <section class="pb-20 sm:pb-24 lg:pb-32" aria-labelledby="included-title">
+    <div class="container-site">
+      <h2 id="included-title" class="h-section scroll-mt-24">{ui.common.whatsIncluded}</h2>
+      <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          c.included.map((item) => (
+            <li class="rounded-[var(--radius-card)] bg-muted p-7 sm:p-8">
+              <span class="flex size-10 items-center justify-center rounded-full bg-white text-accent shadow-sm">
+                <Icon name="check" class="size-4" strokeWidth={2.75} />
+              </span>
+              <h3 class="mt-6 text-lg">{item.title}</h3>
+              <p class="mt-2 leading-relaxed text-muted-foreground">{item.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="border-y border-border/70 py-16" aria-labelledby="office-title">
+    <div class="container-site grid gap-8 lg:grid-cols-2 lg:gap-20">
+      <div>
+        <p class="eyebrow">המשרד</p>
+        <h2 id="office-title" class="h-section mt-4">אותה כתובת באתר ובמפות</h2>
+      </div>
+      <div>
+        <p class="lead">
+          הפרופיל של Optivox מצביע על המשרד בתל אביב-יפו. זו הכתובת שמופיעה גם כאן, בלי גרסה שנייה ובלי סניף שלא קיים.
+        </p>
+        <div class="mt-6 text-lg text-ink">
+          <AddressLines lang={lang} />
+        </div>
+        <p class="mt-4 text-lg text-muted-foreground">{ui.footer.open247}</p>
+        {
+          site.phone && (
+            <a href={`tel:${site.phone.replace(/[^\d+]/g, "")}`} class="mt-3 block w-fit text-lg font-medium" dir="ltr">
+              {site.phone}
+            </a>
+          )
+        }
+        {
+          site.googleBusinessProfile && (
+            <a href={site.googleBusinessProfile} class="btn-secondary mt-6" target="_blank" rel="noopener">
+              {ui.footer.viewOnMaps}
+            </a>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="pt-16 pb-16" aria-labelledby="areas-title">
+    <div class="container-site">
+      <h2 id="areas-title" class="h-section">איפה זה פוגש עמוד אזור</h2>
+      <p class="lead mt-5 max-w-3xl">
+        עסק בעיר אחת ועסק שנוסע בין ערים לא צריכים אותו עמוד. שני העמודים האלה מסבירים את ההבדל, בלי רשימת ערים מועתקת.
+      </p>
+      <ul class="mt-10 grid gap-4 sm:grid-cols-2">
+        {
+          areas.map((area) => (
+            <li>
+              <a href={href(area.path)} class="block rounded-[var(--radius-card)] bg-muted p-7">
+                <h3 class="text-2xl">{area.nav}</h3>
+                <p class="mt-3 leading-relaxed text-muted-foreground">{area.answer}</p>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="pb-4" aria-labelledby="reading-title">
+    <div class="container-site">
+      <h2 id="reading-title" class="text-3xl">להמשך קריאה</h2>
+      <ul class="mt-6 flex flex-col gap-3">
+        {
+          reading.map((item) => (
+            <li>
+              <a href={href(item.href)} class="font-medium text-accent">{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Faq title={ui.common.faqTitle} faqs={c.faqs} />
+
+  <section class="pb-4" aria-labelledby="related-title">
+    <div class="container-site">
+      <h2 id="related-title" class="h-section">{ui.common.related}</h2>
+      <div class="mt-10 grid gap-5 md:grid-cols-2">
+        <ServiceCard service={getService("seo")} lang={lang} index={0} />
+        <ServiceCard service={getService("website-development")} lang={lang} index={1} />
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    lang={lang}
+    title="נבדוק את הפרופיל לפני שנוגעים בו"
+    body="בבדיקה החינמית נראה אם הפרטים, הקטגוריה והאתר מספרים את אותו סיפור. בלי התחייבות ובלי הבטחת מיקום."
+  />
+</Base>

@@ -1,0 +1,88 @@
+---
+interface Props {
+  /** Style the first paragraph as the direct answer. */
+  answerFirst?: boolean;
+  class?: string;
+}
+
+const { answerFirst = false, class: className } = Astro.props;
+---
+
+<div class:list={["prose-article", answerFirst && "has-answer", className]}>
+  <slot />
+</div>
+
+<style>
+  .prose-article :global(p) {
+    margin-top: 1.15rem;
+    font-size: 1.125rem;
+    line-height: 1.85;
+    color: var(--color-muted-foreground);
+  }
+
+  .prose-article :global(p:first-child) {
+    margin-top: 0;
+  }
+
+  .has-answer > :global(p:first-of-type) {
+    margin-top: 0;
+    border-radius: 1.5rem;
+    background: var(--color-muted);
+    padding: 1.35rem 1.5rem;
+    color: var(--color-ink);
+    font-size: 1.2rem;
+    line-height: 1.75;
+  }
+
+  .prose-article :global(h2) {
+    margin-top: 2.75rem;
+    font-family: var(--font-display);
+    font-size: 1.85rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    color: var(--color-ink);
+  }
+
+  .prose-article :global(h3) {
+    margin-top: 1.75rem;
+    font-size: 1.2rem;
+    font-weight: 650;
+    line-height: 1.4;
+    color: var(--color-ink);
+  }
+
+  .prose-article :global(ul),
+  .prose-article :global(ol) {
+    margin-top: 1rem;
+    padding-inline-start: 1.3rem;
+    color: var(--color-muted-foreground);
+    font-size: 1.125rem;
+    line-height: 1.8;
+  }
+
+  .prose-article :global(ul) {
+    list-style-type: disc;
+  }
+
+  .prose-article :global(ol) {
+    list-style-type: decimal;
+  }
+
+  .prose-article :global(li + li) {
+    margin-top: 0.35rem;
+  }
+
+  .prose-article :global(a) {
+    color: var(--color-accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--color-accent) 35%, transparent);
+    text-underline-offset: 3px;
+  }
+
+  .prose-article :global(strong) {
+    color: var(--color-ink);
+    font-weight: 650;
+  }
+</style>

@@ -1,0 +1,21 @@
+---
+import { render } from "astro:content";
+import { loadPosts, type BlogPost } from "@/lib/blog";
+import BlogPostView from "@/views/BlogPostView.astro";
+
+export async function getStaticPaths() {
+  const posts = await loadPosts();
+  return posts.map((post) => ({ params: { slug: post.id } }));
+}
+
+const { slug } = Astro.params;
+const posts = await loadPosts();
+const post = posts.find((entry) => entry.id === slug);
+if (!post) throw new Error(`Missing blog post: ${slug}`);
+const renderPost = render as unknown as (entry: BlogPost) => Promise<{ Content: any }>;
+const { Content } = await renderPost(post);
+---
+
+<BlogPostView post={post} posts={posts}>
+  <Content />
+</BlogPostView>

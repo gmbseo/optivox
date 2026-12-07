@@ -1,0 +1,139 @@
+---
+import AddressLines from "@/components/AddressLines.astro";
+import CtaBand from "@/components/CtaBand.astro";
+import Faq from "@/components/Faq.astro";
+import Icon from "@/components/Icon.astro";
+import InlineText from "@/components/InlineText.astro";
+import Prose from "@/components/Prose.astro";
+import { site } from "@/config/site";
+import { getArea } from "@/content/areas";
+import { localePath } from "@/i18n";
+import { t } from "@/i18n/ui";
+import Base from "@/layouts/Base.astro";
+import { breadcrumbNode, faqNode, serviceNode } from "@/lib/schema";
+
+interface Props {
+  slug: string;
+}
+
+const lang = "he" as const;
+const { slug } = Astro.props;
+const area = getArea(slug);
+const ui = t(lang);
+const href = (path: string) => localePath(lang, path);
+const crumbs = [
+  { name: ui.common.home, path: "/" },
+  { name: area.nav, path: area.path },
+];
+---
+
+<Base
+  lang={lang}
+  title={area.metaTitle}
+  description={area.metaDescription}
+  path={area.path}
+  jsonLd={[
+    serviceNode(lang, { name: area.nav, description: area.answer, path: area.path }, area.areaServed),
+    faqNode(lang, area.path, area.faqs),
+    breadcrumbNode(lang, crumbs),
+  ]}
+>
+  <article class="pb-4">
+    <header class="container-site pt-14 sm:pt-20">
+      <nav aria-label="פירורי לחם" class="text-sm text-muted-foreground">
+        <ol class="flex flex-wrap items-center gap-2">
+          <li><a href={href("/")}>{ui.common.home}</a></li>
+          <li aria-hidden="true">/</li>
+          <li class="text-ink">{area.nav}</li>
+        </ol>
+      </nav>
+      <p class="eyebrow mt-8">{area.eyebrow}</p>
+      <h1 class="mt-5 max-w-4xl text-[2.6rem] leading-[1.06] sm:text-5xl">{area.h1}</h1>
+    </header>
+
+    <div class="container-site mt-8 max-w-3xl">
+      <Prose answerFirst>
+        <p><InlineText text={area.answer} /></p>
+        {
+          area.sections.map((section) => (
+            <div>
+              <h2>{section.title}</h2>
+              {section.paragraphs.map((paragraph) => (
+                <p>
+                  <InlineText text={paragraph} />
+                </p>
+              ))}
+              {section.subsections?.map((sub) => (
+                <div>
+                  <h3>{sub.title}</h3>
+                  {sub.paragraphs.map((paragraph) => (
+                    <p>
+                      <InlineText text={paragraph} />
+                    </p>
+                  ))}
+                </div>
+              ))}
+            </div>
+          ))
+        }
+      </Prose>
+    </div>
+  </article>
+
+  <section class="pt-16 pb-16" aria-labelledby="nap-title">
+    <div class="container-site grid items-start gap-8 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <p class="eyebrow">הכתובת שפורסמה</p>
+        <h2 id="nap-title" class="h-section mt-4">המשרד בתל אביב-יפו</h2>
+      </div>
+      <div>
+        <div class="text-lg text-ink">
+          <AddressLines lang={lang} />
+        </div>
+        <p class="mt-4 text-muted-foreground">{ui.footer.open247}</p>
+        {
+          site.phone && (
+            <a class="mt-3 block w-fit text-lg font-medium" dir="ltr" href={`tel:${site.phone.replace(/[^\d+]/g, "")}`}>
+              {site.phone}
+            </a>
+          )
+        }
+        <div class="mt-6 flex flex-wrap gap-3">
+          {
+            site.googleBusinessProfile && (
+              <a href={site.googleBusinessProfile} class="btn-secondary" target="_blank" rel="noopener">
+                {ui.footer.viewOnMaps}
+              </a>
+            )
+          }
+          <a href={href("/contact/")} class="btn-primary">
+            {ui.cta.contact}
+            <Icon name="arrow" class="size-4 flip-rtl" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-4" aria-labelledby="area-links-title">
+    <div class="container-site">
+      <h2 id="area-links-title" class="text-3xl">קשורים לעמוד הזה</h2>
+      <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+        {
+          area.links.map((item) => (
+            <li>
+              <a href={href(item.href)} class="font-medium text-accent">{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Faq title={ui.common.faqTitle} faqs={area.faqs} />
+  <CtaBand
+    lang={lang}
+    title="נבדוק אם האזור באתר תואם את האזור בשטח"
+    body="בבדיקת הנראות נסתכל על הפרופיל, על הכתובת ועל העמודים שכבר יש. אם אין מה לומר על עיר, לא נמליץ לפתוח לה עמוד."
+  />
+</Base>

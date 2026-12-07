@@ -1,0 +1,83 @@
+---
+import CtaBand from "@/components/CtaBand.astro";
+import Icon from "@/components/Icon.astro";
+import { localePath } from "@/i18n";
+import { t } from "@/i18n/ui";
+import { loadPosts } from "@/lib/blog";
+import Base from "@/layouts/Base.astro";
+import { formatHeDate, formatIsoDate } from "@/lib/reading";
+import { blogNode, breadcrumbNode } from "@/lib/schema";
+
+const lang = "he" as const;
+const ui = t(lang);
+const href = (path: string) => localePath(lang, path);
+const posts = await loadPosts();
+const crumbs = [
+  { name: ui.common.home, path: "/" },
+  { name: ui.nav.blog, path: "/blog/" },
+];
+const title = "בלוג קידום אתרים | Optivox";
+const description =
+  "מדריכים בעברית על קידום אתרים, גוגל מפות, וורדפרס וקידום במנועי AI, בלי מספרים מומצאים ובלי הבטחת מקום.";
+---
+
+<Base
+  lang={lang}
+  title={title}
+  description={description}
+  path="/blog/"
+  jsonLd={[
+    blogNode(
+      lang,
+      posts.map((post) => ({
+        title: post.data.title,
+        path: `/blog/${post.id}/`,
+        published: formatIsoDate(post.data.published),
+      })),
+    ),
+    breadcrumbNode(lang, crumbs),
+  ]}
+>
+  <section>
+    <div class="container-site pt-16 sm:pt-20 lg:pt-24">
+      <nav aria-label="פירורי לחם" class="text-sm text-muted-foreground">
+        <ol class="flex flex-wrap items-center gap-2">
+          <li><a href={href("/")}>{ui.common.home}</a></li>
+          <li aria-hidden="true">/</li>
+          <li class="text-ink">{ui.nav.blog}</li>
+        </ol>
+      </nav>
+      <div class="mx-auto mt-10 max-w-3xl text-center">
+        <p class="eyebrow">בלוג</p>
+        <h1 class="h-display mt-5">מדריכים שאפשר לעבוד לפיהם</h1>
+        <p class="lead mt-6">
+          ארבעה מדריכים על השאלות שעסקים שואלים לפני שהם משקיעים בקידום: מה זה GEO, מאיפה עסק קטן מתחיל, איך בוחרים חברה, ומה להגדיר בוורדפרס. בלי סיפורי לקוחות ובלי אחוזים שאין לנו.
+        </p>
+      </div>
+      <ul class="mt-14 flex flex-col gap-5">
+        {
+          posts.map((post) => (
+            <li>
+              <a href={href(`/blog/${post.id}/`)} class="block rounded-[var(--radius-card)] bg-muted p-7 sm:p-9">
+                <time class="text-sm text-muted-foreground" datetime={formatIsoDate(post.data.published)}>
+                  {formatHeDate(post.data.published)}
+                </time>
+                <h2 class="mt-3 text-3xl">{post.data.title}</h2>
+                <p class="mt-3 max-w-3xl leading-relaxed text-muted-foreground">{post.data.description}</p>
+                <span class="btn-secondary mt-6">
+                  לקריאת המדריך
+                  <Icon name="arrow" class="size-4 flip-rtl" />
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+  <CtaBand
+    lang={lang}
+    title="רוצים את זה על האתר שלכם, לא רק כמדריך?"
+    body="בדיקת הנראות מסתכלת על האתר, על הפרופיל בגוגל ועל מה שמנועי AI עונים היום. אחר כך מחליטים אם צריך עבודה, ועל מה."
+  />
+</Base>
