@@ -1,0 +1,12 @@
+---
+import type { GetStaticPaths } from "astro";
+import { areas } from "@/content/areas";
+import AreaView from "@/views/AreaView.astro";
+
+export const getStaticPaths = (() => areas.map((area) => ({ params: { slug: area.slug } }))) satisfies GetStaticPaths;
+
+const slug = Astro.params.slug;
+if (!slug) throw new Error("Missing area slug");
+---
+
+<AreaView slug={slug} />

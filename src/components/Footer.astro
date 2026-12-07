@@ -1,6 +1,8 @@
 ---
 import AddressLines from "@/components/AddressLines.astro";
 import { site } from "@/config/site";
+import { areas } from "@/content/areas";
+import { googleMaps, googleMapsPath } from "@/content/google-maps";
 import { services } from "@/content/services";
 import { localePath, type Lang } from "@/i18n";
 import { t } from "@/i18n/ui";
@@ -31,11 +33,14 @@ const col = "flex flex-col items-start gap-3 text-start";
     <div class={col}>
       <p class={heading}>{copy.footer.services}</p>
       {services.map((s) => <a href={href(`/services/${s.slug}/`)} class={link}>{s.content[lang].name}</a>)}
+      {lang === "he" && <a href={href(googleMapsPath)} class={link}>{googleMaps.name}</a>}
     </div>
 
     <div class={col}>
       <p class={heading}>{copy.footer.company}</p>
       <a href={href("/about/")} class={link}>{copy.nav.about}</a>
+      {lang === "he" && <a href={href("/blog/")} class={link}>{copy.nav.blog}</a>}
+      {lang === "he" && areas.map((area) => <a href={href(area.path)} class={link}>{area.nav}</a>)}
       <a href={href("/contact/")} class={link}>{copy.nav.contact}</a>
       <a href={href("/accessibility/")} class={link}>{copy.footer.accessibility}</a>
       {lang === "en" && <a href="https://optivox.io/" class={link}>Optivox UAE</a>}

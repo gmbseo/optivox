@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const root = "dist";
@@ -26,7 +26,18 @@ function isEnglishHtml(path) {
   return path.endsWith(".html") && (path === "dist/en/index.html" || path.includes("/en/"));
 }
 
+function toNeutral(distHtmlPath) {
+  let rel = distHtmlPath.replace(/^dist/, "");
+  rel = rel.replace(/index\.html$/, "");
+  if (rel.endsWith(".html")) rel = rel.slice(0, -".html".length);
+  if (!rel.endsWith("/")) rel += "/";
+  if (rel === "/en/") return "/";
+  if (rel.startsWith("/en/")) return rel.slice(3);
+  return rel;
+}
+
 const html = files.filter((path) => path.endsWith(".html"));
+const englishNeutrals = new Set(html.filter(isEnglishHtml).map(toNeutral));
 
 for (const path of html) {
   const text = readFileSync(path, "utf8");
@@ -35,11 +46,28 @@ for (const path of html) {
   assert(!text.includes("LocalBusiness") || text.includes("Tel Aviv") || text.includes("תל אביב") || text.includes("ישראל") || text.includes('"IL"'), `${path} keeps the Israel business`);
 
   const hreflangs = [...text.matchAll(/<link rel="alternate" hreflang="[^"]+" href="([^"]+)"/g)].map((match) => match[1]);
+  const neutral = toNeutral(path);
+  const bilingual = englishNeutrals.has(neutral);
   if (!text.includes('name="robots" content="noindex')) {
-    assert(hreflangs.length >= 3, `${path} has hreflang alternates`);
+    if (bilingual) {
+      assert(hreflangs.length >= 3, `${path} has hreflang alternates`);
+      assert(hreflangs.some((href) => new URL(href).pathname.startsWith("/en")), `${path} hreflang includes English`);
+    } else {
+      assert(
+        hreflangs.every((href) => !new URL(href).pathname.startsWith("/en")),
+        `${path} has no hreflang to a missing English page`,
+      );
+    }
   }
   for (const href of hreflangs) {
     assert(href.startsWith("https://optivox.co.il/"), `${path} hreflang stays on co.il (${href})`);
+  }
+  if (isEnglishHtml(path)) {
+    assert(!text.includes('href="/blog/"') && !text.includes('href="/en/blog/"'), `${path} does not link to the Hebrew-only blog`);
+    assert(!text.includes("/areas/"), `${path} does not link to Hebrew-only area pages`);
+    assert(!text.includes("/services/google-maps/"), `${path} does not link to the Hebrew-only Maps page`);
+  } else if (!path.endsWith("/404.html") && path !== "dist/404.html") {
+    assert(text.includes('href="/blog/"'), `${path} links to the blog`);
   }
   assert(!text.includes("/services/local-seo/"), `${path} has no UAE local-seo route`);
 
@@ -66,6 +94,74 @@ for (const path of sitemapFiles) {
 
 const robots = readFileSync("dist/robots.txt", "utf8");
 assert(robots.includes("Sitemap: https://optivox.co.il/sitemap-index.xml"), "Israel robots sitemap");
+
+function read(file) {
+  assert(existsSync(file), `${file} exists`);
+  return existsSync(file) ? readFileSync(file, "utf8") : "";
+}
+
+const newPages = [
+  ["dist/blog/index.html", ["Blog", "BreadcrumbList"], []],
+  ["dist/blog/what-is-geo/index.html", ["BlogPosting", "Article", "FAQPage", "BreadcrumbList", "datePublished"], ["מה זה GEO"]],
+  ["dist/blog/seo-for-small-business/index.html", ["BlogPosting", "FAQPage", "BreadcrumbList"], ["קידום אתרים לעסקים קטנים"]],
+  ["dist/blog/how-to-choose-an-seo-agency/index.html", ["BlogPosting", "FAQPage", "BreadcrumbList"], ["איך לבחור חברת קידום אתרים"]],
+  ["dist/blog/wordpress-seo/index.html", ["BlogPosting", "FAQPage", "BreadcrumbList"], ["קידום אתרים לוורדפרס"]],
+  ["dist/services/google-maps/index.html", ["#service", "FAQPage", "BreadcrumbList"], ["קידום בגוגל מפות", "קידום אתרים מקומי", "Google Business Profile"]],
+  ["dist/areas/tel-aviv/index.html", ["#service", "FAQPage", "BreadcrumbList", '"City"', "דרך מנחם בגין 144", "6492102", "WeWork Midtown"], ["קידום אתרים בתל אביב"]],
+  ["dist/areas/center/index.html", ["#service", "FAQPage", "BreadcrumbList", "AdministrativeArea", "רמת גן", "דרך מנחם בגין 144", "WeWork Midtown"], ["קידום אתרים במרכז"]],
+];
+
+for (const [file, needles, phrases] of newPages) {
+  const text = read(file);
+  const title = text.match(/<title>([^<]*)<\/title>/)?.[1] ?? "";
+  const description = text.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "";
+  assert(title.length > 0 && title.length <= 60, `${file} title length ${title.length}: ${title}`);
+  assert(description.length > 0 && description.length <= 155, `${file} description length ${description.length}`);
+  assert(!text.includes("mailto:"), `${file} publishes no email link`);
+  assert(!text.includes("@gmail") && !text.includes("optivox.manage"), `${file} publishes no email address`);
+  for (const needle of needles) assert(text.includes(needle), `${file} includes ${needle}`);
+  for (const phrase of phrases) assert(text.includes(phrase), `${file} includes ${phrase}`);
+  if (file.includes("/blog/") && file !== "dist/blog/index.html") {
+    assert(text.includes('"#organization"') || text.includes("#organization"), `${file} links the article to the organization`);
+  }
+}
+
+const sitemap = readFileSync("dist/sitemap-0.xml", "utf8");
+for (const url of [
+  "https://optivox.co.il/blog/",
+  "https://optivox.co.il/blog/what-is-geo/",
+  "https://optivox.co.il/blog/seo-for-small-business/",
+  "https://optivox.co.il/blog/how-to-choose-an-seo-agency/",
+  "https://optivox.co.il/blog/wordpress-seo/",
+  "https://optivox.co.il/services/google-maps/",
+  "https://optivox.co.il/areas/tel-aviv/",
+  "https://optivox.co.il/areas/center/",
+]) {
+  assert(sitemap.includes(url), `sitemap lists ${url}`);
+}
+assert(!sitemap.includes("https://optivox.co.il/en/blog/"), "sitemap has no English blog URL");
+assert(!sitemap.includes("https://optivox.co.il/en/areas/"), "sitemap has no English area URL");
+assert(!sitemap.includes("https://optivox.co.il/en/services/google-maps/"), "sitemap has no English Maps URL");
+
+const llms = readFileSync("dist/llms.txt", "utf8");
+assert(llms.includes("https://optivox.co.il/blog/what-is-geo/"), "llms.txt lists the GEO article");
+assert(llms.includes("https://optivox.co.il/services/google-maps/"), "llms.txt lists Maps");
+assert(llms.includes("https://optivox.co.il/areas/tel-aviv/"), "llms.txt lists Tel Aviv");
+assert(llms.includes("https://optivox.co.il/areas/center/"), "llms.txt lists the center");
+
+function articleWords(file) {
+  const raw = readFileSync(file, "utf8");
+  const fm = raw.match(/^---[\s\S]*?\n---\n/)?.[0] ?? "";
+  const body = raw.slice(fm.length);
+  const faqs = [...fm.matchAll(/[qa]: "([^"]*)"/g)].map((match) => match[1]).join(" ");
+  const text = `${body} ${faqs}`.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[#>*_`]/g, " ");
+  return text.split(/\s+/).filter(Boolean).length;
+}
+
+for (const file of readdirSync("src/content/blog")) {
+  const count = articleWords(`src/content/blog/${file}`);
+  assert(count >= 1200 && count <= 1800, `${file} is ${count} words`);
+}
 
 if (failed) {
   console.error(`${failed} Israel assertion(s) failed`);

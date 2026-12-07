@@ -3,6 +3,7 @@ import Icon from "@/components/Icon.astro";
 import Topo from "@/components/Topo.astro";
 import AddressLines from "@/components/AddressLines.astro";
 import { mapEmbedUrl, site } from "@/config/site";
+import { googleMaps } from "@/content/google-maps";
 import { services } from "@/content/services";
 import { localePath, type Lang } from "@/i18n";
 import { t } from "@/i18n/ui";
@@ -208,6 +209,7 @@ const input =
               <label for="service" class={label}>{copy.form.service}</label>
               <select id="service" name="service" class={input}>
                 {services.map((s) => <option value={s.slug}>{s.content[lang].name}</option>)}
+                {lang === "he" && <option value="google-maps">{googleMaps.name}</option>}
                 <option value="not-sure" selected>{copy.form.notSure}</option>
               </select>
             </div>

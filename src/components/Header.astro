@@ -1,8 +1,10 @@
 ---
 import { israelOrigin } from "@/config/domains";
 import { site } from "@/config/site";
+import { googleMaps, googleMapsPath } from "@/content/google-maps";
 import { services } from "@/content/services";
 import { langMeta, localePath, otherLang, stripLang, type Lang } from "@/i18n";
+import { hasEnglishPage } from "@/i18n/routes";
 import { t } from "@/i18n/ui";
 import Icon from "./Icon.astro";
 
@@ -16,9 +18,12 @@ const href = (path: string) => localePath(lang, path);
 const current = stripLang(Astro.url.pathname);
 // Relative by default so localhost and .co.il stay on the same host.
 // On .io, a small script upgrades English→Hebrew to the absolute .co.il URL.
-const switchHref = localePath(otherLang(lang), current);
+const neutral = current.endsWith("/") ? current : `${current}/`;
+const switchNeutral = hasEnglishPage(neutral) ? neutral : "/";
+const switchHref = localePath(otherLang(lang), switchNeutral);
 const switchToIsrael = lang === "en";
 const links = [
+  ...(lang === "he" ? [{ label: copy.nav.blog, path: "/blog/" }] : []),
   { label: copy.nav.about, path: "/about/" },
   { label: copy.nav.contact, path: "/contact/" },
 ];
@@ -72,6 +77,16 @@ const mobileLink = `${mobileLinkBase} text-foreground`;
                   </a>
                 </li>
               ))
+            }
+            {
+              lang === "he" && (
+                <li>
+                  <a href={href(googleMapsPath)} class="block rounded-lg p-3 transition-colors hover:bg-muted">
+                    <span class="font-medium text-foreground">{googleMaps.name}</span>
+                    <span class="mt-1 block text-sm text-muted-foreground">{googleMaps.short}</span>
+                  </a>
+                </li>
+              )
             }
             <li class="border-t border-border pt-2">
               <a href={href("/services/")} class="flex items-center gap-1 rounded-lg p-3 text-sm font-medium text-accent hover:bg-muted">
@@ -140,6 +155,7 @@ const mobileLink = `${mobileLinkBase} text-foreground`;
       <div class="flex flex-col">
         <p class="px-3 pb-2 text-xs font-semibold tracking-wider text-muted-foreground uppercase">{copy.nav.services}</p>
         {services.map((s) => <a href={href(`/services/${s.slug}/`)} class={mobileLink} aria-current={ariaCurrent(`/services/${s.slug}/`)}>{s.content[lang].name}</a>)}
+        {lang === "he" && <a href={href(googleMapsPath)} class={mobileLink} aria-current={ariaCurrent(googleMapsPath)}>{googleMaps.name}</a>}
         <a href={href("/services/")} class:list={[mobileLinkBase, "text-accent"]} aria-current={current === "/services/" ? "page" : undefined}>{copy.nav.allServices}</a>
       </div>
       <div class="flex flex-col border-t border-border pt-4">
