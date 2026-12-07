@@ -1,0 +1,29 @@
+---
+import Icon from "../../src/components/Icon.astro";
+import Topo from "../../src/components/Topo.astro";
+import { ui } from "../content/ui";
+
+interface Props {
+  title: string;
+  body: string;
+}
+
+const { title, body } = Astro.props;
+---
+
+<section class="py-16 sm:py-20 lg:py-24">
+  <div class="container-site">
+    <div class="panel-dark px-6 py-16 text-center sm:px-12 sm:py-20 lg:py-24">
+      <Topo class="text-paper/[0.08]" />
+      <h2 class="h-section mx-auto max-w-3xl text-paper">{title}</h2>
+      <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-paper/75 text-pretty">{body}</p>
+      <div class="mt-10 flex flex-wrap justify-center gap-3">
+        <a href="/contact/" class="btn-sun">
+          {ui.cta.audit}
+          <Icon name="arrow" class="size-4" />
+        </a>
+        <a href="/#services" class="btn-on-dark">{ui.cta.services}</a>
+      </div>
+    </div>
+  </div>
+</section>

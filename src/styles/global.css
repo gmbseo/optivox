@@ -2,6 +2,11 @@
 @import "@fontsource-variable/heebo";
 @import "@fontsource-variable/frank-ruhl-libre";
 
+/* The UAE site lives in /uae and is a separate build. Keep it out of this
+   stylesheet so the Israel build does not pick up those classes.
+   Path is relative to this file: src/styles -> repo root -> uae. */
+@source not "../../uae";
+
 @theme {
   --font-sans: "Heebo Variable", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Frank Ruhl Libre Variable", Georgia, "Times New Roman", serif;

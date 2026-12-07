@@ -1,0 +1,22 @@
+---
+import Icon from "../../src/components/Icon.astro";
+import { ui } from "../content/ui";
+import { whatsappHref } from "../lib/site";
+
+const href = whatsappHref();
+const button =
+  "group relative grid size-14 place-items-center rounded-full text-white shadow-lg shadow-black/25 ring-2 ring-white transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
+const tooltip =
+  "pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-lg bg-ink px-3 py-1.5 text-sm font-medium text-paper opacity-0 transition-opacity max-lg:hidden group-hover:opacity-100 group-focus-visible:opacity-100";
+---
+
+{
+  href && (
+    <nav aria-label={ui.floating.label} class="fixed right-5 bottom-5 z-40 flex flex-col gap-3 print:hidden">
+      <a href={href} target="_blank" rel="noopener" aria-label={ui.floating.whatsapp} class:list={[button, "bg-[#25D366]"]}>
+        <Icon name="chat" class="size-7" />
+        <span class={tooltip}>{ui.floating.whatsapp}</span>
+      </a>
+    </nav>
+  )
+}

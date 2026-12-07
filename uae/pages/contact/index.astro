@@ -1,0 +1,309 @@
+---
+import Icon from "../../../src/components/Icon.astro";
+import Topo from "../../../src/components/Topo.astro";
+import { services } from "../../content/services";
+import { ui } from "../../content/ui";
+import Base from "../../layouts/Base.astro";
+import { breadcrumbNode } from "../../lib/schema";
+import { whatsappHref } from "../../lib/site";
+
+const crumbs = [
+  { name: ui.common.home, path: "/" },
+  { name: ui.nav.contact, path: "/contact/" },
+];
+
+const waLink = whatsappHref();
+const replyWrap = (paragraphs: string[]) =>
+  `<div dir="ltr" lang="en" style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.7;color:#14262a;text-align:left">${paragraphs
+    .map((paragraph) => `<p style="margin:0 0 16px">${paragraph}</p>`)
+    .join("")}</div>`;
+
+const whatsappParagraph = waLink
+  ? `If something is urgent, message us on WhatsApp:<br><a href="${waLink}">WhatsApp</a>`
+  : "If something is urgent, use the contact form again and say so.";
+
+const replies = {
+  contact: {
+    subject: "We got your message | Optivox",
+    html: replyWrap([
+      "Hi {name},",
+      "Thanks for contacting Optivox about work in the UAE. We have your details and will reply shortly.",
+      whatsappParagraph,
+      "Optivox",
+    ]),
+  },
+  audit: {
+    subject: "We've started your visibility check | Optivox",
+    html: replyWrap([
+      "Hi {name},",
+      "Thanks. We've started a short look at how the business shows up on Google, on Maps, and in AI answers. You'll get that note by email.",
+      whatsappParagraph,
+      "Optivox",
+    ]),
+  },
+};
+
+const next = [
+  "We read what you sent, including whether you are in the UAE or expanding from Israel",
+  "We reply, or we send the short visibility note if you asked for one",
+  "If there is a useful next step, we say what it is. If there isn't, we say that too",
+];
+
+const label = "block text-sm font-medium text-ink";
+const input =
+  "mt-2 block w-full rounded-xl border border-border bg-white px-4 py-3 text-base text-foreground shadow-xs transition-colors placeholder:text-muted-foreground/70 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30";
+---
+
+<Base
+  title="Contact Optivox"
+  description="Contact Optivox about work in Dubai and the UAE. Use the form or WhatsApp. There is no Dubai office, no UAE phone number, and no public email."
+  path="/contact/"
+  jsonLd={[breadcrumbNode(crumbs)]}
+>
+  <section class="relative isolate overflow-hidden bg-paper">
+    <Topo class="text-brand/[0.06]" />
+    <div class="container-site pt-16 pb-20 sm:pt-20 sm:pb-24 lg:pt-24">
+      <div class="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
+        <div>
+          <h1 class="text-5xl leading-[1.05] sm:text-6xl">Contact us about work in the UAE</h1>
+          <p class="lead mt-6 max-w-2xl">
+            Tell us about the business. There is no Dubai office and no public email address. This form, or WhatsApp, is how a message reaches us. You can send a general note, or ask for a free visibility check.
+          </p>
+
+          <form
+            id="contact-form"
+            method="POST"
+            action="/contact/thanks/"
+            data-sending="Sending…"
+            class="card mt-10 grid gap-6 border-t-4 border-t-sun shadow-xl shadow-ink/5 sm:grid-cols-2"
+          >
+            <input type="hidden" name="flow" value="contact" />
+            <input type="hidden" name="language" value="en" />
+            <input type="hidden" name="market" value="uae" />
+            <p class="hidden">
+              <label>Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+            </p>
+
+            <div>
+              <label for="name" class={label}>Full name <span class="text-accent" aria-hidden="true">*</span></label>
+              <input id="name" name="name" type="text" required autocomplete="name" class={input} />
+            </div>
+            <div>
+              <label for="business" class={label}>Business name</label>
+              <input id="business" name="business" type="text" autocomplete="organization" class={input} />
+            </div>
+            <div>
+              <label for="email" class={label}>Your email <span class="text-accent" aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" required autocomplete="email" dir="ltr" class={input} />
+            </div>
+            <div>
+              <label for="phone" class={label}>Your phone</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" dir="ltr" class={input} />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="audience" class={label}>Which describes you? <span class="text-accent" aria-hidden="true">*</span></label>
+              <select id="audience" name="audience" required class={input}>
+                <option value="" selected>Select one</option>
+                <option value="uae-business">A business in the UAE</option>
+                <option value="israeli-expanding">An Israeli company expanding to the UAE</option>
+                <option value="other">Something else</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label for="website" class={label}>
+                Website
+                <span class="ms-2 text-sm font-normal text-muted-foreground">(for a visibility check)</span>
+              </label>
+              <input id="website" name="website" type="text" inputmode="url" autocomplete="url" dir="ltr" placeholder="example.com" class={input} />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="gbp" class={label}>
+                Google Maps link
+                <span class="ms-2 text-sm font-normal text-muted-foreground">(for a visibility check)</span>
+              </label>
+              <input id="gbp" name="gbp" type="text" inputmode="url" autocomplete="url" dir="ltr" placeholder="Paste a Google Maps link" class={input} />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="service" class={label}>What can we help with?</label>
+              <select id="service" name="service" class={input}>
+                {services.map((service) => <option value={service.slug}>{service.name}</option>)}
+                <option value="not-sure" selected>Not sure yet</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label for="message" class={label}>Anything else we should know?</label>
+              <textarea id="message" name="message" rows="4" class={input}></textarea>
+            </div>
+            <p
+              data-form-error
+              data-default-error="Sending failed. Try again, or message us on WhatsApp."
+              data-audit-fields-error="For a visibility check, add a website or a Google Maps link."
+              class="hidden text-sm text-red-700 sm:col-span-2"
+              role="alert"
+            >
+              Sending failed. Try again, or message us on WhatsApp.
+            </p>
+            <p class="text-sm text-muted-foreground sm:col-span-2">
+              We use these details only to reply about this message or this check. We don't publish them, and we don't put an email address on this site.
+            </p>
+            <div class="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:flex-wrap">
+              <button type="submit" data-flow="contact" class="btn-secondary shrink-0 disabled:pointer-events-none disabled:opacity-60">
+                <span data-submit-label>Send message</span>
+              </button>
+              <button type="submit" data-flow="audit" class="btn-primary shrink-0 disabled:pointer-events-none disabled:opacity-60">
+                <span data-submit-label>Free visibility check</span>
+                <Icon name="arrow" class="size-4" />
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="flex flex-col gap-5 lg:pt-44">
+          <div class="panel-dark p-7 sm:p-9">
+            <Topo class="text-paper/[0.07]" />
+            <h2 class="text-2xl text-paper">What happens next</h2>
+            <ol class="mt-6 flex flex-col gap-5">
+              {
+                next.map((step, index) => (
+                  <li class="flex gap-4">
+                    <span class="flex size-7 shrink-0 items-center justify-center rounded-full bg-sun text-sm font-semibold text-ink">{index + 1}</span>
+                    <span class="leading-relaxed text-paper/85">{step}</span>
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+          <div class="card">
+            <h2 class="text-2xl">Or message us directly</h2>
+            <p class="mt-4 leading-relaxed text-muted-foreground">
+              WhatsApp uses the same number as the Israel site. It is not a UAE landline, and it is not published as a phone number to call.
+            </p>
+            {
+              waLink && (
+                <a href={waLink} rel="noopener" class="mt-5 inline-flex items-center gap-3 font-medium text-foreground hover:text-brand">
+                  <Icon name="chat" class="size-4 text-accent" />
+                  WhatsApp
+                </a>
+              )
+            }
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<pre id="contact-replies" hidden>{JSON.stringify(replies)}</pre>
+
+<script>
+  type Flow = "contact" | "audit";
+
+  const applyServiceFromLocation = () => {
+    const fromQuery = new URLSearchParams(window.location.search).get("service");
+    const hash = window.location.hash.replace(/^#/, "");
+    const fromHash = hash.startsWith("service=") ? decodeURIComponent(hash.slice("service=".length)) : null;
+    const requested = fromQuery || fromHash;
+    const select = document.querySelector<HTMLSelectElement>("#service");
+    if (requested && select && [...select.options].some((option) => option.value === requested)) {
+      select.value = requested;
+    }
+  };
+  applyServiceFromLocation();
+  window.addEventListener("hashchange", applyServiceFromLocation);
+
+  const field = (form: HTMLFormElement, name: string) =>
+    (form.querySelector<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(`[name="${name}"]`)?.value ?? "").trim();
+
+  const form = document.querySelector<HTMLFormElement>("#contact-form");
+  if (form) {
+    const errorEl = form.querySelector<HTMLElement>("[data-form-error]");
+    const flowInput = form.querySelector<HTMLInputElement>('[name="flow"]');
+    const website = form.querySelector<HTMLInputElement>("#website");
+    const buttons = [...form.querySelectorAll<HTMLButtonElement>('button[type="submit"]')];
+    const replies = JSON.parse(document.getElementById("contact-replies")?.textContent ?? "{}") as Record<
+      Flow,
+      { subject?: string; html?: string }
+    >;
+    let activeFlow: Flow = "contact";
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        activeFlow = button.dataset.flow === "audit" ? "audit" : "contact";
+        if (flowInput) flowInput.value = activeFlow;
+      });
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const honeypot = form.querySelector<HTMLInputElement>('[name="bot-field"]');
+      if (honeypot?.value) {
+        window.location.assign(form.action);
+        return;
+      }
+
+      const flow = activeFlow;
+      if (flowInput) flowInput.value = flow;
+
+      if (flow === "audit" && !field(form, "website") && !field(form, "gbp")) {
+        if (errorEl) {
+          errorEl.textContent = errorEl.dataset.auditFieldsError ?? errorEl.dataset.defaultError ?? "";
+          errorEl.classList.remove("hidden");
+        }
+        website?.focus();
+        return;
+      }
+
+      const webhook = import.meta.env.PUBLIC_MAKE_WEBHOOK_URL ?? "";
+      const name = field(form, "name");
+      const reply = replies[flow];
+      const idleLabels = new Map(buttons.map((button) => [button, button.querySelector("[data-submit-label]")?.textContent ?? ""]));
+
+      errorEl?.classList.add("hidden");
+      buttons.forEach((button) => {
+        button.disabled = true;
+        const label = button.querySelector("[data-submit-label]");
+        if (label && button.dataset.flow === flow) label.textContent = form.dataset.sending ?? idleLabels.get(button) ?? "";
+      });
+
+      try {
+        if (!webhook) throw new Error("Make webhook is not configured");
+        const response = await fetch(webhook, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            flow,
+            name,
+            business: field(form, "business"),
+            email: field(form, "email"),
+            phone: field(form, "phone"),
+            website: field(form, "website"),
+            gbp: field(form, "gbp"),
+            service: field(form, "service"),
+            audience: field(form, "audience"),
+            market: field(form, "market"),
+            language: field(form, "language"),
+            origin: location.origin,
+            message: field(form, "message"),
+            reply_subject: reply?.subject ?? "",
+            reply_html: (reply?.html ?? "").replaceAll("{name}", name),
+          }),
+        });
+        if (!response.ok) throw new Error(`Make webhook ${response.status}`);
+        const thanks = new URL(form.action, location.origin);
+        thanks.searchParams.set("flow", flow);
+        window.location.assign(thanks.toString());
+      } catch {
+        buttons.forEach((button) => {
+          button.disabled = false;
+          const label = button.querySelector("[data-submit-label]");
+          if (label) label.textContent = idleLabels.get(button) ?? "";
+        });
+        if (errorEl) {
+          errorEl.textContent = errorEl.dataset.defaultError ?? "";
+          errorEl.classList.remove("hidden");
+        }
+      }
+    });
+  }
+</script>

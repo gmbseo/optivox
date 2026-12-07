@@ -38,6 +38,7 @@ const col = "flex flex-col items-start gap-3 text-start";
       <a href={href("/about/")} class={link}>{copy.nav.about}</a>
       <a href={href("/contact/")} class={link}>{copy.nav.contact}</a>
       <a href={href("/accessibility/")} class={link}>{copy.footer.accessibility}</a>
+      {lang === "en" && <a href="https://optivox.io/" class={link}>Optivox UAE</a>}
     </div>
 
     <div class={col}>

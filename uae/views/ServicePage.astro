@@ -1,0 +1,141 @@
+---
+import Faq from "../../src/components/Faq.astro";
+import Icon from "../../src/components/Icon.astro";
+import Steps from "../../src/components/Steps.astro";
+import Topo from "../../src/components/Topo.astro";
+import CtaBand from "../components/CtaBand.astro";
+import ServiceCard from "../components/ServiceCard.astro";
+import { getService, type ServiceSlug } from "../content/services";
+import { ui } from "../content/ui";
+import Base from "../layouts/Base.astro";
+import { breadcrumbNode, faqNode, serviceNode } from "../lib/schema";
+
+interface Props {
+  slug: ServiceSlug;
+}
+
+const { slug } = Astro.props;
+const service = getService(slug);
+const path = `/services/${slug}/`;
+const bridge = getService(service.bridge.slug);
+const crumbs = [
+  { name: ui.common.home, path: "/" },
+  { name: service.name, path },
+];
+---
+
+<Base
+  title={service.metaTitle}
+  description={service.metaDescription}
+  path={path}
+  jsonLd={[
+    serviceNode({ name: service.name, description: service.intro, path }),
+    faqNode(path, service.faqs),
+    breadcrumbNode(crumbs),
+  ]}
+>
+  <section class="bg-paper">
+    <div class="container-site pt-16 pb-16 sm:pt-20 sm:pb-20 lg:pt-24 lg:pb-24">
+      <div class="max-w-3xl">
+        <p class="eyebrow">{service.eyebrow}</p>
+        <h1 class="mt-5 text-[2.6rem] leading-[1.06] sm:text-5xl lg:text-6xl">{service.h1}</h1>
+        <p class="lead mt-6">{service.intro}</p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a href={`/contact/#service=${slug}`} class="btn-primary">
+            {ui.cta.audit}
+            <Icon name="arrow" class="size-4" />
+          </a>
+          <a href="#included" class="btn-secondary">{ui.common.included}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-site grid gap-8 lg:grid-cols-2 lg:gap-20">
+      <div>
+        <p class="eyebrow">{ui.common.challenge}</p>
+        <h2 class="h-section mt-4">{service.problem.title}</h2>
+      </div>
+      <div class="lg:pt-12">
+        <p class="lead">{service.problem.body}</p>
+        <p class="mt-6 text-lg leading-relaxed text-muted-foreground">
+          {service.bridge.before}<a href={`/services/${bridge.slug}/`} class="font-semibold text-brand hover:text-accent">{bridge.name}</a>{service.bridge.after}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-20 sm:pb-24 lg:pb-32" aria-labelledby="included">
+    <div class="container-site">
+      <h2 id="included" class="h-section scroll-mt-24">{ui.common.included}</h2>
+      <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          service.included.map((item) => (
+            <li class="rounded-[var(--radius-card)] bg-muted p-7 sm:p-8">
+              <span class="flex size-10 items-center justify-center rounded-full bg-white text-accent shadow-sm">
+                <Icon name="check" class="size-4" strokeWidth={2.75} />
+              </span>
+              <h3 class="mt-6 text-lg">{item.title}</h3>
+              <p class="mt-2 leading-relaxed text-muted-foreground">{item.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Steps id="process-title" lang="en" eyebrow={ui.common.process} title={ui.common.how} steps={service.process} />
+
+  <section class="section">
+    <div class="container-site grid gap-5 md:grid-cols-2">
+      <div class="panel-dark p-8 sm:p-10">
+        <Topo class="text-paper/[0.07]" />
+        <h2 class="text-3xl text-paper">{ui.common.goodFit}</h2>
+        <ul class="mt-7 flex flex-col gap-4">
+          {
+            service.fit.map((line) => (
+              <li class="flex gap-3 leading-relaxed text-paper/90">
+                <span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-sun text-ink">
+                  <Icon name="check" class="size-3.5" strokeWidth={3} />
+                </span>
+                {line}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="rounded-[var(--radius-panel)] bg-muted p-8 sm:p-10">
+        <h2 class="text-3xl">{ui.common.notFit}</h2>
+        <ul class="mt-7 flex flex-col gap-4">
+          {
+            service.notFit.map((line) => (
+              <li class="flex gap-3 leading-relaxed text-muted-foreground">
+                <span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-white text-muted-foreground">
+                  <Icon name="x" class="size-3.5" strokeWidth={3} />
+                </span>
+                {line}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <Faq title={ui.common.faq} faqs={service.faqs} />
+
+  <section class="pb-4" aria-labelledby="related-title">
+    <div class="container-site">
+      <h2 id="related-title" class="h-section">{ui.common.related}</h2>
+      <div class="mt-10 grid gap-5 md:grid-cols-2">
+        {service.related.map((relatedSlug, index) => <ServiceCard service={getService(relatedSlug)} index={index} />)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Start with a look at where you stand"
+    body="Tell us what you sell and where you sell it in the UAE. If you want, ask for a free visibility check of the site, Google, and Maps. We reply through the form or on WhatsApp. Nothing is published about you, and there is no commitment."
+  />
+</Base>

@@ -1,0 +1,192 @@
+---
+import Faq from "../../src/components/Faq.astro";
+import Icon from "../../src/components/Icon.astro";
+import Steps from "../../src/components/Steps.astro";
+import Topo from "../../src/components/Topo.astro";
+import CtaBand from "../components/CtaBand.astro";
+import ServiceCard from "../components/ServiceCard.astro";
+import { services } from "../content/services";
+import { ui } from "../content/ui";
+import Base from "../layouts/Base.astro";
+import { faqNode } from "../lib/schema";
+
+const faqs = [
+  {
+    q: "Do you have an office in Dubai?",
+    a: "No. Optivox does not have a Dubai or Abu Dhabi office, and this site does not publish an address or a UAE phone number. You reach us through the contact form or WhatsApp. The company is based in Tel Aviv. The office address and phone are on optivox.co.il, because that is where the office is.",
+  },
+  {
+    q: "Who is this for?",
+    a: "Two groups. Businesses that already operate in the UAE, especially Dubai and Abu Dhabi, and want a site and a search presence that describe that. And Israeli companies expanding into the UAE, who need English pages for this market rather than a translation of their Israel site.",
+  },
+  {
+    q: "What do you actually do?",
+    a: "Four services: website design and development, local SEO for Google Business Profile and Maps, SEO for Google's ordinary results, and AI search optimization so answer engines can describe you accurately. You can hire one of them. They are built to sit on top of each other.",
+  },
+  {
+    q: "Can you put our business on Google Maps in Dubai if we have no office there?",
+    a: "No. A map listing needs a real location or a real service-area operation, under Google's rules. A virtual office does not qualify, and we won't create a listing that pretends it does. Until you have a genuine presence, the useful work is the website and ordinary SEO.",
+  },
+  {
+    q: "How does this site relate to optivox.co.il?",
+    a: "Same company, two markets. optivox.co.il is the Israel site, in Hebrew and English. This site is written for the UAE. The pages are not translations of each other, and we do not mark them up as if they were.",
+  },
+];
+
+const audiences = [
+  {
+    title: "Businesses in the UAE",
+    body: "You already sell in Dubai, Abu Dhabi, or both. The site and, if you are eligible, the Google profile should describe that operation in the words your customers use.",
+    href: "/services/local-seo/",
+    label: "Local SEO in Dubai",
+  },
+  {
+    title: "Israeli companies expanding here",
+    body: "The offer works at home. The UAE needs its own English pages. Local SEO comes later, and only if the presence here is real. The Israel site stays the Israel site.",
+    href: "/services/website-development/",
+    label: "Website design in Dubai",
+  },
+];
+
+const principles = [
+  { icon: "target" as const, title: "Enquiries, not trophies", body: "Calls, forms, and messages are the point. A ranking with no enquiry is not a result we will dress up." },
+  { icon: "shield" as const, title: "Nothing invented", body: "Pages say what is true. We don't add quotes, awards, or rankings to make a thin story look finished." },
+  { icon: "pin" as const, title: "No fake address", body: "We will not list a Dubai office, for ourselves or for you, unless the location is real and staffed." },
+  { icon: "message" as const, title: "Plain English", body: "You should be able to read what we did and why, without a glossary. The pages we write for you are held to the same standard." },
+];
+
+const process = [
+  { title: "You tell us the business", body: "What you sell, where in the UAE you sell it, and whether you already have a site or a Google profile." },
+  { title: "We look, then we say", body: "A short read of Google, Maps, and the current site. If a service won't help yet, we say that." },
+  { title: "The first useful piece of work", body: "Often the website. Sometimes the profile. Sometimes a handful of pages. Not all four services on day one unless they are all needed." },
+  { title: "You see what changed", body: "Edits, pages, and what Search Console or the profile actually shows. No score we made up." },
+];
+
+const places = [
+  { label: "Google Search", query: "fit-out company in Dubai" },
+  { label: "Google Maps", query: "clinic in Abu Dhabi" },
+  { label: "AI answers", query: "Who would you recommend in Dubai Marina?" },
+];
+---
+
+<Base
+  title="Optivox | Website design, SEO and AI search in Dubai"
+  description="Website design, SEO, local SEO and AI search for businesses in Dubai and the UAE, including Israeli companies expanding here. Contact by form or WhatsApp."
+  path="/"
+  jsonLd={[faqNode("/", faqs)]}
+>
+  <section class="relative isolate overflow-hidden rounded-b-[2.5rem] bg-brand-deep text-paper lg:rounded-b-[4rem]">
+    <Topo class="text-paper/[0.06]" />
+    <div class="pointer-events-none absolute -end-48 -top-24 -z-10 size-[42rem] rounded-full bg-accent/25 blur-[140px]" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -start-40 bottom-0 -z-10 size-[30rem] rounded-full bg-sun/10 blur-[120px]" aria-hidden="true"></div>
+
+    <div class="container-site grid items-center gap-14 pt-14 pb-16 sm:pt-20 lg:grid-cols-[1.1fr_1fr] lg:gap-10 lg:pt-24 lg:pb-24">
+      <div>
+        <h1 class="text-[2.75rem] leading-[1.08] text-paper sm:text-6xl lg:text-[4.25rem]">
+          <span class="block">Website design in Dubai.</span>
+          <span class="block">Found on Google.</span>
+          <span class="text-sun">Named accurately by AI.</span>
+        </h1>
+        <p class="mt-8 max-w-xl text-lg leading-relaxed text-pretty text-paper/75 sm:text-xl">
+          Optivox builds the site, the Google presence, and the pages that answer engines can quote. For businesses in the UAE, and for Israeli companies expanding here. There is no Dubai office. Write to us, or message us on WhatsApp.
+        </p>
+        <div class="mt-10 flex flex-wrap gap-3">
+          <a href="/contact/" class="btn-sun">
+            {ui.cta.audit}
+            <Icon name="arrow" class="size-4" />
+          </a>
+          <a href="#services" class="btn-on-dark">{ui.cta.services}</a>
+        </div>
+        <p class="mt-6 flex items-center gap-2 text-sm text-paper/60">
+          <Icon name="check" class="size-4 text-sun" strokeWidth={2.5} />
+          A personal look at the site and the listing. No commitment, and no automated report.
+        </p>
+      </div>
+
+      <div class="mx-auto flex w-full max-w-md flex-col gap-3 text-start lg:max-w-lg" aria-hidden="true">
+        {
+          places.map((place) => (
+            <div class="rounded-2xl bg-white p-4 text-foreground shadow-2xl shadow-black/40 ring-1 ring-black/5">
+              <p class="text-xs font-semibold text-ink">{place.label}</p>
+              <p class="mt-2 text-sm text-muted-foreground">{place.query}</p>
+              <p class="mt-3 inline-flex rounded-full bg-accent/10 px-3 py-1 text-xs font-semibold text-brand">Your business</p>
+            </div>
+          ))
+        }
+        <p class="text-xs text-paper/45">Illustration of the kinds of searches. Not a ranking.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="audience-title">
+    <div class="container-site">
+      <p class="eyebrow">Who it's for</p>
+      <h2 id="audience-title" class="h-section mt-4 max-w-3xl">Two kinds of company, one market</h2>
+      <div class="mt-12 grid gap-5 md:grid-cols-2">
+        {
+          audiences.map((audience) => (
+            <article class="rounded-[var(--radius-card)] bg-muted p-7 sm:p-9">
+              <h3 class="text-2xl">{audience.title}</h3>
+              <p class="mt-4 leading-relaxed text-muted-foreground">{audience.body}</p>
+              <a href={audience.href} class="mt-6 inline-flex items-center gap-2 font-semibold text-brand hover:text-accent">
+                {audience.label}
+                <Icon name="arrow" class="size-4" />
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-20 sm:pb-24 lg:pb-32" id="services" aria-labelledby="services-title">
+    <div class="container-site">
+      <p class="eyebrow">Services</p>
+      <h2 id="services-title" class="h-section mt-4 max-w-3xl">Four services. Hire the one that matches where you are.</h2>
+      <p class="lead mt-5 max-w-2xl">
+        Website design and web development come first when the site can't explain you. Local SEO is for Google Maps, and only when the location is real. SEO covers the ordinary results. AI search optimization is how those same pages get quoted.
+      </p>
+      <div class="mt-12 grid gap-5 md:grid-cols-2">
+        {services.map((service, index) => <ServiceCard service={service} index={index} heading="h3" />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-20 sm:pb-24" aria-labelledby="principles-title">
+    <div class="container-site">
+      <h2 id="principles-title" class="h-section">What we will not dress up</h2>
+      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          principles.map((item) => (
+            <article class="rounded-[var(--radius-card)] bg-muted p-7 sm:p-8">
+              <span class="flex size-12 items-center justify-center rounded-full bg-white text-brand shadow-sm">
+                <Icon name={item.icon} class="size-5" strokeWidth={1.75} />
+              </span>
+              <h3 class="mt-6 text-lg">{item.title}</h3>
+              <p class="mt-2 leading-relaxed text-muted-foreground">{item.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <Steps
+    id="process-title"
+    lang="en"
+    eyebrow="How a project starts"
+    title="We look before we propose a retainer"
+    steps={process}
+  />
+
+  <Faq
+    title={ui.common.faq}
+    intro="The short version of how this site works. If your question isn't here, the contact form is."
+    faqs={faqs}
+  />
+
+  <CtaBand
+    title="Want a straight read on the current site?"
+    body="Send the website, the Google Maps link if you have one, and where you operate. We'll tell you what is in the way, and which of the four services is worth doing first."
+  />
+</Base>
