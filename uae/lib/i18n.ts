@@ -2,8 +2,25 @@ import { uaeUrl } from "./site";
 
 export type Lang = "en" | "ar";
 
-/** Paths that have an Arabic counterpart on optivox.io. */
-const translated = new Set(["/blog/", "/blog/google-ai-search-guidance-2026/"]);
+/** Paths that have an Arabic counterpart on optivox.io. English path, trailing slash. */
+const translated = new Set([
+  "/",
+  "/about/",
+  "/contact/",
+  "/contact/thanks/",
+  "/404/",
+  "/blog/",
+  "/blog/google-ai-search-guidance-2026/",
+  "/services/website-development/",
+  "/services/local-seo/",
+  "/services/seo/",
+  "/services/ai-search-optimization/",
+]);
+
+export function pageHref(path: string, lang: Lang): string {
+  const en = englishPath(path);
+  return lang === "ar" && translated.has(en) ? arabicPath(en) : en;
+}
 
 export function langFromPath(path: string): Lang {
   return path === "/ar" || path.startsWith("/ar/") ? "ar" : "en";

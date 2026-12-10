@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { blogPosts } from "../content/blog";
-import { services } from "../content/services";
+import { localize, services } from "../content/services";
 import { israelEnglishUrl, israelSiteUrl, uaeUrl, whatsappHref } from "../lib/site";
 
 export const GET: APIRoute = () => {
@@ -36,6 +36,16 @@ export const GET: APIRoute = () => {
     ...blogPosts.map(
       (post) => `- [${post.ar.title}](${uaeUrl(`/ar/blog/${post.slug}/`)}) (${post.published}): ${post.ar.description}`,
     ),
+    "",
+    "## صفحات بالعربية",
+    "",
+    `- [الرئيسية](${uaeUrl("/ar/")}): تصميم مواقع وتحسين بحث وتحسين محلي وبحث بالذكاء الاصطناعي في دبي والإمارات.`,
+    ...services.map((service) => {
+      const copy = localize(service, "ar");
+      return `- [${copy.name}](${uaeUrl(`/ar/services/${service.slug}/`)}): ${copy.short}`;
+    }),
+    `- [من نحن](${uaeUrl("/ar/about/")}): شركة واحدة، سوقان. المقر في تل أبيب. لا مكتب في الإمارات.`,
+    `- [تواصلوا معنا](${uaeUrl("/ar/contact/")}): نموذج أو واتساب. فحص ظهور مجاني اختياري.`,
     "",
   ].filter((line) => line !== undefined);
 

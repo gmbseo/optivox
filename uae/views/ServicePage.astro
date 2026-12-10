@@ -5,8 +5,9 @@ import Steps from "../../src/components/Steps.astro";
 import Topo from "../../src/components/Topo.astro";
 import CtaBand from "../components/CtaBand.astro";
 import ServiceCard from "../components/ServiceCard.astro";
-import { getService, type ServiceSlug } from "../content/services";
-import { ui } from "../content/ui";
+import { getService, localize, type ServiceSlug } from "../content/services";
+import { useUi } from "../content/ui";
+import { langFromPath, pageHref } from "../lib/i18n";
 import Base from "../layouts/Base.astro";
 import { breadcrumbNode, faqNode, serviceNode } from "../lib/schema";
 
@@ -15,11 +16,14 @@ interface Props {
 }
 
 const { slug } = Astro.props;
-const service = getService(slug);
-const path = `/services/${slug}/`;
-const bridge = getService(service.bridge.slug);
+const lang = langFromPath(Astro.url.pathname);
+const ui = useUi(lang);
+const href = (path: string) => pageHref(path, lang);
+const service = localize(getService(slug), lang);
+const path = href(`/services/${slug}/`);
+const bridge = localize(getService(service.bridge.slug), lang);
 const crumbs = [
-  { name: ui.common.home, path: "/" },
+  { name: ui.common.home, path: href("/") },
   { name: service.name, path },
 ];
 ---
@@ -41,7 +45,7 @@ const crumbs = [
         <h1 class="mt-5 text-[2.6rem] leading-[1.06] sm:text-5xl lg:text-6xl">{service.h1}</h1>
         <p class="lead mt-6">{service.intro}</p>
         <div class="mt-9 flex flex-wrap gap-3">
-          <a href={`/contact/#service=${slug}`} class="btn-primary">
+          <a href={`${href("/contact/")}#service=${slug}`} class="btn-primary">
             {ui.cta.audit}
             <Icon name="arrow" class="size-4" />
           </a>
@@ -60,7 +64,7 @@ const crumbs = [
       <div class="lg:pt-12">
         <p class="lead">{service.problem.body}</p>
         <p class="mt-6 text-lg leading-relaxed text-muted-foreground">
-          {service.bridge.before}<a href={`/services/${bridge.slug}/`} class="font-semibold text-brand hover:text-accent">{bridge.name}</a>{service.bridge.after}
+          {service.bridge.before}<a href={href(`/services/${bridge.slug}/`)} class="font-semibold text-brand hover:text-accent">{bridge.name}</a>{service.bridge.after}
         </p>
       </div>
     </div>
@@ -127,13 +131,17 @@ const crumbs = [
     slug === "ai-search-optimization" && (
       <section class="pb-4" aria-labelledby="guidance-title">
         <div class="container-site">
-          <h2 id="guidance-title" class="text-3xl">From Google, December 2026</h2>
+          <h2 id="guidance-title" class="text-3xl">{lang === "ar" ? "من جوجل، ديسمبر 2026" : "From Google, December 2026"}</h2>
           <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            Google published official guidance for AI Overviews and AI Mode, and said this work is still SEO.
+            {
+              lang === "ar"
+                ? "نشرت جوجل إرشادات رسمية لـ AI Overviews وAI Mode، وقالت إن هذا العمل ما زال تحسين محركات بحث."
+                : "Google published official guidance for AI Overviews and AI Mode, and said this work is still SEO."
+            }
           </p>
-          <a href="/blog/google-ai-search-guidance-2026/" class="mt-5 inline-flex items-center gap-2 font-semibold text-brand hover:text-accent">
-            Read the summary
-            <Icon name="arrow" class="size-4" />
+          <a href={href("/blog/google-ai-search-guidance-2026/")} class="mt-5 inline-flex items-center gap-2 font-semibold text-brand hover:text-accent">
+            {lang === "ar" ? "اقرأوا الملخص" : "Read the summary"}
+            <Icon name="arrow" class="size-4 flip-rtl" />
           </a>
         </div>
       </section>
@@ -152,7 +160,11 @@ const crumbs = [
   </section>
 
   <CtaBand
-    title="Start with a look at where you stand"
-    body="Tell us what you sell and where you sell it in the UAE. If you want, ask for a free visibility check of the site, Google, and Maps. We reply through the form or on WhatsApp. Nothing is published about you, and there is no commitment."
+    title={lang === "ar" ? "نبدأ بنظرة إلى أين تقفون" : "Start with a look at where you stand"}
+    body={
+      lang === "ar"
+        ? "قولوا لنا ماذا تبيعون وأين تبيعونه في الإمارات. إذا أردتم، اطلبوا فحص ظهور مجاني للموقع وجوجل والخرائط. نرد عبر النموذج أو واتساب. لا يُنشر شيء عنكم، ولا التزام."
+        : "Tell us what you sell and where you sell it in the UAE. If you want, ask for a free visibility check of the site, Google, and Maps. We reply through the form or on WhatsApp. Nothing is published about you, and there is no commitment."
+    }
   />
 </Base>

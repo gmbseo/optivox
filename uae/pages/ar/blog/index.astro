@@ -5,7 +5,7 @@ import Base from "../../../layouts/Base.astro";
 import { breadcrumbNode } from "../../../lib/schema";
 
 const crumbs = [
-  { name: "الرئيسية", path: "/" },
+  { name: "الرئيسية", path: "/ar/" },
   { name: "المدونة", path: "/ar/blog/" },
 ];
 ---
@@ -20,7 +20,7 @@ const crumbs = [
     <div class="container-site pt-16 sm:pt-20 lg:pt-24">
       <nav aria-label="مسار الصفحة" class="text-sm text-muted-foreground">
         <ol class="flex flex-wrap items-center gap-2">
-          <li><a href="/">الرئيسية</a></li>
+          <li><a href="/ar/">الرئيسية</a></li>
           <li aria-hidden="true">/</li>
           <li class="text-ink">المدونة</li>
         </ol>

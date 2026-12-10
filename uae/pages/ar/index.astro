@@ -1,0 +1,178 @@
+---
+import Faq from "../../../src/components/Faq.astro";
+import Icon from "../../../src/components/Icon.astro";
+import Steps from "../../../src/components/Steps.astro";
+import Topo from "../../../src/components/Topo.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import ServiceCard from "../../components/ServiceCard.astro";
+import { services } from "../../content/services";
+import { useUi } from "../../content/ui";
+import Base from "../../layouts/Base.astro";
+import { faqNode } from "../../lib/schema";
+
+const ui = useUi("ar");
+const faqs = [
+  {
+    q: "هل لديكم مكتب في دبي؟",
+    a: "لا. ليس لدى Optivox مكتب في دبي أو أبوظبي، وهذا الموقع لا ينشر عنواناً ولا رقم هاتف إماراتياً. تصلون إلينا عبر نموذج التواصل أو واتساب. الشركة في تل أبيب. عنوان المكتب والهاتف على optivox.co.il، لأن المكتب هناك.",
+  },
+  {
+    q: "لمن هذا الموقع؟",
+    a: "لفئتين. أنشطة تعمل أصلاً في الإمارات، خصوصاً دبي وأبوظبي، وتريد موقعاً وحضوراً في البحث يصف ذلك. وشركات إسرائيلية تتوسع إلى الإمارات وتحتاج صفحات إنجليزية لهذا السوق لا ترجمة لموقعها في إسرائيل.",
+  },
+  {
+    q: "ماذا تفعلون فعلاً؟",
+    a: "أربع خدمات: تصميم المواقع وتطويرها، وتحسين محلي لملف النشاط التجاري على جوجل والخرائط، وتحسين البحث للنتائج العادية، وتحسين الظهور في بحث الذكاء الاصطناعي حتى تصفكم محركات الإجابة بدقة. يمكنكم استئجار واحدة. وهي مبنية لتستند إلى بعضها.",
+  },
+  {
+    q: "هل يمكنكم وضع نشاطنا على خرائط جوجل في دبي إذا لم يكن لدينا مكتب هناك؟",
+    a: "لا. ملف الخريطة يحتاج موقعاً حقيقياً أو تشغيل منطقة خدمة حقيقي، وفق قواعد جوجل. المكتب الوهمي لا يُقبل، ولن ننشئ ملفاً يتظاهر بذلك. إلى أن يوجد حضور حقيقي، العمل المفيد هو الموقع والبحث العادي.",
+  },
+  {
+    q: "ما علاقة هذا الموقع بـ optivox.co.il؟",
+    a: "الشركة نفسها، سوقان. optivox.co.il موقع إسرائيل، بالعبرية والإنجليزية. هذا الموقع مكتوب للإمارات. الصفحات ليست ترجمة بعضها لبعض بين الموقعين، ولا نعلّمها كأنهما كذلك.",
+  },
+];
+const audiences = [
+  {
+    title: "أنشطة في الإمارات",
+    body: "تبيعون أصلاً في دبي أو أبوظبي أو الاثنتين. الموقع، وإذا كنتم مؤهلين، ملف جوجل يجب أن يصف ذلك التشغيل بكلمات عملائكم.",
+    href: "/ar/services/local-seo/",
+    label: "تحسين محلي في دبي",
+  },
+  {
+    title: "شركات إسرائيلية تتوسع إلى هنا",
+    body: "العرض يعمل في بلدكم. الإمارات تحتاج صفحاتها الإنجليزية. التحسين المحلي يأتي لاحقاً، وفقط إذا كان الحضور هنا حقيقياً. موقع إسرائيل يبقى موقع إسرائيل.",
+    href: "/ar/services/website-development/",
+    label: "تصميم مواقع في دبي",
+  },
+];
+const principles = [
+  { icon: "target" as const, title: "استفسارات، لا كؤوس", body: "المكالمات والنماذج والرسائل هي المقصود. ترتيب بلا استفسار ليس نتيجة نزيّنها." },
+  { icon: "shield" as const, title: "لا شيء مخترع", body: "الصفحات تقول ما هو صحيح. لا نضيف اقتباسات أو جوائز أو ترتيبات لنجعل قصة رقيقة تبدو مكتملة." },
+  { icon: "pin" as const, title: "لا عنوان مزيف", body: "لن ندرج مكتباً في دبي، لنا أو لكم، إلا إذا كان المكان حقيقياً ويعمل فيه أحد." },
+  { icon: "message" as const, title: "لغة واضحة", body: "يجب أن تستطيعوا قراءة ما فعلناه ولماذا، بلا معجم. الصفحات التي نكتبها لكم تُحاسب بالمعيار نفسه." },
+];
+const process = [
+  { title: "تخبروننا عن النشاط", body: "ماذا تبيعون، وأين في الإمارات تبيعونه، وهل لديكم موقع أو ملف على جوجل." },
+  { title: "ننظر، ثم نقول", body: "قراءة قصيرة لجوجل والخرائط والموقع الحالي. إذا كانت خدمة لن تساعد بعد، نقول ذلك." },
+  { title: "أول عمل مفيد", body: "غالباً الموقع. أحياناً الملف. أحياناً حفنة صفحات. ليس الخدمات الأربع في اليوم الأول إلا إذا كانت كلها مطلوبة." },
+  { title: "ترون ما تغيّر", body: "التعديلات والصفحات وما يعرضه Search Console أو الملف فعلاً. لا درجة اخترعناها." },
+];
+const places = [
+  { label: "بحث جوجل", query: "شركة تشطيبات في دبي" },
+  { label: "خرائط جوجل", query: "عيادة في أبوظبي" },
+  { label: "إجابات الذكاء الاصطناعي", query: "من توصون به في دبي مارينا؟" },
+];
+---
+
+<Base
+  title="Optivox | تصميم مواقع وتحسين بحث وذكاء اصطناعي في دبي"
+  description="تصميم مواقع وتحسين بحث وتحسين محلي وبحث بالذكاء الاصطناعي للأنشطة في دبي والإمارات، بما في ذلك الشركات الإسرائيلية التي تتوسع إلى هنا. التواصل بالنموذج أو واتساب."
+  path="/ar/"
+  jsonLd={[faqNode("/ar/", faqs, "ar")]}
+>
+  <section class="relative isolate overflow-hidden rounded-b-[2.5rem] bg-brand-deep text-paper lg:rounded-b-[4rem]">
+    <Topo class="text-paper/[0.06]" />
+    <div class="pointer-events-none absolute -end-48 -top-24 -z-10 size-[42rem] rounded-full bg-accent/25 blur-[140px]" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -start-40 bottom-0 -z-10 size-[30rem] rounded-full bg-sun/10 blur-[120px]" aria-hidden="true"></div>
+    <div class="container-site grid items-center gap-14 pt-14 pb-16 sm:pt-20 lg:grid-cols-[1.1fr_1fr] lg:gap-10 lg:pt-24 lg:pb-24">
+      <div>
+        <h1 class="text-[2.75rem] leading-[1.08] text-paper sm:text-6xl lg:text-[4.25rem]">
+          <span class="block">تصميم مواقع في دبي.</span>
+          <span class="block">يُعثر عليه في جوجل.</span>
+          <span class="text-sun">وتسمّيه إجابات الذكاء الاصطناعي بدقة.</span>
+        </h1>
+        <p class="mt-8 max-w-xl text-lg leading-relaxed text-pretty text-paper/75 sm:text-xl">
+          تبني Optivox الموقع، والحضور على جوجل، والصفحات التي تستطيع محركات الإجابة اقتباسها. للأنشطة في الإمارات، وللشركات الإسرائيلية التي تتوسع إلى هنا. لا مكتب في دبي. اكتبوا إلينا، أو راسلونا على واتساب.
+        </p>
+        <div class="mt-10 flex flex-wrap gap-3">
+          <a href="/ar/contact/" class="btn-sun">
+            {ui.cta.audit}
+            <Icon name="arrow" class="size-4 flip-rtl" />
+          </a>
+          <a href="#services" class="btn-on-dark">{ui.cta.services}</a>
+        </div>
+        <p class="mt-6 flex items-center gap-2 text-sm text-paper/60">
+          <Icon name="check" class="size-4 text-sun" strokeWidth={2.5} />
+          نظرة شخص إلى الموقع والملف. بلا التزام، وبلا تقرير آلي.
+        </p>
+      </div>
+      <div class="mx-auto flex w-full max-w-md flex-col gap-3 text-start lg:max-w-lg" aria-hidden="true">
+        {
+          places.map((place) => (
+            <div class="rounded-2xl bg-white p-4 text-foreground shadow-2xl shadow-black/40 ring-1 ring-black/5">
+              <p class="text-xs font-semibold text-ink">{place.label}</p>
+              <p class="mt-2 text-sm text-muted-foreground">{place.query}</p>
+              <p class="mt-3 inline-flex rounded-full bg-accent/10 px-3 py-1 text-xs font-semibold text-brand">نشاطكم</p>
+            </div>
+          ))
+        }
+        <p class="text-xs text-paper/45">رسم لأنواع البحث. ليس ترتيباً.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="audience-title">
+    <div class="container-site">
+      <p class="eyebrow">لمن هو</p>
+      <h2 id="audience-title" class="h-section mt-4 max-w-3xl">نوعان من الشركات، سوق واحد</h2>
+      <div class="mt-12 grid gap-5 md:grid-cols-2">
+        {
+          audiences.map((audience) => (
+            <article class="rounded-[var(--radius-card)] bg-muted p-7 sm:p-9">
+              <h3 class="text-2xl">{audience.title}</h3>
+              <p class="mt-4 leading-relaxed text-muted-foreground">{audience.body}</p>
+              <a href={audience.href} class="mt-6 inline-flex items-center gap-2 font-semibold text-brand hover:text-accent">
+                {audience.label}
+                <Icon name="arrow" class="size-4 flip-rtl" />
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  <section class="pb-20 sm:pb-24 lg:pb-32" id="services" aria-labelledby="services-title">
+    <div class="container-site">
+      <p class="eyebrow">الخدمات</p>
+      <h2 id="services-title" class="h-section mt-4 max-w-3xl">أربع خدمات. اختاروا ما يطابق مكانكم.</h2>
+      <p class="lead mt-5 max-w-2xl">
+        تصميم الموقع وتطويره يأتيان أولاً حين لا يستطيع الموقع شرحكم. التحسين المحلي لخرائط جوجل، وفقط حين يكون المكان حقيقياً. تحسين البحث يغطي النتائج العادية. تحسين بحث الذكاء الاصطناعي هو كيف تُقتبس تلك الصفحات نفسها.
+      </p>
+      <div class="mt-12 grid gap-5 md:grid-cols-2">
+        {services.map((service, index) => <ServiceCard service={service} index={index} heading="h3" />)}
+      </div>
+    </div>
+  </section>
+  <section class="pb-20 sm:pb-24" aria-labelledby="principles-title">
+    <div class="container-site">
+      <h2 id="principles-title" class="h-section">ما لن نزيّنه</h2>
+      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          principles.map((item) => (
+            <article class="rounded-[var(--radius-card)] bg-muted p-7 sm:p-8">
+              <span class="flex size-12 items-center justify-center rounded-full bg-white text-brand shadow-sm">
+                <Icon name={item.icon} class="size-5" strokeWidth={1.75} />
+              </span>
+              <h3 class="mt-6 text-lg">{item.title}</h3>
+              <p class="mt-2 leading-relaxed text-muted-foreground">{item.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  <Steps
+    id="process-title"
+    lang="en"
+    eyebrow="كيف يبدأ المشروع"
+    title="ننظر قبل أن نقترح تعاقداً مستمراً"
+    steps={process}
+    labels={{ prev: "السابق", next: "التالي", goTo: "انتقل إلى الشريحة" }}
+  />
+  <Faq title={ui.common.faq} intro="النسخة القصيرة لكيف يعمل هذا الموقع. إذا لم يكن سؤالكم هنا، فالنموذج هو الطريق." faqs={faqs} />
+  <CtaBand
+    title="تريدون قراءة مباشرة للموقع الحالي؟"
+    body="أرسلوا الموقع، ورابط خرائط جوجل إن كان لديكم، وأين تعملون. سنقول ما الذي يقف في الطريق، وأي الخدمات الأربع تستحق أن تُبدأ أولاً."
+  />
+</Base>

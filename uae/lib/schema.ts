@@ -32,7 +32,7 @@ export function websiteId(): string {
  * Same brand as optivox.co.il, described for the UAE market.
  * No street address, phone, email, or LocalBusiness — there is no UAE office.
  */
-export function organizationNode(): Json {
+export function organizationNode(lang: "en" | "ar" = "en"): Json {
   return {
     "@type": ["Organization", "ProfessionalService"],
     "@id": organizationId(),
@@ -53,27 +53,29 @@ export function organizationNode(): Json {
       height: 1085,
     },
     description:
-      "Optivox designs and builds websites and works on SEO, local SEO and AI search for businesses in Dubai, Abu Dhabi and the wider UAE, including Israeli companies expanding there.",
+      lang === "ar"
+        ? "تصمّم Optivox وتبني مواقع وتعمل على تحسين محركات البحث والتحسين المحلي وبحث الذكاء الاصطناعي للأنشطة في دبي وأبوظبي وباقي الإمارات، بما في ذلك الشركات الإسرائيلية التي تتوسع إلى هنا."
+        : "Optivox designs and builds websites and works on SEO, local SEO and AI search for businesses in Dubai, Abu Dhabi and the wider UAE, including Israeli companies expanding there.",
     areaServed,
     knowsLanguage: ["en", "he"],
     sameAs: [israelSiteUrl],
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer service",
-      url: uaeUrl("/contact/"),
+      url: uaeUrl(lang === "ar" ? "/ar/contact/" : "/contact/"),
       availableLanguage: ["en", "he"],
       areaServed: "AE",
     },
   };
 }
 
-export function websiteNode(): Json {
+export function websiteNode(lang: "en" | "ar" = "en"): Json {
   return {
     "@type": "WebSite",
     "@id": websiteId(),
     name: brandName,
-    url: `${uaeOrigin()}/`,
-    inLanguage: "en",
+    url: lang === "ar" ? uaeUrl("/ar/") : `${uaeOrigin()}/`,
+    inLanguage: lang,
     publisher: { "@id": organizationId() },
   };
 }
@@ -89,7 +91,7 @@ export function serviceNode(service: { name: string; description: string; path: 
     serviceType: service.name,
     provider: { "@id": organizationId() },
     areaServed,
-    inLanguage: "en",
+    inLanguage: service.path.startsWith("/ar/") ? "ar" : "en",
   };
 }
 
@@ -154,9 +156,9 @@ export function articleNode(article: {
   };
 }
 
-export function buildPageGraph(extra: readonly (Json | null | undefined)[]): Json {
+export function buildPageGraph(extra: readonly (Json | null | undefined)[], lang: "en" | "ar" = "en"): Json {
   return {
     "@context": "https://schema.org",
-    "@graph": [organizationNode(), websiteNode(), ...extra.filter((node): node is Json => Boolean(node))],
+    "@graph": [organizationNode(lang), websiteNode(lang), ...extra.filter((node): node is Json => Boolean(node))],
   };
 }

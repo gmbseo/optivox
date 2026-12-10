@@ -4,6 +4,7 @@ import Icon from "../../src/components/Icon.astro";
 import Prose from "../../src/components/Prose.astro";
 import type { MarkdownLayoutProps } from "astro";
 import Base from "./Base.astro";
+import { pageHref } from "../lib/i18n";
 import { articleNode, breadcrumbNode, faqNode } from "../lib/schema";
 
 type FaqItem = { q: string; a: string };
@@ -19,7 +20,7 @@ type Frontmatter = {
 
 const { frontmatter } = Astro.props as MarkdownLayoutProps<Frontmatter>;
 const lang = frontmatter.lang;
-const home = lang === "ar" ? { name: "الرئيسية", path: "/" } : { name: "Home", path: "/" };
+const home = lang === "ar" ? { name: "الرئيسية", path: "/ar/" } : { name: "Home", path: "/" };
 const blog = lang === "ar" ? { name: "المدونة", path: "/ar/blog/" } : { name: "Blog", path: "/blog/" };
 const crumbs = [home, blog, { name: frontmatter.title, path: frontmatter.path }];
 const published = frontmatter.published;
@@ -27,7 +28,9 @@ const dateLabel =
   lang === "ar"
     ? new Date(`${published}T00:00:00Z`).toLocaleDateString("ar", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
     : new Date(`${published}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-const serviceHref = "/services/ai-search-optimization/";
+const serviceHref = pageHref("/services/ai-search-optimization/", lang);
+const contactHref = pageHref("/contact/", lang);
+const aboutHref = pageHref("/about/", lang);
 ---
 
 <Base
@@ -64,7 +67,7 @@ const serviceHref = "/services/ai-search-optimization/";
       <p class="mt-6 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
         <span>
           {lang === "ar" ? "بقلم" : "Written by"}
-          <a href="/about/" class="font-medium text-ink">Optivox</a>
+          <a href={aboutHref} class="font-medium text-ink">Optivox</a>
         </span>
         <span aria-hidden="true">·</span>
         <time datetime={published}>{dateLabel}</time>
@@ -98,7 +101,7 @@ const serviceHref = "/services/ai-search-optimization/";
             {lang === "ar" ? "صفحة الخدمة" : "Service page"}
             <Icon name="arrow" class="size-4 flip-rtl" />
           </a>
-          <a href="/contact/" class="btn-secondary">{lang === "ar" ? "فحص ظهور مجاني" : "Free visibility check"}</a>
+          <a href={contactHref} class="btn-secondary">{lang === "ar" ? "فحص ظهور مجاني" : "Free visibility check"}</a>
         </div>
       </div>
     </div>
