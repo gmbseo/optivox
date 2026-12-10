@@ -2,7 +2,7 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
-import { publicUrl } from "./src/config/domains.ts";
+import { intlOrigin, publicUrl } from "./src/config/domains.ts";
 import { stripLang } from "./src/i18n/index.ts";
 import { hasEnglishPage } from "./src/i18n/routes.ts";
 
@@ -23,6 +23,16 @@ export default defineConfig({
       serialize(item) {
         const path = stripLang(new URL(item.url).pathname);
         const neutral = path.endsWith("/") ? path : `${path}/`;
+        if (neutral === "/blog/google-ai-search-guidance-2026/") {
+          const io = intlOrigin();
+          item.links = [
+            { lang: "he-IL", url: publicUrl("he", neutral) },
+            { lang: "en-AE", url: `${io}/blog/google-ai-search-guidance-2026/` },
+            { lang: "ar-AE", url: `${io}/ar/blog/google-ai-search-guidance-2026/` },
+            { lang: "x-default", url: `${io}/blog/google-ai-search-guidance-2026/` },
+          ];
+          return item;
+        }
         if (!hasEnglishPage(neutral)) return item;
         item.links = [
           { lang: "he-IL", url: publicUrl("he", neutral) },

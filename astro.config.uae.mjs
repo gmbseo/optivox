@@ -7,6 +7,7 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
+import { alternatesFor } from "./uae/lib/i18n.ts";
 
 const site = (process.env.UAE_SITE_URL ?? "https://optivox.io").replace(/\/$/, "");
 
@@ -24,6 +25,16 @@ export default defineConfig({
       filter: (page) => {
         const path = new URL(page).pathname;
         return !path.includes("/thanks/") && !path.endsWith("/404/") && path !== "/404";
+      },
+      serialize(item) {
+        const path = new URL(item.url).pathname;
+        const neutral = path.endsWith("/") ? path : `${path}/`;
+        const alternates = alternatesFor(neutral);
+        if (!alternates) return item;
+        item.links = alternates
+          .filter((alternate) => alternate.hreflang !== "he-IL")
+          .map((alternate) => ({ lang: alternate.hreflang, url: alternate.href }));
+        return item;
       },
     }),
   ],
