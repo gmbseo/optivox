@@ -152,6 +152,17 @@ const input =
         <div>
           <h1 class="text-5xl leading-[1.05] sm:text-6xl">{copy.h1}</h1>
           <p class="lead mt-6 max-w-2xl">{copy.lead}</p>
+          {
+            lang === "he" && (
+              <p class="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
+                לפני הפנייה אפשר לקרוא את המדריך{" "}
+                <a href={href("/blog/how-to-appear-in-ai-answers/")} class="font-medium text-accent">
+                  איך להופיע בתשובות AI
+                </a>
+                , עם הצעדים להיכנס לתשובות של ChatGPT ומנועי AI, בלי הבטחה.
+              </p>
+            )
+          }
 
           <form
             id="contact-form"

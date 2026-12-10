@@ -106,6 +106,11 @@ const newPages = [
   ["dist/blog/seo-for-small-business/index.html", ["BlogPosting", "FAQPage", "BreadcrumbList"], ["קידום אתרים לעסקים קטנים"]],
   ["dist/blog/how-to-choose-an-seo-agency/index.html", ["BlogPosting", "FAQPage", "BreadcrumbList"], ["איך לבחור חברת קידום אתרים"]],
   ["dist/blog/wordpress-seo/index.html", ["BlogPosting", "FAQPage", "BreadcrumbList"], ["קידום אתרים לוורדפרס"]],
+  [
+    "dist/blog/how-to-appear-in-ai-answers/index.html",
+    ["BlogPosting", "Article", "FAQPage", "BreadcrumbList", "datePublished", "dateModified", "2026-12-10"],
+    ["איך להופיע בתשובות"],
+  ],
   ["dist/services/google-maps/index.html", ["#service", "FAQPage", "BreadcrumbList"], ["קידום בגוגל מפות", "קידום אתרים מקומי", "Google Business Profile"]],
   ["dist/areas/tel-aviv/index.html", ["#service", "FAQPage", "BreadcrumbList", '"City"', "דרך מנחם בגין 144", "6492102", "WeWork Midtown"], ["קידום אתרים בתל אביב"]],
   ["dist/areas/center/index.html", ["#service", "FAQPage", "BreadcrumbList", "AdministrativeArea", "רמת גן", "דרך מנחם בגין 144", "WeWork Midtown"], ["קידום אתרים במרכז"]],
@@ -133,6 +138,7 @@ for (const url of [
   "https://optivox.co.il/blog/seo-for-small-business/",
   "https://optivox.co.il/blog/how-to-choose-an-seo-agency/",
   "https://optivox.co.il/blog/wordpress-seo/",
+  "https://optivox.co.il/blog/how-to-appear-in-ai-answers/",
   "https://optivox.co.il/services/google-maps/",
   "https://optivox.co.il/areas/tel-aviv/",
   "https://optivox.co.il/areas/center/",
@@ -145,6 +151,7 @@ assert(!sitemap.includes("https://optivox.co.il/en/services/google-maps/"), "sit
 
 const llms = readFileSync("dist/llms.txt", "utf8");
 assert(llms.includes("https://optivox.co.il/blog/what-is-geo/"), "llms.txt lists the GEO article");
+assert(llms.includes("https://optivox.co.il/blog/how-to-appear-in-ai-answers/"), "llms.txt lists the AI answers article");
 assert(llms.includes("https://optivox.co.il/services/google-maps/"), "llms.txt lists Maps");
 assert(llms.includes("https://optivox.co.il/areas/tel-aviv/"), "llms.txt lists Tel Aviv");
 assert(llms.includes("https://optivox.co.il/areas/center/"), "llms.txt lists the center");
