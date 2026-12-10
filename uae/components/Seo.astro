@@ -8,9 +8,10 @@ interface Props {
   path: string;
   noindex?: boolean;
   jsonLd?: Record<string, unknown>;
+  alternates?: readonly { hreflang: string; href: string }[];
 }
 
-const { title, description, path, noindex = false, jsonLd } = Astro.props;
+const { title, description, path, noindex = false, jsonLd, alternates } = Astro.props;
 const fullTitle = title.includes(brandName) ? title : `${title} | ${brandName}`;
 const canonical = uaeUrl(path);
 const ogImage = new URL(ogImagePath, uaeUrl("/")).toString();
@@ -21,6 +22,11 @@ const json = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : "";
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
 {noindex && <meta name="robots" content="noindex, follow" />}
+{
+  alternates?.map((alternate) => (
+    <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
+  ))
+}
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
 
 <meta property="og:type" content="website" />
