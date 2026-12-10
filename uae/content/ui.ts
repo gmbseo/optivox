@@ -24,6 +24,8 @@ export const ui = {
     rights: "All rights reserved.",
     whatsapp: "WhatsApp",
     israelNote: "Same company, Israel market",
+    form: "Contact form",
+    reach: "No Dubai office. The form and WhatsApp are how you reach us.",
   },
   floating: {
     label: "Quick contact",
@@ -42,3 +44,55 @@ export const ui = {
     home: "Home",
   },
 } as const;
+
+export const uiAr = {
+  skip: "تخطَّ إلى المحتوى",
+  nav: {
+    home: "الرئيسية",
+    services: "الخدمات",
+    about: "من نحن",
+    contact: "تواصلوا معنا",
+    main: "القائمة الرئيسية",
+    mobile: "القائمة",
+    open: "افتح القائمة",
+    close: "أغلق القائمة",
+    israel: "Optivox إسرائيل",
+    blog: "المدونة",
+  },
+  cta: {
+    audit: "فحص ظهور مجاني",
+    auditShort: "فحص مجاني",
+    services: "استعرضوا الخدمات",
+  },
+  footer: {
+    tagline: "مواقع، وتحسين محركات البحث، وتحسين محلي، وبحث بالذكاء الاصطناعي للأنشطة في دبي والإمارات.",
+    services: "الخدمات",
+    company: "الشركة",
+    contact: "التواصل",
+    rights: "جميع الحقوق محفوظة.",
+    whatsapp: "واتساب",
+    israelNote: "الشركة نفسها، لسوق إسرائيل",
+    form: "نموذج التواصل",
+    reach: "لا مكتب في دبي. النموذج وواتساب هما طريق الوصول إلينا.",
+  },
+  floating: {
+    label: "تواصل سريع",
+    whatsapp: "راسلونا على واتساب",
+  },
+  common: {
+    learnMore: "اعرفوا المزيد",
+    faq: "أسئلة شائعة",
+    included: "ما يشمله العمل",
+    how: "كيف يتم",
+    goodFit: "يناسبكم إذا",
+    notFit: "لا يناسبكم إذا",
+    related: "خدمات ذات صلة",
+    challenge: "التحدي",
+    process: "الخطوات",
+    home: "الرئيسية",
+  },
+} as const;
+
+export function useUi(lang: "en" | "ar") {
+  return lang === "ar" ? uiAr : ui;
+}

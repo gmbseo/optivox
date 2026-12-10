@@ -29,7 +29,6 @@ for (const [urlPath, file, flags] of pages) {
   const text = read(file);
   const canonical = `https://optivox.io${urlPath}`;
   assert(text.includes(`<link rel="canonical" href="${canonical}"`), `${file} canonical ${canonical}`);
-  assert(!text.includes("hreflang"), `${file} has no hreflang`);
   assert(!text.includes("LocalBusiness"), `${file} has no LocalBusiness`);
   assert(!text.includes("mailto:"), `${file} has no mailto`);
   assert(!text.includes("tel:"), `${file} has no tel link`);
@@ -44,6 +43,11 @@ for (const [urlPath, file, flags] of pages) {
   assert(text.includes("Optivox Israel"), `${file} labels the Israel site`);
   assert(!/testimonial|case stud/i.test(text), `${file} does not publish testimonials or case studies`);
   assert(text.includes('"@graph"'), `${file} uses a schema graph`);
+  assert(text.includes('hreflang="en-AE"'), `${file} hreflang en-AE`);
+  assert(text.includes('hreflang="ar-AE"'), `${file} hreflang ar-AE`);
+  assert(text.includes('hreflang="x-default"'), `${file} hreflang x-default`);
+  assert(!text.includes('hreflang="he-IL"'), `${file} has no cross-site hreflang`);
+  assert((text.match(/rel="canonical"/g) ?? []).length === 1, `${file} has one canonical`);
   if (flags.faq) assert(text.includes("FAQPage"), `${file} has FAQPage`);
   if (flags.service) assert(text.includes('"#service"') || text.includes("#service"), `${file} has Service`);
   if (flags.crumb) assert(text.includes("BreadcrumbList"), `${file} has BreadcrumbList`);
@@ -83,6 +87,23 @@ assert(!sitemap.includes("optivox.co.il"), "UAE sitemap does not list the Israel
 assert(!sitemap.includes("thanks"), "UAE sitemap omits the thanks page");
 assert(!sitemap.includes("<xhtml:link"), "UAE sitemap has no hreflang alternates");
 assert(!sitemap.includes("/404"), "UAE sitemap omits the 404");
+
+for (const urlPath of ["/", "/about/", "/contact/", "/services/website-development/", "/services/local-seo/", "/services/seo/", "/services/ai-search-optimization/"]) {
+  const arPath = urlPath === "/" ? "/ar/" : `/ar${urlPath}`;
+  const file = `${root}${arPath}index.html`;
+  const text = read(file);
+  assert(text.includes(`lang="ar"`) && text.includes('dir="rtl"'), `${file} is Arabic RTL`);
+  assert(text.includes(`<link rel="canonical" href="https://optivox.io${arPath}"`), `${file} canonical`);
+  assert((text.match(/rel="canonical"/g) ?? []).length === 1, `${file} has one canonical`);
+  assert(text.includes(`hreflang="en-AE" href="https://optivox.io${urlPath === "/" ? "/" : urlPath}"`), `${file} points en-AE at the English page`);
+  assert(text.includes(`hreflang="ar-AE" href="https://optivox.io${arPath}"`), `${file} points ar-AE at itself`);
+  assert(text.includes('hreflang="x-default" href="https://optivox.io' + (urlPath === "/" ? "/" : urlPath)), `${file} x-default is English`);
+  assert(!text.includes('hreflang="he-IL"'), `${file} has no cross-site hreflang`);
+  assert(!text.includes("mailto:") && !text.includes("@gmail"), `${file} publishes no email`);
+  assert(!text.includes("WeWork") && !text.includes("055-245"), `${file} has no office address or phone`);
+  assert(text.includes('"inLanguage":"ar"') || text.includes('"inLanguage": "ar"'), `${file} JSON-LD inLanguage ar`);
+  assert(sitemap.includes(`https://optivox.io${arPath}`), `sitemap lists ${arPath}`);
+}
 
 const blogPages = [
   ["/blog/", `${root}/blog/index.html`, "en"],

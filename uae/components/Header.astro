@@ -1,15 +1,17 @@
 ---
 import Icon from "../../src/components/Icon.astro";
-import { services } from "../content/services";
-import { ui } from "../content/ui";
-import { langFromPath } from "../lib/i18n";
+import { localize, services } from "../content/services";
+import { useUi } from "../content/ui";
+import { langFromPath, pageHref } from "../lib/i18n";
 import { brandName, israelEnglishUrl, logoPath } from "../lib/site";
 import LangSwitch from "./LangSwitch.astro";
 
 const current = Astro.url.pathname;
 const lang = langFromPath(current);
-const isActive = (path: string) => (path === "/" ? current === "/" : current.startsWith(path));
-const servicesActive = isActive("/services/");
+const ui = useUi(lang);
+const href = (path: string) => pageHref(path, lang);
+const isActive = (path: string) => (path === "/" || path === "/ar/" ? current === path : current.startsWith(path));
+const servicesActive = current.includes("/services/");
 const navUnderline = "after:absolute after:inset-x-4 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-accent";
 const desktopLink = (path: string) => [
   "relative px-4 py-2 text-sm font-medium transition-colors hover:text-foreground",
@@ -19,20 +21,20 @@ const ariaCurrent = (path: string) => (isActive(path) ? "page" : undefined);
 const mobileLinkBase = "rounded-lg px-3 py-3 text-base font-medium transition-colors hover:bg-muted aria-[current=page]:bg-muted";
 const mobileLink = `${mobileLinkBase} text-foreground`;
 const links = [
-  { label: lang === "ar" ? "المدونة" : "Blog", path: lang === "ar" ? "/ar/blog/" : "/blog/" },
-  { label: ui.nav.about, path: "/about/" },
-  { label: ui.nav.contact, path: "/contact/" },
+  { label: lang === "ar" ? "المدونة" : "Blog", path: href("/blog/") },
+  { label: ui.nav.about, path: href("/about/") },
+  { label: ui.nav.contact, path: href("/contact/") },
 ];
 ---
 
 <header class="sticky top-0 z-50 border-b border-[#e2ddcf]/60 bg-nav">
   <div class="container-site flex h-16 items-center justify-between gap-4 lg:h-[4.8rem]">
-    <a href="/" class="flex shrink-0 items-center">
+    <a href={href("/")} class="flex shrink-0 items-center">
       <img src={logoPath} alt={lang === "ar" ? `شعار ${brandName}` : `${brandName} logo`} width="1280" height="472" class="h-11 w-auto lg:h-14" fetchpriority="high" />
     </a>
 
     <nav class="hidden items-center gap-1 lg:flex" aria-label={ui.nav.main}>
-      <a href="/" class:list={desktopLink("/")} aria-current={ariaCurrent("/")}>{ui.nav.home}</a>
+      <a href={href("/")} class:list={desktopLink(href("/"))} aria-current={ariaCurrent(href("/"))}>{ui.nav.home}</a>
       <div class="relative" data-dropdown>
         <button
           type="button"
@@ -50,14 +52,17 @@ const links = [
         <div id="services-menu" class="absolute start-0 top-full hidden pt-2 data-[open]:block" data-dropdown-panel>
           <ul class="grid w-[400px] gap-1 rounded-xl border border-border bg-white p-4 shadow-lg shadow-ink/5">
             {
-              services.map((service) => (
+              services.map((entry) => {
+                const service = localize(entry, lang);
+                return (
                 <li>
-                  <a href={`/services/${service.slug}/`} class="block rounded-lg p-3 transition-colors hover:bg-muted">
+                  <a href={href(`/services/${service.slug}/`)} class="block rounded-lg p-3 transition-colors hover:bg-muted">
                     <span class="font-medium text-foreground">{service.name}</span>
                     <span class="mt-1 block text-sm text-muted-foreground">{service.short}</span>
                   </a>
                 </li>
-              ))
+                );
+              })
             }
           </ul>
         </div>
@@ -70,13 +75,13 @@ const links = [
       <a href={israelEnglishUrl} class="px-2 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
         {ui.nav.israel}
       </a>
-      <a href="/contact/" class="inline-flex h-8 items-center rounded-lg bg-accent px-3 text-[0.8rem] font-medium text-accent-foreground transition-colors hover:bg-accent/90">
+      <a href={href("/contact/")} class="inline-flex h-8 items-center rounded-lg bg-accent px-3 text-[0.8rem] font-medium text-accent-foreground transition-colors hover:bg-accent/90">
         {ui.cta.audit}
       </a>
     </div>
 
     <div class="flex items-center gap-3 lg:hidden">
-      <a href="/contact/" class="inline-flex h-8 items-center rounded-lg bg-accent px-3 text-xs font-medium text-accent-foreground transition-colors hover:bg-accent/90">
+      <a href={href("/contact/")} class="inline-flex h-8 items-center rounded-lg bg-accent px-3 text-xs font-medium text-accent-foreground transition-colors hover:bg-accent/90">
         {ui.cta.auditShort}
       </a>
       <button
@@ -108,19 +113,20 @@ const links = [
       </button>
     </div>
     <nav class="flex flex-col gap-6 px-4 py-6" aria-label={ui.nav.mobile}>
-      <a href="/" class={mobileLink} aria-current={ariaCurrent("/")}>{ui.nav.home}</a>
+      <a href={href("/")} class={mobileLink} aria-current={ariaCurrent(href("/"))}>{ui.nav.home}</a>
       <div class="flex flex-col">
         <p class="px-3 pb-2 text-xs font-semibold tracking-wider text-muted-foreground uppercase">{ui.nav.services}</p>
-        {services.map((service) => (
-          <a href={`/services/${service.slug}/`} class={mobileLink} aria-current={ariaCurrent(`/services/${service.slug}/`)}>{service.name}</a>
-        ))}
+        {services.map((entry) => {
+          const service = localize(entry, lang);
+          return <a href={href(`/services/${service.slug}/`)} class={mobileLink} aria-current={ariaCurrent(href(`/services/${service.slug}/`))}>{service.name}</a>;
+        })}
       </div>
       <div class="flex flex-col border-t border-border pt-4">
         {links.map((item) => <a href={item.path} class={mobileLink} aria-current={ariaCurrent(item.path)}>{item.label}</a>)}
         <div class="px-3 py-3"><LangSwitch /></div>
         <a href={israelEnglishUrl} class={mobileLink}>{ui.nav.israel}</a>
       </div>
-      <a href="/contact/" class="inline-flex h-12 items-center justify-center rounded-lg bg-accent px-4 text-base font-medium text-accent-foreground hover:bg-accent/90">
+      <a href={href("/contact/")} class="inline-flex h-12 items-center justify-center rounded-lg bg-accent px-4 text-base font-medium text-accent-foreground hover:bg-accent/90">
         {ui.cta.audit}
       </a>
     </nav>

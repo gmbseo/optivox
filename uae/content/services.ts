@@ -1,3 +1,5 @@
+import { servicesAr } from "./services.ar";
+
 export type ServiceSlug = "website-development" | "local-seo" | "seo" | "ai-search-optimization";
 
 export type ServiceIcon = "web" | "pin" | "search" | "ai";
@@ -445,4 +447,9 @@ export function getService(slug: ServiceSlug): Service {
   const service = services.find((item) => item.slug === slug);
   if (!service) throw new Error(`Unknown service: ${slug}`);
   return service;
+}
+
+export function localize(service: Service, lang: "en" | "ar"): Service {
+  if (lang === "en") return service;
+  return { ...service, ...servicesAr[service.slug] };
 }

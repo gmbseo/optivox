@@ -1,7 +1,8 @@
 ---
 import Icon from "../../src/components/Icon.astro";
 import Topo from "../../src/components/Topo.astro";
-import { ui } from "../content/ui";
+import { useUi } from "../content/ui";
+import { langFromPath, pageHref } from "../lib/i18n";
 
 interface Props {
   title: string;
@@ -9,6 +10,9 @@ interface Props {
 }
 
 const { title, body } = Astro.props;
+const lang = langFromPath(Astro.url.pathname);
+const ui = useUi(lang);
+const href = (path: string) => pageHref(path, lang);
 ---
 
 <section class="py-16 sm:py-20 lg:py-24">
@@ -18,11 +22,11 @@ const { title, body } = Astro.props;
       <h2 class="h-section mx-auto max-w-3xl text-paper">{title}</h2>
       <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-paper/75 text-pretty">{body}</p>
       <div class="mt-10 flex flex-wrap justify-center gap-3">
-        <a href="/contact/" class="btn-sun">
+        <a href={href("/contact/")} class="btn-sun">
           {ui.cta.audit}
           <Icon name="arrow" class="size-4 flip-rtl" />
         </a>
-        <a href="/#services" class="btn-on-dark">{ui.cta.services}</a>
+        <a href={`${href("/")}#services`} class="btn-on-dark">{ui.cta.services}</a>
       </div>
     </div>
   </div>

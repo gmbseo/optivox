@@ -12,10 +12,14 @@ interface Props {
   intro?: string;
   steps: readonly { title: string; body: string }[];
   class?: string;
+  labels?: { prev: string; next: string; goTo: string };
 }
 
-const { id, lang, title, eyebrow, intro, steps, class: className } = Astro.props;
+const { id, lang, title, eyebrow, intro, steps, class: className, labels } = Astro.props;
 const ui = t(lang);
+const prevLabel = labels?.prev ?? ui.common.prev;
+const nextLabel = labels?.next ?? ui.common.next;
+const goToLabel = labels?.goTo ?? ui.common.goToSlide;
 ---
 
 <section class:list={["section relative isolate overflow-hidden border-y border-border/70", className]} aria-labelledby={id}>
@@ -43,9 +47,9 @@ const ui = t(lang);
       </ol>
       <CarouselControls
         count={steps.length}
-        prevLabel={ui.common.prev}
-        nextLabel={ui.common.next}
-        goToLabel={ui.common.goToSlide}
+        prevLabel={prevLabel}
+        nextLabel={nextLabel}
+        goToLabel={goToLabel}
       />
     </div>
   </div>

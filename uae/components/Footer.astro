@@ -1,10 +1,12 @@
 ---
-import { services } from "../content/services";
-import { ui } from "../content/ui";
-import { langFromPath } from "../lib/i18n";
+import { localize, services } from "../content/services";
+import { useUi } from "../content/ui";
+import { langFromPath, pageHref } from "../lib/i18n";
 import { brandName, israelEnglishUrl, whatsappHref } from "../lib/site";
 
 const lang = langFromPath(Astro.url.pathname);
+const ui = useUi(lang);
+const href = (path: string) => pageHref(path, lang);
 
 const year = new Date().getFullYear();
 const heading = "mb-1 text-sm font-semibold text-paper";
@@ -16,34 +18,35 @@ const whatsapp = whatsappHref();
 <footer class="border-t border-white/10 bg-black text-paper">
   <div class="container-site grid grid-cols-2 gap-x-8 gap-y-10 py-16 lg:grid-cols-[1.6fr_1fr_1fr_1fr] lg:gap-12 lg:py-20">
     <div class="col-span-2 flex flex-col items-center gap-5 text-center lg:col-span-1 lg:items-start lg:text-start">
-      <a href="/">
+      <a href={href("/")}>
         <img src="/logo_on_dark.webp" alt={lang === "ar" ? `شعار ${brandName}` : `${brandName} logo`} width="1280" height="472" class="h-12 w-auto" loading="lazy" />
       </a>
       <p class="max-w-xs font-display text-xl leading-snug text-paper/85 text-pretty">{ui.footer.tagline}</p>
-      <a href="/contact/" class="btn-primary px-5 py-2.5 text-sm">{ui.cta.audit}</a>
+      <a href={href("/contact/")} class="btn-primary px-5 py-2.5 text-sm">{ui.cta.audit}</a>
     </div>
 
     <div class={col}>
       <p class={heading}>{ui.footer.services}</p>
-      {services.map((service) => (
-        <a href={`/services/${service.slug}/`} class={link}>{service.name}</a>
-      ))}
+      {services.map((entry) => {
+        const service = localize(entry, lang);
+        return <a href={href(`/services/${service.slug}/`)} class={link}>{service.name}</a>;
+      })}
     </div>
 
     <div class={col}>
       <p class={heading}>{ui.footer.company}</p>
-      <a href={lang === "ar" ? "/ar/blog/" : "/blog/"} class={link}>{lang === "ar" ? "المدونة" : "Blog"}</a>
-      <a href="/about/" class={link}>{ui.nav.about}</a>
-      <a href="/contact/" class={link}>{ui.nav.contact}</a>
+      <a href={href("/blog/")} class={link}>{lang === "ar" ? "المدونة" : "Blog"}</a>
+      <a href={href("/about/")} class={link}>{ui.nav.about}</a>
+      <a href={href("/contact/")} class={link}>{ui.nav.contact}</a>
       <a href={israelEnglishUrl} class={link}>{ui.nav.israel}</a>
       <p class="max-w-xs text-sm text-paper/45">{ui.footer.israelNote}</p>
     </div>
 
     <div class={col}>
       <p class={heading}>{ui.footer.contact}</p>
-      <a href="/contact/" class={link}>Contact form</a>
+      <a href={href("/contact/")} class={link}>{ui.footer.form}</a>
       {whatsapp && <a href={whatsapp} class={link}>{ui.footer.whatsapp}</a>}
-      <p class="max-w-xs text-sm text-paper/45">No Dubai office. The form and WhatsApp are how you reach us.</p>
+      <p class="max-w-xs text-sm text-paper/45">{ui.footer.reach}</p>
     </div>
   </div>
   <div class="border-t border-white/10">
