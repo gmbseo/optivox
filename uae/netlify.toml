@@ -65,6 +65,12 @@ status = 301
 force = true
 query = {service = ":service"}
 
+# Unknown Arabic paths. Existing files still win, so real /ar/ pages stay 200.
+[[redirects]]
+from = "/ar/*"
+to = "/ar/404/"
+status = 404
+
 [[headers]]
 for = "/_astro/*"
 [headers.values]

@@ -88,10 +88,18 @@ assert(home.includes("ישראל") || home.includes("Israel"), "Hebrew home sche
 
 const sitemapFiles = files.filter((path) => path.endsWith(".xml"));
 assert(sitemapFiles.length > 0, "Israel sitemap exists");
+function urlBlocks(xml) {
+  return xml.match(/<url>[\s\S]*?<\/url>/g) ?? [];
+}
+
 for (const path of sitemapFiles) {
   const text = readFileSync(path, "utf8");
-  assert(!text.includes("optivox.io"), `${path} does not list optivox.io`);
-  assert(text.includes("optivox.co.il"), `${path} lists optivox.co.il`);
+  const blocks = urlBlocks(text);
+  const others = blocks.filter((block) => !block.includes("google-ai-search-guidance-2026/")).join("\n");
+  assert(!others.includes("optivox.io"), `${path} lists optivox.io only on the guidance article`);
+  if (path.endsWith("sitemap-index.xml") || blocks.length === 0) {
+    assert(text.includes("optivox.co.il"), `${path} lists optivox.co.il`);
+  }
 }
 
 const robots = readFileSync("dist/robots.txt", "utf8");
@@ -154,7 +162,12 @@ for (const url of [
   assert(sitemap.includes(url), `sitemap lists ${url}`);
 }
 assert(!sitemap.includes("https://optivox.co.il/en/blog/"), "sitemap has no English blog URL");
-assert(!sitemap.includes("optivox.io"), "Israel sitemap does not list the UAE host");
+const guidanceSitemap = urlBlocks(sitemap).find((block) => block.includes("<loc>https://optivox.co.il/blog/google-ai-search-guidance-2026/</loc>")) ?? "";
+assert(guidanceSitemap.includes('hreflang="he-IL"'), "guidance sitemap hreflang he-IL");
+assert(guidanceSitemap.includes('hreflang="en-AE" href="https://optivox.io/blog/google-ai-search-guidance-2026/"'), "guidance sitemap hreflang en-AE");
+assert(guidanceSitemap.includes('hreflang="ar-AE" href="https://optivox.io/ar/blog/google-ai-search-guidance-2026/"'), "guidance sitemap hreflang ar-AE");
+assert(guidanceSitemap.includes('hreflang="x-default" href="https://optivox.io/blog/google-ai-search-guidance-2026/"'), "guidance sitemap hreflang x-default");
+assert(!sitemap.replace(guidanceSitemap, "").includes("optivox.io"), "Israel sitemap lists optivox.io only on the guidance article");
 assert(!sitemap.includes("https://optivox.co.il/en/areas/"), "sitemap has no English area URL");
 assert(!sitemap.includes("https://optivox.co.il/en/services/google-maps/"), "sitemap has no English Maps URL");
 

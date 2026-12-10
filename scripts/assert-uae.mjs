@@ -73,6 +73,7 @@ assert(missing.includes('name="robots" content="noindex, follow"'), "404 is noin
 const robots = read(`${root}/robots.txt`);
 assert(robots.includes("Sitemap: https://optivox.io/sitemap-index.xml"), "UAE robots sitemap");
 assert(robots.includes("Disallow: /contact/thanks/"), "UAE robots disallows thanks");
+assert(robots.includes("Disallow: /ar/contact/thanks/"), "UAE robots disallows the Arabic thanks page");
 
 const llms = read(`${root}/llms.txt`);
 assert(llms.includes("https://optivox.io/"), "llms.txt uses the UAE origin");
@@ -85,8 +86,34 @@ for (const [urlPath] of pages) {
 }
 assert(!sitemap.includes("optivox.co.il"), "UAE sitemap does not list the Israel host");
 assert(!sitemap.includes("thanks"), "UAE sitemap omits the thanks page");
-assert(!sitemap.includes("<xhtml:link"), "UAE sitemap has no hreflang alternates");
+assert(sitemap.includes("<xhtml:link"), "UAE sitemap has hreflang alternates");
 assert(!sitemap.includes("/404"), "UAE sitemap omits the 404");
+
+function sitemapBlock(xml, loc) {
+  const match = xml.match(new RegExp(`<url>[\\s\\S]*?<loc>${loc.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</loc>[\\s\\S]*?</url>`));
+  assert(match, `sitemap has a url block for ${loc}`);
+  return match?.[0] ?? "";
+}
+
+for (const urlPath of ["/", "/about/", "/blog/", "/blog/google-ai-search-guidance-2026/", "/services/seo/"]) {
+  const arPath = urlPath === "/" ? "/ar/" : `/ar${urlPath}`;
+  const enLoc = `https://optivox.io${urlPath}`;
+  const arLoc = `https://optivox.io${arPath}`;
+  for (const loc of [enLoc, arLoc]) {
+    const block = sitemapBlock(sitemap, loc);
+    assert(block.includes('hreflang="en-AE"'), `${loc} sitemap hreflang en-AE`);
+    assert(block.includes('hreflang="ar-AE"'), `${loc} sitemap hreflang ar-AE`);
+    assert(block.includes('hreflang="x-default"'), `${loc} sitemap hreflang x-default`);
+    assert(block.includes(`href="${enLoc}"`), `${loc} sitemap x-default or en points at English`);
+    assert(block.includes(`href="${arLoc}"`), `${loc} sitemap lists the Arabic URL`);
+    assert(!block.includes("he-IL"), `${loc} sitemap stays on the .io pair`);
+  }
+}
+
+const netlify = readFileSync("uae/netlify.toml", "utf8");
+assert(netlify.includes('from = "/ar/*"'), "UAE config routes unknown Arabic paths");
+assert(netlify.includes('to = "/ar/404/"'), "UAE config serves the Arabic 404 page");
+assert(netlify.includes("status = 404"), "UAE Arabic fallback uses status 404");
 
 for (const urlPath of ["/", "/about/", "/contact/", "/services/website-development/", "/services/local-seo/", "/services/seo/", "/services/ai-search-optimization/"]) {
   const arPath = urlPath === "/" ? "/ar/" : `/ar${urlPath}`;

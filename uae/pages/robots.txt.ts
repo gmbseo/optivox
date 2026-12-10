@@ -15,6 +15,7 @@ export const GET: APIRoute = ({ site }) => {
     "User-agent: *",
     "Allow: /",
     "Disallow: /contact/thanks/",
+    "Disallow: /ar/contact/thanks/",
     "",
     ...aiCrawlers.flatMap((bot) => [`User-agent: ${bot}`, "Allow: /", ""]),
     "# llms.txt: https://optivox.io/llms.txt",
