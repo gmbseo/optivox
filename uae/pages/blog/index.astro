@@ -1,0 +1,56 @@
+---
+import Icon from "../../../src/components/Icon.astro";
+import { blogPosts } from "../../content/blog";
+import Base from "../../layouts/Base.astro";
+import { breadcrumbNode } from "../../lib/schema";
+
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Blog", path: "/blog/" },
+];
+---
+
+<Base
+  title="Blog | Optivox"
+  description="Notes for businesses in Dubai and the UAE on Google Search, Maps, and AI answers. No invented numbers and no promise of a mention."
+  path="/blog/"
+  jsonLd={[breadcrumbNode(crumbs)]}
+>
+  <section>
+    <div class="container-site pt-16 sm:pt-20 lg:pt-24">
+      <nav aria-label="Breadcrumb" class="text-sm text-muted-foreground">
+        <ol class="flex flex-wrap items-center gap-2">
+          <li><a href="/">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li class="text-ink">Blog</li>
+        </ol>
+      </nav>
+      <div class="mx-auto mt-10 max-w-3xl text-center">
+        <p class="eyebrow">Blog</p>
+        <h1 class="h-display mt-5">What Google has actually said</h1>
+        <p class="lead mt-6">
+          A short set of notes for businesses in Dubai, Abu Dhabi, and the wider UAE. The first one is Google's December 2026 guidance for AI Overviews and AI Mode.
+        </p>
+      </div>
+      <ul class="mt-14 flex flex-col gap-5">
+        {
+          blogPosts.map((post) => (
+            <li>
+              <a href={`/blog/${post.slug}/`} class="block rounded-[var(--radius-card)] bg-muted p-7 sm:p-9">
+                <time class="text-sm text-muted-foreground" datetime={post.published}>
+                  {post.published}
+                </time>
+                <h2 class="mt-3 text-3xl">{post.en.title}</h2>
+                <p class="mt-3 max-w-3xl leading-relaxed text-muted-foreground">{post.en.description}</p>
+                <span class="btn-secondary mt-6">
+                  Read the note
+                  <Icon name="arrow" class="size-4" />
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>

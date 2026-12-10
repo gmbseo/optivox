@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import { blogPosts } from "../content/blog";
 import { services } from "../content/services";
 import { israelEnglishUrl, israelSiteUrl, uaeUrl, whatsappHref } from "../lib/site";
 
@@ -24,6 +25,17 @@ export const GET: APIRoute = () => {
     ...services.map((service) => `- [${service.name}](${uaeUrl(`/services/${service.slug}/`)}): ${service.short}`),
     `- [About](${uaeUrl("/about/")}): one company, two markets. Based in Tel Aviv. No UAE office.`,
     `- [Contact](${uaeUrl("/contact/")}): form or WhatsApp. Optional free visibility audit.`,
+    "",
+    "## Blog",
+    "",
+    `- [Blog](${uaeUrl("/blog/")}): English notes on Google's AI search guidance.`,
+    ...blogPosts.map(
+      (post) => `- [${post.en.title}](${uaeUrl(`/blog/${post.slug}/`)}) (${post.published}): ${post.en.description}`,
+    ),
+    `- [المدونة](${uaeUrl("/ar/blog/")}): النسخة العربية.`,
+    ...blogPosts.map(
+      (post) => `- [${post.ar.title}](${uaeUrl(`/ar/blog/${post.slug}/`)}) (${post.published}): ${post.ar.description}`,
+    ),
     "",
   ].filter((line) => line !== undefined);
 

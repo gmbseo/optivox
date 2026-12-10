@@ -123,6 +123,23 @@ const crumbs = [
     </div>
   </section>
 
+  {
+    slug === "ai-search-optimization" && (
+      <section class="pb-4" aria-labelledby="guidance-title">
+        <div class="container-site">
+          <h2 id="guidance-title" class="text-3xl">From Google, December 2026</h2>
+          <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+            Google published official guidance for AI Overviews and AI Mode, and said this work is still SEO.
+          </p>
+          <a href="/blog/google-ai-search-guidance-2026/" class="mt-5 inline-flex items-center gap-2 font-semibold text-brand hover:text-accent">
+            Read the summary
+            <Icon name="arrow" class="size-4" />
+          </a>
+        </div>
+      </section>
+    )
+  }
+
   <Faq title={ui.common.faq} faqs={service.faqs} />
 
   <section class="pb-4" aria-labelledby="related-title">

@@ -2,9 +2,12 @@
 import Icon from "../../src/components/Icon.astro";
 import { services } from "../content/services";
 import { ui } from "../content/ui";
+import { langFromPath } from "../lib/i18n";
 import { brandName, israelEnglishUrl, logoPath } from "../lib/site";
+import LangSwitch from "./LangSwitch.astro";
 
 const current = Astro.url.pathname;
+const lang = langFromPath(current);
 const isActive = (path: string) => (path === "/" ? current === "/" : current.startsWith(path));
 const servicesActive = isActive("/services/");
 const navUnderline = "after:absolute after:inset-x-4 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-accent";
@@ -16,6 +19,7 @@ const ariaCurrent = (path: string) => (isActive(path) ? "page" : undefined);
 const mobileLinkBase = "rounded-lg px-3 py-3 text-base font-medium transition-colors hover:bg-muted aria-[current=page]:bg-muted";
 const mobileLink = `${mobileLinkBase} text-foreground`;
 const links = [
+  { label: lang === "ar" ? "المدونة" : "Blog", path: lang === "ar" ? "/ar/blog/" : "/blog/" },
   { label: ui.nav.about, path: "/about/" },
   { label: ui.nav.contact, path: "/contact/" },
 ];
@@ -24,7 +28,7 @@ const links = [
 <header class="sticky top-0 z-50 border-b border-[#e2ddcf]/60 bg-nav">
   <div class="container-site flex h-16 items-center justify-between gap-4 lg:h-[4.8rem]">
     <a href="/" class="flex shrink-0 items-center">
-      <img src={logoPath} alt={`${brandName} logo`} width="1280" height="472" class="h-11 w-auto lg:h-14" fetchpriority="high" />
+      <img src={logoPath} alt={lang === "ar" ? `شعار ${brandName}` : `${brandName} logo`} width="1280" height="472" class="h-11 w-auto lg:h-14" fetchpriority="high" />
     </a>
 
     <nav class="hidden items-center gap-1 lg:flex" aria-label={ui.nav.main}>
@@ -62,6 +66,7 @@ const links = [
     </nav>
 
     <div class="hidden items-center gap-3 lg:flex">
+      <LangSwitch />
       <a href={israelEnglishUrl} class="px-2 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
         {ui.nav.israel}
       </a>
@@ -92,7 +97,7 @@ const links = [
     data-menu
   >
     <div class="flex h-16 items-center justify-between border-b border-border bg-nav px-4">
-      <img src={logoPath} alt={`${brandName} logo`} width="1280" height="472" class="h-9 w-auto" />
+      <img src={logoPath} alt={lang === "ar" ? `شعار ${brandName}` : `${brandName} logo`} width="1280" height="472" class="h-9 w-auto" />
       <button
         type="button"
         class="inline-flex size-10 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -112,6 +117,7 @@ const links = [
       </div>
       <div class="flex flex-col border-t border-border pt-4">
         {links.map((item) => <a href={item.path} class={mobileLink} aria-current={ariaCurrent(item.path)}>{item.label}</a>)}
+        <div class="px-3 py-3"><LangSwitch /></div>
         <a href={israelEnglishUrl} class={mobileLink}>{ui.nav.israel}</a>
       </div>
       <a href="/contact/" class="inline-flex h-12 items-center justify-center rounded-lg bg-accent px-4 text-base font-medium text-accent-foreground hover:bg-accent/90">

@@ -84,6 +84,57 @@ assert(!sitemap.includes("thanks"), "UAE sitemap omits the thanks page");
 assert(!sitemap.includes("<xhtml:link"), "UAE sitemap has no hreflang alternates");
 assert(!sitemap.includes("/404"), "UAE sitemap omits the 404");
 
+const blogPages = [
+  ["/blog/", `${root}/blog/index.html`, "en"],
+  ["/blog/google-ai-search-guidance-2026/", `${root}/blog/google-ai-search-guidance-2026/index.html`, "en"],
+  ["/ar/blog/", `${root}/ar/blog/index.html`, "ar"],
+  ["/ar/blog/google-ai-search-guidance-2026/", `${root}/ar/blog/google-ai-search-guidance-2026/index.html`, "ar"],
+];
+
+for (const [urlPath, file, lang] of blogPages) {
+  const text = read(file);
+  assert(text.includes(`<link rel="canonical" href="https://optivox.io${urlPath}"`), `${file} canonical`);
+  assert((text.match(/rel="canonical"/g) ?? []).length === 1, `${file} has one canonical`);
+  assert((text.match(/<h1[\s>]/g) ?? []).length === 1, `${file} has one h1`);
+  assert(!text.includes("mailto:"), `${file} has no mailto`);
+  assert(!text.includes("@gmail") && !text.includes("optivox.manage"), `${file} publishes no email address`);
+  assert(!text.includes("WeWork"), `${file} has no street address`);
+  assert(!text.includes("055-245") && !text.includes("+972-55"), `${file} does not show the phone`);
+  assert(text.includes('hreflang="en-AE"'), `${file} hreflang en-AE`);
+  assert(text.includes('hreflang="ar-AE"'), `${file} hreflang ar-AE`);
+  assert(text.includes('hreflang="x-default" href="https://optivox.io/blog/'), `${file} x-default is English`);
+  assert(text.includes(`lang="${lang}"`), `${file} lang`);
+  if (lang === "ar") {
+    assert(text.includes('dir="rtl"'), `${file} is RTL`);
+    assert(text.includes('inLanguage":"ar"') || text.includes('"inLanguage": "ar"'), `${file} JSON-LD inLanguage ar`);
+  } else {
+    assert(text.includes('dir="ltr"'), `${file} is LTR`);
+  }
+  assert(sitemap.includes(`https://optivox.io${urlPath}`), `sitemap lists ${urlPath}`);
+}
+
+const guidanceEn = read(`${root}/blog/google-ai-search-guidance-2026/index.html`);
+const guidanceAr = read(`${root}/ar/blog/google-ai-search-guidance-2026/index.html`);
+for (const text of [guidanceEn, guidanceAr]) {
+  assert(text.includes("FAQPage") && text.includes("BlogPosting") && text.includes("Article"), "guidance has Article and FAQPage");
+  assert(text.includes('rel="noopener"'), "guidance external links use rel noopener");
+  assert(text.includes('hreflang="he-IL" href="https://optivox.co.il/blog/google-ai-search-guidance-2026/"'), "guidance hreflang he-IL");
+  assert(text.includes('hreflang="en-AE" href="https://optivox.io/blog/google-ai-search-guidance-2026/"'), "guidance hreflang en-AE url");
+  assert(text.includes('hreflang="ar-AE" href="https://optivox.io/ar/blog/google-ai-search-guidance-2026/"'), "guidance hreflang ar-AE url");
+  assert(text.includes("Gemini"), "guidance says there is no separate Gemini app guide");
+  assert(text.includes("llms.txt"), "guidance states the llms.txt position");
+}
+assert(guidanceEn.includes("Google has not published an official guide for the separate Gemini app"), "English Gemini disclaimer");
+assert(guidanceAr.includes("لم تنشر جوجل دليلاً رسمياً لتطبيق Gemini"), "Arabic Gemini disclaimer");
+
+const blogIndex = read(`${root}/blog/index.html`);
+assert(!blogIndex.includes('hreflang="he-IL"'), "blog index has no cross-site hreflang");
+
+const llmsBlog = read(`${root}/llms.txt`);
+assert(llmsBlog.includes("https://optivox.io/blog/google-ai-search-guidance-2026/"), "llms.txt lists the English article");
+assert(llmsBlog.includes("https://optivox.io/ar/blog/google-ai-search-guidance-2026/"), "llms.txt lists the Arabic article");
+assert(!llmsBlog.includes("@"), "llms.txt publishes no email address");
+
 if (failed) {
   console.error(`${failed} UAE assertion(s) failed`);
   process.exit(1);

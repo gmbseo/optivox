@@ -1,10 +1,16 @@
 ---
+import "@fontsource-variable/noto-sans-arabic";
+import "@fontsource/noto-naskh-arabic/arabic-400.css";
+import "@fontsource/noto-naskh-arabic/arabic-500.css";
+import "@fontsource/noto-naskh-arabic/arabic-600.css";
+import "@fontsource/noto-naskh-arabic/arabic-700.css";
 import "../../src/styles/global.css";
 import FloatingWhatsApp from "../components/FloatingWhatsApp.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import Seo from "../components/Seo.astro";
 import { ui } from "../content/ui";
+import { alternatesFor, langFromPath } from "../lib/i18n";
 import { buildPageGraph } from "../lib/schema";
 import { isPreviewDeploy } from "../lib/site";
 
@@ -19,10 +25,13 @@ interface Props {
 const { title, description, path, noindex = false, jsonLd = [] } = Astro.props;
 const hide = noindex || isPreviewDeploy();
 const graph = buildPageGraph(jsonLd);
+const lang = langFromPath(path);
+const dir = lang === "ar" ? "rtl" : "ltr";
+const alternates = hide ? undefined : alternatesFor(path);
 ---
 
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang={lang} dir={dir}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -30,7 +39,13 @@ const graph = buildPageGraph(jsonLd);
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/icon.jpeg" type="image/jpeg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <Seo title={title} description={description} path={path} noindex={hide} jsonLd={graph} />
+    <Seo title={title} description={description} path={path} noindex={hide} jsonLd={graph} alternates={alternates} />
+    <style is:global>
+      html[lang="ar"] {
+        --font-sans: "Noto Sans Arabic Variable", "Heebo Variable", ui-sans-serif, system-ui, sans-serif;
+        --font-display: "Noto Naskh Arabic", "Noto Sans Arabic Variable", Georgia, serif;
+      }
+    </style>
   </head>
   <body class="flex min-h-dvh flex-col">
     <a

@@ -93,14 +93,15 @@ export function serviceNode(service: { name: string; description: string; path: 
   };
 }
 
-export function faqNode(path: string, faqs: readonly { q: string; a: string }[]): Json | null {
+export function faqNode(path: string, faqs: readonly { q: string; a: string }[], lang?: "en" | "ar"): Json | null {
   if (faqs.length === 0) return null;
   const url = uaeUrl(path);
+  const language = lang ?? (path.startsWith("/ar/") ? "ar" : "en");
   return {
     "@type": "FAQPage",
     "@id": `${url}#faq`,
     url,
-    inLanguage: "en",
+    inLanguage: language,
     mainEntity: faqs.map((faq) => ({
       "@type": "Question",
       name: faq.q,
@@ -114,12 +115,42 @@ export function breadcrumbNode(items: readonly { name: string; path: string }[])
   return {
     "@type": "BreadcrumbList",
     "@id": `${page}#breadcrumb`,
+    inLanguage: new URL(page).pathname.startsWith("/ar/") ? "ar" : "en",
     itemListElement: items.map((item, index) => ({
       "@type": "ListItem",
       position: index + 1,
       name: item.name,
       item: uaeUrl(item.path),
     })),
+  };
+}
+
+export function articleNode(article: {
+  title: string;
+  description: string;
+  path: string;
+  published: string;
+  lang: "en" | "ar";
+}): Json {
+  const url = uaeUrl(article.path);
+  return {
+    "@type": ["Article", "BlogPosting"],
+    "@id": `${url}#article`,
+    headline: article.title,
+    description: article.description,
+    datePublished: article.published,
+    dateModified: article.published,
+    inLanguage: article.lang,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    url,
+    image: {
+      "@type": "ImageObject",
+      url: abs(ogImagePath),
+      width: 1280,
+      height: 1085,
+    },
+    author: { "@id": organizationId() },
+    publisher: { "@id": organizationId() },
   };
 }
 

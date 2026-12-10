@@ -1,0 +1,108 @@
+---
+import Faq from "../../src/components/Faq.astro";
+import Icon from "../../src/components/Icon.astro";
+import Prose from "../../src/components/Prose.astro";
+import type { MarkdownLayoutProps } from "astro";
+import Base from "./Base.astro";
+import { articleNode, breadcrumbNode, faqNode } from "../lib/schema";
+
+type FaqItem = { q: string; a: string };
+type Frontmatter = {
+  lang: "en" | "ar";
+  title: string;
+  metaTitle: string;
+  description: string;
+  published: string;
+  path: string;
+  faqs: FaqItem[];
+};
+
+const { frontmatter } = Astro.props as MarkdownLayoutProps<Frontmatter>;
+const lang = frontmatter.lang;
+const home = lang === "ar" ? { name: "الرئيسية", path: "/" } : { name: "Home", path: "/" };
+const blog = lang === "ar" ? { name: "المدونة", path: "/ar/blog/" } : { name: "Blog", path: "/blog/" };
+const crumbs = [home, blog, { name: frontmatter.title, path: frontmatter.path }];
+const published = frontmatter.published;
+const dateLabel =
+  lang === "ar"
+    ? new Date(`${published}T00:00:00Z`).toLocaleDateString("ar", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
+    : new Date(`${published}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const serviceHref = "/services/ai-search-optimization/";
+---
+
+<Base
+  title={frontmatter.metaTitle}
+  description={frontmatter.description}
+  path={frontmatter.path}
+  jsonLd={[
+    articleNode({
+      title: frontmatter.title,
+      description: frontmatter.description,
+      path: frontmatter.path,
+      published,
+      lang,
+    }),
+    faqNode(frontmatter.path, frontmatter.faqs, lang),
+    breadcrumbNode(crumbs),
+  ]}
+>
+  <article class="pb-4">
+    <header class="container-site max-w-3xl pt-14 sm:pt-20">
+      <nav aria-label={lang === "ar" ? "مسار الصفحة" : "Breadcrumb"} class="text-sm text-muted-foreground">
+        <ol class="flex flex-wrap items-center gap-2">
+          <li><a href={home.path}>{home.name}</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href={blog.path}>{blog.name}</a></li>
+          <li aria-hidden="true">/</li>
+          <li class="text-ink">{frontmatter.title}</li>
+        </ol>
+      </nav>
+      <p class="eyebrow mt-8">
+        <a href={serviceHref}>{lang === "ar" ? "تحسين الظهور في بحث الذكاء الاصطناعي" : "AI search optimization"}</a>
+      </p>
+      <h1 class="mt-5 text-[2.6rem] leading-[1.06] sm:text-5xl">{frontmatter.title}</h1>
+      <p class="mt-6 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+        <span>
+          {lang === "ar" ? "بقلم" : "Written by"}
+          <a href="/about/" class="font-medium text-ink">Optivox</a>
+        </span>
+        <span aria-hidden="true">·</span>
+        <time datetime={published}>{dateLabel}</time>
+      </p>
+    </header>
+    <div class="container-site mt-10 max-w-3xl">
+      <Prose answerFirst>
+        <slot />
+      </Prose>
+    </div>
+  </article>
+
+  <section class="section" aria-labelledby="service-cta-title">
+    <div class="container-site">
+      <div class="grid gap-8 rounded-[var(--radius-panel)] bg-muted p-8 sm:p-10 lg:grid-cols-[1.4fr_1fr]">
+        <div>
+          <p class="eyebrow">{lang === "ar" ? "خدمة ذات صلة" : "Related service"}</p>
+          <h2 id="service-cta-title" class="mt-4 text-3xl">
+            {lang === "ar" ? "تحسين الظهور في بحث الذكاء الاصطناعي" : "AI search optimization"}
+          </h2>
+          <p class="mt-4 max-w-xl text-lg leading-relaxed text-muted-foreground">
+            {
+              lang === "ar"
+                ? "صفحات واضحة وحقائق متسقة، حتى يستطيع محرك الإجابة أن يسمي النشاط كما هو. لا نعد بذكر في الإجابة."
+                : "Clear pages and consistent facts, so an answer engine can name the business as it is. A mention is not guaranteed."
+            }
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <a href={serviceHref} class="btn-primary">
+            {lang === "ar" ? "صفحة الخدمة" : "Service page"}
+            <Icon name="arrow" class="size-4 flip-rtl" />
+          </a>
+          <a href="/contact/" class="btn-secondary">{lang === "ar" ? "فحص ظهور مجاني" : "Free visibility check"}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Faq title={lang === "ar" ? "أسئلة شائعة" : "Questions"} faqs={frontmatter.faqs} />
+</Base>
