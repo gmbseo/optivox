@@ -15,9 +15,10 @@ interface Props {
   path: string;
   noindex?: boolean;
   jsonLd?: (Record<string, unknown> | null | undefined)[];
+  alternates?: readonly { hreflang: string; href: string }[];
 }
 
-const { lang, title, description, path, noindex, jsonLd = [] } = Astro.props;
+const { lang, title, description, path, noindex, jsonLd = [], alternates } = Astro.props;
 const graph = buildPageGraph(lang, jsonLd);
 ---
 
@@ -34,7 +35,7 @@ const graph = buildPageGraph(lang, jsonLd);
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/icon.jpeg" type="image/jpeg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <Seo lang={lang} title={title} description={description} path={path} noindex={noindex} jsonLd={graph} />
+    <Seo lang={lang} title={title} description={description} path={path} noindex={noindex} jsonLd={graph} alternates={alternates} />
   </head>
   <body class="flex min-h-dvh flex-col">
     <a
