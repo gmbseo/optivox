@@ -425,7 +425,7 @@ export const services: Service[] = [
           },
           {
             title: "תשתית טכנית",
-            body: "גישה של סורקי AI לאתר, קובץ llms.txt, מפת אתר ועמודים מהירים שקל לקרוא.",
+            body: "גישה של סורקי AI לאתר, מפת אתר ועמודים מהירים שקל לקרוא. קובץ llms.txt, אם מוסיפים, מיועד למנועים אחרים. בחיפוש גוגל הוא לא עוזר ולא מזיק.",
           },
           {
             title: "מעקב חודשי",
@@ -511,7 +511,7 @@ export const services: Service[] = [
           },
           {
             title: "Technical groundwork",
-            body: "Access for AI crawlers, an llms.txt file, a sitemap and fast pages that are easy to read.",
+            body: "Access for AI crawlers, a sitemap and fast pages that are easy to read. An llms.txt file, if you add one, is for other engines. Google Search ignores it, so it neither helps nor harms rankings there.",
           },
           {
             title: "Monthly tracking",
