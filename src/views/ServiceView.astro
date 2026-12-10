@@ -28,6 +28,13 @@ const crumbs = [
   { name: ui.nav.services, path: "/services/" },
   { name: c.name, path },
 ];
+const reading =
+  lang === "he" && slug === "ai-search-optimization"
+    ? [
+        { href: "/blog/how-to-appear-in-ai-answers/", label: "איך להופיע בתשובות AI" },
+        { href: "/blog/what-is-geo/", label: "מה זה GEO" },
+      ]
+    : [];
 const local = {
   he: {
     challenge: "האתגר",
@@ -144,6 +151,25 @@ const local = {
       </div>
     </div>
   </section>
+
+  {
+    reading.length > 0 && (
+      <section class="pb-4" aria-labelledby="reading-title">
+        <div class="container-site">
+          <h2 id="reading-title" class="text-3xl">להמשך קריאה</h2>
+          <ul class="mt-6 flex flex-col gap-3">
+            {reading.map((item) => (
+              <li>
+                <a href={href(item.href)} class="font-medium text-accent">
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
 
   <Faq title={ui.common.faqTitle} faqs={c.faqs} />
 
