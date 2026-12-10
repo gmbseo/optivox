@@ -59,7 +59,9 @@ for (const path of html) {
       );
     }
   }
+  const crossSiteArticle = path === "dist/blog/google-ai-search-guidance-2026/index.html";
   for (const href of hreflangs) {
+    if (crossSiteArticle) continue;
     assert(href.startsWith("https://optivox.co.il/"), `${path} hreflang stays on co.il (${href})`);
   }
   if (isEnglishHtml(path)) {
@@ -74,7 +76,7 @@ for (const path of html) {
   if (isEnglishHtml(path)) {
     assert(text.includes('href="https://optivox.io/"'), `${path} links to Optivox UAE`);
     assert(text.includes("Optivox UAE"), `${path} labels the UAE site`);
-  } else {
+  } else if (path !== "dist/blog/google-ai-search-guidance-2026/index.html") {
     assert(!text.includes("optivox.io"), `${path} Hebrew output does not mention optivox.io`);
     assert(!text.includes("Optivox UAE"), `${path} Hebrew output has no UAE footer link`);
   }
@@ -111,6 +113,11 @@ const newPages = [
     ["BlogPosting", "Article", "FAQPage", "BreadcrumbList", "datePublished", "dateModified", "2026-12-10"],
     ["איך להופיע בתשובות"],
   ],
+  [
+    "dist/blog/google-ai-search-guidance-2026/index.html",
+    ["BlogPosting", "Article", "FAQPage", "BreadcrumbList", "datePublished", "2026-12-10", "hreflang=\"he-IL\"", "hreflang=\"en-AE\"", "hreflang=\"ar-AE\"", "hreflang=\"x-default\""],
+    ["ההנחיות החדשות של גוגל", "AI Overviews"],
+  ],
   ["dist/services/google-maps/index.html", ["#service", "FAQPage", "BreadcrumbList"], ["קידום בגוגל מפות", "קידום אתרים מקומי", "Google Business Profile"]],
   ["dist/areas/tel-aviv/index.html", ["#service", "FAQPage", "BreadcrumbList", '"City"', "דרך מנחם בגין 144", "6492102", "WeWork Midtown"], ["קידום אתרים בתל אביב"]],
   ["dist/areas/center/index.html", ["#service", "FAQPage", "BreadcrumbList", "AdministrativeArea", "רמת גן", "דרך מנחם בגין 144", "WeWork Midtown"], ["קידום אתרים במרכז"]],
@@ -139,6 +146,7 @@ for (const url of [
   "https://optivox.co.il/blog/how-to-choose-an-seo-agency/",
   "https://optivox.co.il/blog/wordpress-seo/",
   "https://optivox.co.il/blog/how-to-appear-in-ai-answers/",
+  "https://optivox.co.il/blog/google-ai-search-guidance-2026/",
   "https://optivox.co.il/services/google-maps/",
   "https://optivox.co.il/areas/tel-aviv/",
   "https://optivox.co.il/areas/center/",
@@ -146,12 +154,34 @@ for (const url of [
   assert(sitemap.includes(url), `sitemap lists ${url}`);
 }
 assert(!sitemap.includes("https://optivox.co.il/en/blog/"), "sitemap has no English blog URL");
+assert(!sitemap.includes("optivox.io"), "Israel sitemap does not list the UAE host");
 assert(!sitemap.includes("https://optivox.co.il/en/areas/"), "sitemap has no English area URL");
 assert(!sitemap.includes("https://optivox.co.il/en/services/google-maps/"), "sitemap has no English Maps URL");
 
 const llms = readFileSync("dist/llms.txt", "utf8");
 assert(llms.includes("https://optivox.co.il/blog/what-is-geo/"), "llms.txt lists the GEO article");
 assert(llms.includes("https://optivox.co.il/blog/how-to-appear-in-ai-answers/"), "llms.txt lists the AI answers article");
+assert(llms.includes("https://optivox.co.il/blog/google-ai-search-guidance-2026/"), "llms.txt lists the Google guidance article");
+
+const guidance = read("dist/blog/google-ai-search-guidance-2026/index.html");
+assert((guidance.match(/rel="canonical"/g) ?? []).length === 1, "guidance article has one canonical");
+assert(guidance.includes('rel="canonical" href="https://optivox.co.il/blog/google-ai-search-guidance-2026/"'), "guidance canonical is self-referencing");
+assert(guidance.includes('hreflang="he-IL" href="https://optivox.co.il/blog/google-ai-search-guidance-2026/"'), "guidance hreflang he-IL");
+assert(guidance.includes('hreflang="en-AE" href="https://optivox.io/blog/google-ai-search-guidance-2026/"'), "guidance hreflang en-AE");
+assert(guidance.includes('hreflang="ar-AE" href="https://optivox.io/ar/blog/google-ai-search-guidance-2026/"'), "guidance hreflang ar-AE");
+assert(guidance.includes('hreflang="x-default" href="https://optivox.io/blog/google-ai-search-guidance-2026/"'), "guidance hreflang x-default");
+const guidanceAlternates = [...guidance.matchAll(/<link rel="alternate" hreflang="([^"]+)"/g)].map((match) => match[1]);
+assert(!guidanceAlternates.includes("en"), "guidance alternate links do not use a bare en hreflang");
+assert(guidance.includes('rel="noopener"'), "guidance external links use rel noopener");
+assert(!guidance.includes("Optivox UAE"), "guidance article has no UAE footer label");
+assert(!guidance.includes("mailto:"), "guidance publishes no email");
+assert((guidance.match(/<h1[\s>]/g) ?? []).length === 1, "guidance article has one h1");
+
+const seoEn = read("dist/en/services/seo/index.html");
+assert(seoEn.includes('hreflang="en"'), "co.il English pair still uses hreflang en");
+assert(seoEn.includes('hreflang="he-IL"'), "co.il English pair still uses he-IL");
+assert(!seoEn.includes("en-AE"), "co.il English pair does not use en-AE");
+assert((seoEn.match(/rel="canonical"/g) ?? []).length === 1, "co.il SEO page has one canonical");
 assert(llms.includes("https://optivox.co.il/services/google-maps/"), "llms.txt lists Maps");
 assert(llms.includes("https://optivox.co.il/areas/tel-aviv/"), "llms.txt lists Tel Aviv");
 assert(llms.includes("https://optivox.co.il/areas/center/"), "llms.txt lists the center");

@@ -6,6 +6,7 @@ import Prose from "@/components/Prose.astro";
 import { googleMaps, googleMapsPath } from "@/content/google-maps";
 import { getService, type ServiceSlug } from "@/content/services";
 import type { BlogPost } from "@/lib/blog";
+import { intlOrigin, publicUrl } from "@/config/domains";
 import { localePath } from "@/i18n";
 import { t } from "@/i18n/ui";
 import Base from "@/layouts/Base.astro";
@@ -44,6 +45,17 @@ const service =
 const related = post.data.related
   .map((id) => posts.find((entry) => entry.id === id))
   .filter((entry): entry is BlogPost => Boolean(entry));
+
+const ioArticle = `${intlOrigin()}/blog/google-ai-search-guidance-2026/`;
+const alternates =
+  post.id === "google-ai-search-guidance-2026"
+    ? [
+        { hreflang: "he-IL", href: publicUrl("he", path) },
+        { hreflang: "en-AE", href: ioArticle },
+        { hreflang: "ar-AE", href: `${intlOrigin()}/ar/blog/google-ai-search-guidance-2026/` },
+        { hreflang: "x-default", href: ioArticle },
+      ]
+    : undefined;
 ---
 
 <Base
@@ -51,6 +63,7 @@ const related = post.data.related
   title={post.data.metaTitle}
   description={post.data.description}
   path={path}
+  alternates={alternates}
   jsonLd={[
     articleNode(lang, {
       title: post.data.title,
