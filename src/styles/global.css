@@ -1,6 +1,4 @@
 @import "tailwindcss";
-@import "@fontsource-variable/heebo";
-@import "@fontsource-variable/frank-ruhl-libre";
 
 /* The UAE site lives in /uae and is a separate build. Keep it out of this
    stylesheet so the Israel build does not pick up those classes.
@@ -8,8 +6,10 @@
 @source not "../../uae";
 
 @theme {
-  --font-sans: "Heebo Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Frank Ruhl Libre Variable", Georgia, "Times New Roman", serif;
+  /* Loaded from src/layouts/Base.astro (variable, font-display: swap, axis 100–900).
+     Not imported here: uae/ shares this file and must not ship this face. */
+  --font-sans: "Noto Sans Hebrew Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Noto Sans Hebrew Variable", ui-sans-serif, system-ui, sans-serif;
 
   --color-nav: #f6f2e7;
   --color-footer: #000000;
@@ -74,6 +74,18 @@
   h1,
   h2 {
     @apply font-display font-medium tracking-tight text-balance text-ink;
+  }
+
+  /* Frank Ruhl Libre at 500 carried the old display headings. Noto Sans
+     Hebrew needs 800 on h1 and 700 on h2 for the same presence. Scoped
+     to the Israel layout so the UAE build, which shares this file, keeps
+     its current heading weight. Line heights stay on the utilities. */
+  html[data-brand="il"] :is(h1, h2) {
+    font-weight: 700;
+  }
+
+  html[data-brand="il"] h1 {
+    font-weight: 800;
   }
 
   h3 {
