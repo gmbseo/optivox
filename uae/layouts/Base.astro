@@ -1,4 +1,6 @@
 ---
+import "@fontsource-variable/frank-ruhl-libre";
+import "@fontsource-variable/heebo";
 import "@fontsource-variable/noto-sans-arabic";
 import "@fontsource/noto-naskh-arabic/arabic-400.css";
 import "@fontsource/noto-naskh-arabic/arabic-500.css";
@@ -42,6 +44,13 @@ const graph = buildPageGraph(jsonLd, lang);
     <link rel="sitemap" href="/sitemap-index.xml" />
     <Seo title={title} description={description} path={path} noindex={hide} jsonLd={graph} alternates={alternates} />
     <style is:global>
+      /* src/styles/global.css is shared and now sets Noto Sans Hebrew for
+         optivox.co.il. Pin this site's own families so English stays on
+         Heebo / Frank Ruhl Libre. Arabic faces below are unchanged. */
+      html[lang="en"] {
+        --font-sans: "Heebo Variable", ui-sans-serif, system-ui, sans-serif;
+        --font-display: "Frank Ruhl Libre Variable", Georgia, "Times New Roman", serif;
+      }
       html[lang="ar"] {
         --font-sans: "Noto Sans Arabic Variable", "Heebo Variable", ui-sans-serif, system-ui, sans-serif;
         --font-display: "Noto Naskh Arabic", "Noto Sans Arabic Variable", Georgia, serif;
