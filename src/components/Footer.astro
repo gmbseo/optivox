@@ -1,5 +1,6 @@
 ---
 import AddressLines from "@/components/AddressLines.astro";
+import GoogleFavorite from "@/components/GoogleFavorite.astro";
 import { site } from "@/config/site";
 import { areas } from "@/content/areas";
 import { googleMaps, googleMapsPath } from "@/content/google-maps";
@@ -65,6 +66,9 @@ const col = "flex flex-col items-start gap-3 text-start";
     </div>
   </div>
   <div class="border-t border-white/10">
-    <p class="container-site py-5 text-xs text-paper/45">© {year} {site.name}. {copy.footer.rights}</p>
+    <div class="container-site flex flex-col items-start gap-4 py-5 sm:flex-row sm:items-center sm:justify-between">
+      <p class="text-xs text-paper/45">© {year} {site.name}. {copy.footer.rights}</p>
+      <GoogleFavorite lang={lang} placement="footer" />
+    </div>
   </div>
 </footer>

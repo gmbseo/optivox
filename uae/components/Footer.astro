@@ -1,4 +1,5 @@
 ---
+import GoogleFavorite from "../../src/components/GoogleFavorite.astro";
 import { localize, services } from "../content/services";
 import { useUi } from "../content/ui";
 import { langFromPath, pageHref } from "../lib/i18n";
@@ -50,6 +51,9 @@ const whatsapp = whatsappHref();
     </div>
   </div>
   <div class="border-t border-white/10">
-    <p class="container-site py-5 text-xs text-paper/45">© {year} {brandName}. {ui.footer.rights}</p>
+    <div class="container-site flex flex-col items-start gap-4 py-5 sm:flex-row sm:items-center sm:justify-between">
+      <p class="text-xs text-paper/45">© {year} {brandName}. {ui.footer.rights}</p>
+      <GoogleFavorite lang={lang} placement="footer" />
+    </div>
   </div>
 </footer>

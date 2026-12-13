@@ -1,5 +1,6 @@
 ---
 import Faq from "../../src/components/Faq.astro";
+import GoogleFavorite from "../../src/components/GoogleFavorite.astro";
 import Icon from "../../src/components/Icon.astro";
 import Prose from "../../src/components/Prose.astro";
 import type { MarkdownLayoutProps } from "astro";
@@ -77,6 +78,7 @@ const aboutHref = pageHref("/about/", lang);
       <Prose answerFirst>
         <slot />
       </Prose>
+      <GoogleFavorite lang={lang} placement="article" />
     </div>
   </article>
 
