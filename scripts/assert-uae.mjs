@@ -15,6 +15,25 @@ function read(path) {
   return existsSync(path) ? readFileSync(path, "utf8") : "";
 }
 
+function assertFavorites(text, file, lang, article = false) {
+  const publisher = text.match(/<script async src="https:\/\/news\.google\.com\/swg\/js\/v1\/publisher\.js"><\/script>/g) ?? [];
+  assert(publisher.length === 1, `${file} loads publisher.js once`);
+  assert(text.indexOf("publisher.js") < text.indexOf("</head>"), `${file} loads publisher.js in head`);
+  assert(text.includes("google-favorites-btn"), `${file} renders the favorites button`);
+  assert(text.includes(`data-lang="${lang}"`), `${file} favorites lang is ${lang}`);
+  assert(text.includes('data-theme="dark"'), `${file} footer favorites button is dark`);
+  assert(!text.includes('data-lang="he"') && !text.includes('data-lang="iw"'), `${file} does not use a Hebrew favorites code`);
+  if (article) {
+    assert(text.includes('data-theme="light"'), `${file} article favorites button is light`);
+    const caption = lang === "ar" ? "أضيفوا الموقع إلى المفضلة" : "Add this site to your favorites";
+    assert(text.includes(caption), `${file} article favorites caption`);
+    assert((text.match(/google-favorites-btn/g) ?? []).length === 2, `${file} has footer and article buttons`);
+  } else {
+    assert(!text.includes('data-theme="light"'), `${file} keeps the light favorites button off non-articles`);
+    assert((text.match(/google-favorites-btn/g) ?? []).length === 1, `${file} has one favorites button`);
+  }
+}
+
 const pages = [
   ["/", `${root}/index.html`, { faq: true }],
   ["/about/", `${root}/about/index.html`, { crumb: true }],
@@ -51,6 +70,7 @@ for (const [urlPath, file, flags] of pages) {
   if (flags.faq) assert(text.includes("FAQPage"), `${file} has FAQPage`);
   if (flags.service) assert(text.includes('"#service"') || text.includes("#service"), `${file} has Service`);
   if (flags.crumb) assert(text.includes("BreadcrumbList"), `${file} has BreadcrumbList`);
+  assertFavorites(text, file, "en");
 }
 
 const website = read(`${root}/services/website-development/index.html`);
@@ -130,6 +150,7 @@ for (const urlPath of ["/", "/about/", "/contact/", "/services/website-developme
   assert(!text.includes("WeWork") && !text.includes("055-245"), `${file} has no office address or phone`);
   assert(text.includes('"inLanguage":"ar"') || text.includes('"inLanguage": "ar"'), `${file} JSON-LD inLanguage ar`);
   assert(sitemap.includes(`https://optivox.io${arPath}`), `sitemap lists ${arPath}`);
+  assertFavorites(text, file, "ar");
 }
 
 const blogPages = [
@@ -159,6 +180,7 @@ for (const [urlPath, file, lang] of blogPages) {
     assert(text.includes('dir="ltr"'), `${file} is LTR`);
   }
   assert(sitemap.includes(`https://optivox.io${urlPath}`), `sitemap lists ${urlPath}`);
+  assertFavorites(text, file, lang, urlPath !== "/blog/" && urlPath !== "/ar/blog/");
 }
 
 const guidanceEn = read(`${root}/blog/google-ai-search-guidance-2026/index.html`);

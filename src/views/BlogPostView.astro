@@ -1,5 +1,6 @@
 ---
 import CtaBand from "@/components/CtaBand.astro";
+import GoogleFavorite from "@/components/GoogleFavorite.astro";
 import Faq from "@/components/Faq.astro";
 import Icon from "@/components/Icon.astro";
 import Prose from "@/components/Prose.astro";
@@ -106,6 +107,7 @@ const alternates =
       <Prose answerFirst>
         <slot />
       </Prose>
+      <GoogleFavorite lang={lang} placement="article" />
     </div>
   </article>
 

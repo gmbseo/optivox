@@ -80,6 +80,28 @@ for (const path of html) {
     assert(!text.includes("optivox.io"), `${path} Hebrew output does not mention optivox.io`);
     assert(!text.includes("Optivox UAE"), `${path} Hebrew output has no UAE footer link`);
   }
+
+  const publisher = text.match(/<script async src="https:\/\/news\.google\.com\/swg\/js\/v1\/publisher\.js"><\/script>/g) ?? [];
+  assert(publisher.length === 1, `${path} loads publisher.js once`);
+  assert(text.indexOf("publisher.js") < text.indexOf("</head>"), `${path} loads publisher.js in head`);
+  assert(text.includes("google-favorites-btn"), `${path} renders the favorites button`);
+  assert(text.includes('data-theme="dark"'), `${path} footer favorites button is dark`);
+  assert(!text.includes('data-lang="he"'), `${path} does not send Hebrew as data-lang he`);
+  if (isEnglishHtml(path)) {
+    assert(text.includes('data-lang="en"'), `${path} favorites lang is en`);
+    assert(!text.includes('data-lang="iw"'), `${path} English page does not use iw`);
+  } else {
+    assert(text.includes('data-lang="iw"'), `${path} favorites lang is iw`);
+  }
+  const blogArticle = /\/blog\/[^/]+\/index\.html$/.test(path);
+  if (blogArticle) {
+    assert(text.includes('data-theme="light"'), `${path} article favorites button is light`);
+    assert(text.includes("הוסיפו את האתר למועדפים"), `${path} article favorites caption`);
+    assert((text.match(/google-favorites-btn/g) ?? []).length === 2, `${path} has footer and article buttons`);
+  } else {
+    assert(!text.includes('data-theme="light"'), `${path} keeps the light favorites button off non-articles`);
+    assert((text.match(/google-favorites-btn/g) ?? []).length === 1, `${path} has one favorites button`);
+  }
 }
 
 const home = readFileSync("dist/index.html", "utf8");

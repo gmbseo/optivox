@@ -1,0 +1,23 @@
+---
+interface Props {
+  /** Page language. Hebrew is sent to Google as `iw`, not `he`. */
+  lang: "he" | "en" | "ar";
+  /** Footer sits on black. Article pages sit on the light page background. */
+  placement: "footer" | "article";
+}
+
+const { lang, placement } = Astro.props;
+// favorites-languages.csv codes Hebrew as `iw`.
+const dataLang = lang === "he" ? "iw" : lang;
+const theme = placement === "footer" ? "dark" : "light";
+const captions = {
+  he: "הוסיפו את האתר למועדפים",
+  en: "Add this site to your favorites",
+  ar: "أضيفوا الموقع إلى المفضلة",
+} as const;
+---
+
+<div class:list={[placement === "article" ? "mt-14 flex w-full flex-col items-start gap-3 border-t border-border pt-8" : "w-fit max-w-full"]}>
+  {placement === "article" && <p class="text-sm text-muted-foreground">{captions[lang]}</p>}
+  <div google-favorites-btn data-theme={theme} data-lang={dataLang}></div>
+</div>
