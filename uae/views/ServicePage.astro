@@ -1,4 +1,5 @@
 ---
+import Breadcrumbs from "../../src/components/Breadcrumbs.astro";
 import Faq from "../../src/components/Faq.astro";
 import Icon from "../../src/components/Icon.astro";
 import Steps from "../../src/components/Steps.astro";
@@ -22,6 +23,22 @@ const href = (path: string) => pageHref(path, lang);
 const service = localize(getService(slug), lang);
 const path = href(`/services/${slug}/`);
 const bridge = localize(getService(service.bridge.slug), lang);
+const otherLang = lang === "ar" ? "en" : "ar";
+const elsewhere = [
+  ...(["website-development", "ai-search-optimization"] as const)
+    .filter((item) => item !== slug)
+    .map((item) => ({
+      href: href(`/services/${item}/`),
+      label: localize(getService(item), lang).name,
+    })),
+  { href: href("/about/"), label: lang === "ar" ? "من نحن" : "About Optivox in the UAE" },
+  { href: href("/contact/"), label: lang === "ar" ? "تواصلوا معنا بخصوص عمل في الإمارات" : "Contact us about work in the UAE" },
+  { href: href("/blog/"), label: lang === "ar" ? "المدونة" : "Blog" },
+  {
+    href: pageHref(`/services/${slug}/`, otherLang),
+    label: localize(getService(slug), otherLang).name,
+  },
+];
 const crumbs = [
   { name: ui.common.home, path: href("/") },
   { name: service.name, path },
@@ -41,9 +58,23 @@ const crumbs = [
   <section class="bg-paper">
     <div class="container-site pt-16 pb-16 sm:pt-20 sm:pb-20 lg:pt-24 lg:pb-24">
       <div class="max-w-3xl">
+        <Breadcrumbs
+          class="mb-8"
+          label={lang === "ar" ? "مسار الصفحة" : "Breadcrumb"}
+          items={crumbs.map((crumb) => ({ name: crumb.name, href: crumb.path }))}
+        />
         <p class="eyebrow">{service.eyebrow}</p>
         <h1 class="mt-5 text-[2.6rem] leading-[1.06] sm:text-5xl lg:text-6xl">{service.h1}</h1>
         <p class="lead mt-6">{service.intro}</p>
+        <ul class="mt-6 flex flex-col gap-2">
+          {
+            elsewhere.map((item) => (
+              <li>
+                <a href={item.href} class="font-medium text-accent">{item.label}</a>
+              </li>
+            ))
+          }
+        </ul>
         <div class="mt-9 flex flex-wrap gap-3">
           <a href={`${href("/contact/")}#service=${slug}`} class="btn-primary">
             {ui.cta.audit}

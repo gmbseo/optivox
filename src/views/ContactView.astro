@@ -1,4 +1,5 @@
 ---
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import Icon from "@/components/Icon.astro";
 import Topo from "@/components/Topo.astro";
 import AddressLines from "@/components/AddressLines.astro";
@@ -36,7 +37,7 @@ const copy = {
   he: {
     metaTitle: "צור קשר ובדיקת נראות חינם",
     metaDescription:
-      "צרו קשר עם Optivox או בקשו בדיקת נראות חינם: נבדוק איך העסק מופיע בגוגל, במפות ובמנועי AI.",
+      "צרו קשר עם Optivox או בקשו בדיקת נראות חינם. נבדוק איך העסק מופיע בגוגל, במפות ובתשובות AI, ונחזור עם הצעד הראשון. בלי התחייבות, ובלי כתובת מייל.",
     h1: "צור קשר",
     lead: "ספרו לנו בקצרה על העסק. אפשר לשלוח הודעה כללית, או לבקש בדיקת נראות חינם.",
     form: {
@@ -86,7 +87,7 @@ const copy = {
   en: {
     metaTitle: "Contact us and free visibility audit",
     metaDescription:
-      "Contact Optivox or request a free visibility audit: we'll check how your business appears on Google, Maps and AI engines.",
+      "Contact Optivox or ask for a free visibility audit. We check how you appear on Google, Maps and AI answers, then suggest a first step. No commitment.",
     h1: "Contact us",
     lead: "Tell us a little about your business. Send a general message, or request a free visibility audit.",
     form: {
@@ -150,16 +151,27 @@ const input =
     <div class="container-site pt-16 pb-20 sm:pt-20 sm:pb-24 lg:pt-24">
       <div class="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
         <div>
+          <Breadcrumbs
+            class="mb-8"
+            label={lang === "he" ? "פירורי לחם" : "Breadcrumb"}
+            items={crumbs.map((crumb) => ({ name: crumb.name, href: href(crumb.path) }))}
+          />
           <h1 class="text-5xl leading-[1.05] sm:text-6xl">{copy.h1}</h1>
           <p class="lead mt-6 max-w-2xl">{copy.lead}</p>
           {
-            lang === "he" && (
+            lang === "he" ? (
               <p class="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
-                לפני הפנייה אפשר לקרוא את המדריך{" "}
-                <a href={href("/blog/how-to-appear-in-ai-answers/")} class="font-medium text-accent">
-                  איך להופיע בתשובות AI
-                </a>
-                , עם הצעדים להיכנס לתשובות של ChatGPT ומנועי AI, בלי הבטחה.
+                לפני הפנייה:{" "}
+                <a href={href("/services/website-development/")} class="font-medium text-accent">בניית אתרים לעסקים</a>
+                , <a href={href("/services/seo/")} class="font-medium text-accent">קידום אתרים בגוגל</a>
+                , <a href={href("/about/")} class="font-medium text-accent">אודות Optivox</a>
+                , או המדריך <a href={href("/blog/how-to-appear-in-ai-answers/")} class="font-medium text-accent">איך להופיע בתשובות AI</a>.
+              </p>
+            ) : (
+              <p class="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
+                <a href={href("/services/website-development/")} class="font-medium text-accent">Website development for Google and AI</a>
+                , <a href={href("/services/seo/")} class="font-medium text-accent">organic SEO</a>
+                , or <a href={href("/about/")} class="font-medium text-accent">about Optivox</a>.
               </p>
             )
           }
@@ -343,6 +355,7 @@ const input =
 <script>
   type Flow = "contact" | "audit";
 
+  // ?service= and #service= both preselect. A redirect from the query to the hash loops.
   const fromQuery = new URLSearchParams(window.location.search).get("service");
   const hash = window.location.hash.replace(/^#/, "");
   const fromHash = hash.startsWith("service=") ? decodeURIComponent(hash.slice("service=".length)) : null;

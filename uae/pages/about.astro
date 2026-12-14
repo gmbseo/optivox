@@ -1,4 +1,5 @@
 ---
+import Breadcrumbs from "../../src/components/Breadcrumbs.astro";
 import Icon from "../../src/components/Icon.astro";
 import Topo from "../../src/components/Topo.astro";
 import CtaBand from "../components/CtaBand.astro";
@@ -23,17 +24,22 @@ const values = [
 
 <Base
   title="About Optivox in the UAE"
-  description="Optivox is one company in two markets. This English site is for the UAE. The Israel site is optivox.co.il. There is no Dubai office."
+  description="Optivox is one company in two markets. This English site is for Dubai and the UAE. optivox.co.il is the Israel site. No Dubai office and no public email."
   path="/about/"
   jsonLd={[breadcrumbNode(crumbs)]}
 >
   <section class="relative isolate overflow-hidden bg-paper">
     <Topo class="text-brand/[0.07]" />
     <div class="container-site pt-16 pb-20 sm:pt-20 sm:pb-24 lg:pt-28 lg:pb-32">
+      <Breadcrumbs
+        class="mb-8 justify-center"
+        label="Breadcrumb"
+        items={crumbs.map((crumb) => ({ name: crumb.name, href: crumb.path }))}
+      />
       <div class="mx-auto max-w-4xl text-center">
         <h1 class="h-display">One company. A site written for the UAE.</h1>
         <p class="lead mx-auto mt-7 max-w-2xl">
-          Optivox is based in Tel Aviv. <a href={israelEnglishUrl} class="font-semibold text-brand hover:text-accent">Optivox Israel</a> is the site for that market, in Hebrew and English. This site is the English one for Dubai, Abu Dhabi, and the rest of the UAE. The pages were written for here. They are not a translation.
+          Optivox is based in Tel Aviv. <a href={israelEnglishUrl} class="font-semibold text-brand hover:text-accent">Optivox Israel</a> is the site for that market, in Hebrew and English. This site is the English one for Dubai, Abu Dhabi, and the rest of the UAE. The pages were written for here. They are not a translation. Read <a href="/services/website-development/" class="font-semibold text-brand hover:text-accent">website design and web development in Dubai</a>, <a href="/services/ai-search-optimization/" class="font-semibold text-brand hover:text-accent">AI search optimization for the UAE</a>, or <a href="/contact/" class="font-semibold text-brand hover:text-accent">contact us about work in the UAE</a>. The Arabic page is <a href="/ar/about/" class="font-semibold text-brand hover:text-accent" lang="ar">من نحن</a>.
         </p>
       </div>
     </div>

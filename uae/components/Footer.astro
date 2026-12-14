@@ -1,5 +1,6 @@
 ---
 import GoogleFavorite from "../../src/components/GoogleFavorite.astro";
+import { blogPosts } from "../content/blog";
 import { localize, services } from "../content/services";
 import { useUi } from "../content/ui";
 import { langFromPath, pageHref } from "../lib/i18n";
@@ -38,7 +39,28 @@ const whatsapp = whatsappHref();
       <p class={heading}>{ui.footer.company}</p>
       <a href={href("/blog/")} class={link}>{lang === "ar" ? "المدونة" : "Blog"}</a>
       <a href={href("/about/")} class={link}>{ui.nav.about}</a>
-      <a href={href("/contact/")} class={link}>{ui.nav.contact}</a>
+      <a href={href("/contact/")} class={link}>{lang === "en" ? "Contact us about work in the UAE" : ui.nav.contact}</a>
+      {
+        lang === "en" && (
+          <>
+            <a href="/ar/" class={link} lang="ar">الصفحة الرئيسية بالعربية</a>
+            <a href="/ar/about/" class={link} lang="ar">من نحن</a>
+            <a href="/ar/contact/" class={link} lang="ar">تواصلوا معنا</a>
+            <a href="/ar/blog/" class={link} lang="ar">المدونة</a>
+            {
+              blogPosts.map((post) => (
+                <a href={`/ar/blog/${post.slug}/`} class={link} lang="ar">{post.ar.title}</a>
+              ))
+            }
+            {
+              services.map((entry) => {
+                const service = localize(entry, "ar");
+                return <a href={`/ar/services/${service.slug}/`} class={link} lang="ar">{service.name}</a>;
+              })
+            }
+          </>
+        )
+      }
       <a href={israelEnglishUrl} class={link}>{ui.nav.israel}</a>
       <p class="max-w-xs text-sm text-paper/45">{ui.footer.israelNote}</p>
     </div>

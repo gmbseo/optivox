@@ -1,4 +1,5 @@
 ---
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import CtaBand from "@/components/CtaBand.astro";
 import Icon from "@/components/Icon.astro";
 import ServiceCard from "@/components/ServiceCard.astro";
@@ -25,7 +26,7 @@ const copy = {
   he: {
     metaTitle: "בניית אתרים, קידום בגוגל וקידום AI",
     metaDescription:
-      "בניית אתרים, קידום אורגני בגוגל ובגוגל מפות וקידום במנועי AI כמו ChatGPT ו-Gemini. שלושה שירותים שבנויים זה על זה כדי שלקוחות ימצאו אתכם.",
+      "בניית אתרים, קידום אורגני בגוגל ובגוגל מפות וקידום במנועי AI כמו ChatGPT ו-Gemini. שלושה שירותים כדי שלקוחות ימצאו אתכם. בלי הבטחת מקום ראשון.",
     h1: "שירותים שעובדים יחד",
     lead: "כל שירות עומד בפני עצמו, אבל הם בנויים זה על זה: האתר הוא הבסיס, הקידום בגוגל בונה עליו נראות, והמנועים של ה-AI נשענים על שניהם.",
     ctaTitle: "לא בטוחים מאיפה להתחיל?",
@@ -46,9 +47,33 @@ const copy = {
 <Base lang={lang} title={copy.metaTitle} description={copy.metaDescription} path="/services/" jsonLd={[breadcrumbNode(lang, crumbs)]}>
   <section>
     <div class="container-site pt-16 sm:pt-20 lg:pt-24">
+      <Breadcrumbs
+        class="mb-8"
+        label={lang === "he" ? "פירורי לחם" : "Breadcrumb"}
+        items={crumbs.map((crumb) => ({ name: crumb.name, href: href(crumb.path) }))}
+      />
       <div class="mx-auto max-w-3xl text-center">
         <h1 class="h-display">{copy.h1}</h1>
         <p class="lead mx-auto mt-6 max-w-2xl">{copy.lead}</p>
+        <p class="mx-auto mt-4 max-w-2xl text-lg leading-relaxed">
+          {
+            lang === "he" ? (
+              <>
+                <a href={href("/services/website-development/")} class="font-medium text-accent">בניית אתרים לעסקים</a>
+                , <a href={href("/services/seo/")} class="font-medium text-accent">קידום אתרים בגוגל</a>
+                , <a href={href("/services/ai-search-optimization/")} class="font-medium text-accent">קידום במנועי AI</a>
+                {" "}או <a href={href("/contact/")} class="font-medium text-accent">בדיקת נראות חינם</a>.
+              </>
+            ) : (
+              <>
+                <a href={href("/services/website-development/")} class="font-medium text-accent">Website development for Google and AI</a>
+                , <a href={href("/services/seo/")} class="font-medium text-accent">organic SEO for Google Search and Maps</a>
+                , <a href={href("/about/")} class="font-medium text-accent">about Optivox</a>
+                , or <a href={href("/contact/")} class="font-medium text-accent">contact us for a free visibility audit</a>.
+              </>
+            )
+          }
+        </p>
       </div>
       <div class="mt-14 grid gap-5 lg:grid-cols-3">
         {services.map((s, i) => <ServiceCard service={s} lang={lang} index={i} headingLevel="h2" />)}
@@ -60,7 +85,7 @@ const copy = {
             <h2 class="mt-4 text-3xl">{googleMaps.name}</h2>
             <p class="mt-4 max-w-3xl leading-relaxed text-muted-foreground">{googleMaps.short}</p>
             <a href={href(googleMapsPath)} class="btn-secondary mt-8">
-              {ui.common.learnMore}
+              קידום בגוגל מפות לעסקים מקומיים
               <Icon name="arrow" class="size-4 flip-rtl" />
             </a>
           </div>
@@ -81,7 +106,7 @@ const copy = {
                 <h3 class="mt-3 font-display text-3xl font-bold">{c.name}</h3>
                 <p class="mt-4 text-lg leading-relaxed text-muted-foreground">{c.intro}</p>
                 <a href={href(`/services/${s.slug}/`)} class="btn-secondary mt-8">
-                  {ui.common.learnMore}
+                  {lang === "he" ? `עוד על ${c.name}` : `More about ${c.name}`}
                   <Icon name="arrow" class="size-4 flip-rtl" />
                 </a>
               </div>

@@ -390,6 +390,27 @@ const heroCard = "rounded-2xl bg-white p-4 shadow-2xl shadow-black/40 ring-1 rin
       <div class="mt-12 grid gap-5 lg:grid-cols-3">
         {services.map((s, i) => <ServiceCard service={s} lang={lang} index={i} />)}
       </div>
+      <p class="mt-8 max-w-3xl text-lg leading-relaxed">
+        {
+          lang === "he" ? (
+            <>
+              <a href={href("/services/website-development/")} class="font-medium text-accent">בניית אתרים לעסקים</a>
+              , <a href={href("/services/seo/")} class="font-medium text-accent">קידום אתרים בגוגל</a>
+              , <a href={href("/services/google-maps/")} class="font-medium text-accent">קידום בגוגל מפות</a>
+              , <a href={href("/areas/tel-aviv/")} class="font-medium text-accent">קידום אתרים בתל אביב</a>
+              , <a href={href("/areas/jerusalem/")} class="font-medium text-accent">קידום אתרים בירושלים</a>
+              {" "}או <a href={href("/contact/")} class="font-medium text-accent">בדיקת נראות חינם</a>.
+            </>
+          ) : (
+            <>
+              <a href={href("/services/website-development/")} class="font-medium text-accent">Website development for Google and AI</a>
+              , <a href={href("/services/seo/")} class="font-medium text-accent">organic SEO for Google Search and Maps</a>
+              , <a href={href("/about/")} class="font-medium text-accent">about Optivox</a>
+              , or <a href={href("/contact/")} class="font-medium text-accent">contact us for a free visibility audit</a>.
+            </>
+          )
+        }
+      </p>
     </div>
   </section>
 

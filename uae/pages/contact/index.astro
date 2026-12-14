@@ -1,4 +1,5 @@
 ---
+import Breadcrumbs from "../../../src/components/Breadcrumbs.astro";
 import Icon from "../../../src/components/Icon.astro";
 import Topo from "../../../src/components/Topo.astro";
 import { services } from "../../content/services";
@@ -65,9 +66,20 @@ const input =
     <div class="container-site pt-16 pb-20 sm:pt-20 sm:pb-24 lg:pt-24">
       <div class="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
         <div>
+          <Breadcrumbs
+            class="mb-8"
+            label="Breadcrumb"
+            items={crumbs.map((crumb) => ({ name: crumb.name, href: crumb.path }))}
+          />
           <h1 class="text-5xl leading-[1.05] sm:text-6xl">Contact us about work in the UAE</h1>
           <p class="lead mt-6 max-w-2xl">
             Tell us about the business. There is no Dubai office and no public email address. This form, or WhatsApp, is how a message reaches us. You can send a general note, or ask for a free visibility check.
+          </p>
+          <p class="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
+            <a href="/services/website-development/" class="font-medium text-accent">Website design and web development in Dubai</a>
+            , <a href="/services/ai-search-optimization/" class="font-medium text-accent">AI search optimization for the UAE</a>
+            , or <a href="/about/" class="font-medium text-accent">about Optivox in the UAE</a>.
+            Arabic: <a href="/ar/contact/" class="font-medium text-accent" lang="ar">تواصلوا معنا</a>.
           </p>
 
           <form
@@ -199,6 +211,7 @@ const input =
   type Flow = "contact" | "audit";
 
   const applyServiceFromLocation = () => {
+    // ?service= and #service= both preselect. A redirect from the query to the hash loops.
     const fromQuery = new URLSearchParams(window.location.search).get("service");
     const hash = window.location.hash.replace(/^#/, "");
     const fromHash = hash.startsWith("service=") ? decodeURIComponent(hash.slice("service=".length)) : null;

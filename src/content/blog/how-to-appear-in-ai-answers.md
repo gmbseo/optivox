@@ -1,7 +1,7 @@
 ---
 title: "איך להופיע בתשובות של ChatGPT ומנועי AI"
 metaTitle: "איך להופיע בתשובות AI ו-ChatGPT | Optivox"
-description: "איך להופיע בתשובות AI ב-ChatGPT, Gemini, Perplexity ו-Google AI Overviews: עובדות עקביות, אינדקסים ועמוד שעונה. בלי הבטחה."
+description: "איך להופיע בתשובות AI ב-ChatGPT, Gemini, Perplexity ו-Google AI Overviews: עובדות עקביות, אינדקסים ועמוד שעונה. בלי הבטחה לעסק קטן בישראל."
 published: 2026-12-10
 updated: 2026-12-10
 order: 5

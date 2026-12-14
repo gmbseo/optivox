@@ -1,6 +1,7 @@
 ---
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import { site } from "@/config/site";
-import { type Lang } from "@/i18n";
+import { localePath, type Lang } from "@/i18n";
 import { t } from "@/i18n/ui";
 import Base from "@/layouts/Base.astro";
 import { breadcrumbNode } from "@/lib/schema";
@@ -11,12 +12,13 @@ interface Props {
 
 const { lang } = Astro.props;
 const ui = t(lang);
+const href = (path: string) => localePath(lang, path);
 const updated = "2026-12-06";
 
 const copy = {
   he: {
     title: "הצהרת נגישות",
-    description: "הצהרת הנגישות של אתר Optivox: ההתאמות שבוצעו באתר ודרכים ליצירת קשר בנושא נגישות.",
+    description: "הצהרת הנגישות של אתר Optivox: התאמות לפי ת\"י 5568 ו-WCAG 2.1 ברמה AA, ניווט במקלדת, ופנייה בטלפון, בוואטסאפ או בטופס אם משהו באתר לא נגיש.",
     sections: [
       {
         h: "המחויבות שלנו",
@@ -54,7 +56,7 @@ const copy = {
   },
   en: {
     title: "Accessibility statement",
-    description: "The Optivox accessibility statement: the adjustments made on this site and how to contact us about accessibility.",
+    description: "The Optivox accessibility statement: Israeli Standard 5568 and WCAG 2.1 AA, keyboard access, and how to reach us by phone, WhatsApp or the contact form.",
     sections: [
       {
         h: "Our commitment",
@@ -107,6 +109,14 @@ const copy = {
 >
   <section class="border-b border-border/60 bg-paper">
     <div class="container-site py-14 sm:py-20">
+      <Breadcrumbs
+        class="mb-8"
+        label={lang === "he" ? "פירורי לחם" : "Breadcrumb"}
+        items={[
+          { name: ui.common.home, href: href("/") },
+          { name: copy.title, href: href("/accessibility/") },
+        ]}
+      />
       <h1 class="text-5xl sm:text-6xl">{copy.title}</h1>
     </div>
   </section>

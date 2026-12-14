@@ -1,8 +1,9 @@
 ---
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import CtaBand from "@/components/CtaBand.astro";
 import Icon, { type IconName } from "@/components/Icon.astro";
 import Topo from "@/components/Topo.astro";
-import { type Lang } from "@/i18n";
+import { localePath, type Lang } from "@/i18n";
 import { t } from "@/i18n/ui";
 import Base from "@/layouts/Base.astro";
 import { breadcrumbNode } from "@/lib/schema";
@@ -13,6 +14,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const ui = t(lang);
+const href = (path: string) => localePath(lang, path);
 const crumbs = [
   { name: ui.common.home, path: "/" },
   { name: ui.nav.about, path: "/about/" },
@@ -22,7 +24,7 @@ const copy = {
   he: {
     metaTitle: "אודות Optivox | בניית אתרים וקידום בגוגל",
     metaDescription:
-      "Optivox היא סוכנות לבניית אתרים, קידום בגוגל וקידום במנועי AI לעסקים קטנים ובינוניים. מכירים את הדרך שבה אנחנו עובדים.",
+      "Optivox היא סוכנות ישראלית לבניית אתרים, לקידום בגוגל, לקידום בגוגל מפות ולקידום במנועי AI לעסקים קטנים ובינוניים. כך אנחנו עובדים, בלי הבטחה.",
     h1: "אנחנו עוזרים לעסקים טובים להימצא",
     lead: "Optivox נוסדה מתוך הבנה פשוטה: הרבה עסקים מצוינים מפסידים לקוחות רק כי קשה למצוא אותם ברשת. המטרה שלנו היא לתקן את זה.",
     storyTitle: "למה אנחנו עושים את זה",
@@ -43,7 +45,7 @@ const copy = {
   en: {
     metaTitle: "About Optivox | Websites, SEO and AI search",
     metaDescription:
-      "Optivox is an agency for websites, SEO and AI search optimization for small and mid-sized businesses. Learn how we work.",
+      "Optivox builds websites and works on SEO, Google Maps and AI search for small and mid-sized businesses in Israel. Here is how we work, with no ranking promise.",
     h1: "We help good businesses get found",
     lead: "Optivox started from a simple observation: plenty of excellent businesses lose customers just because they're hard to find online. Our goal is to fix that.",
     storyTitle: "Why we do this",
@@ -69,9 +71,32 @@ const valueIcons: IconName[] = ["chart", "message", "shield", "layers"];
   <section class="relative isolate overflow-hidden bg-paper">
     <Topo class="text-brand/[0.07]" />
     <div class="container-site pt-16 pb-20 sm:pt-20 sm:pb-24 lg:pt-28 lg:pb-32">
+      <Breadcrumbs
+        class="mb-8 justify-center"
+        label={lang === "he" ? "פירורי לחם" : "Breadcrumb"}
+        items={crumbs.map((crumb) => ({ name: crumb.name, href: href(crumb.path) }))}
+      />
       <div class="mx-auto max-w-4xl text-center">
         <h1 class="h-display">{copy.h1}</h1>
         <p class="lead mx-auto mt-7 max-w-2xl">{copy.lead}</p>
+        <p class="mx-auto mt-4 max-w-2xl text-lg leading-relaxed">
+          {
+            lang === "he" ? (
+              <>
+                <a href={href("/services/website-development/")} class="font-medium text-accent">בניית אתרים לעסקים</a>
+                , <a href={href("/services/seo/")} class="font-medium text-accent">קידום אתרים בגוגל</a>
+                , <a href={href("/services/google-maps/")} class="font-medium text-accent">קידום בגוגל מפות</a>
+                {" "}או <a href={href("/contact/")} class="font-medium text-accent">יצירת קשר לבדיקת נראות</a>.
+              </>
+            ) : (
+              <>
+                <a href={href("/services/website-development/")} class="font-medium text-accent">Website development for Google and AI</a>
+                , <a href={href("/services/seo/")} class="font-medium text-accent">organic SEO</a>
+                , or <a href={href("/contact/")} class="font-medium text-accent">contact us for a free visibility audit</a>.
+              </>
+            )
+          }
+        </p>
       </div>
     </div>
   </section>
