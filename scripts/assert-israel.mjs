@@ -151,6 +151,9 @@ const newPages = [
   ["dist/services/google-maps/index.html", ["#service", "FAQPage", "BreadcrumbList"], ["קידום בגוגל מפות", "קידום אתרים מקומי", "Google Business Profile"]],
   ["dist/areas/tel-aviv/index.html", ["#service", "FAQPage", "BreadcrumbList", '"City"', "דרך מנחם בגין 144", "6492102", "WeWork Midtown"], ["קידום אתרים בתל אביב"]],
   ["dist/areas/center/index.html", ["#service", "FAQPage", "BreadcrumbList", "AdministrativeArea", "רמת גן", "דרך מנחם בגין 144", "WeWork Midtown"], ["קידום אתרים במרכז"]],
+  ["dist/areas/jerusalem/index.html", ["#service", "FAQPage", "BreadcrumbList", '"City"', "ירושלים", "דרך מנחם בגין 144", "WeWork Midtown"], ["קידום אתרים בירושלים"]],
+  ["dist/blog/google-business-profile-israel/index.html", ["BlogPosting", "FAQPage", "BreadcrumbList"], ["פרופיל עסק בגוגל"]],
+  ["dist/blog/found-on-google-and-ai/index.html", ["BlogPosting", "FAQPage", "BreadcrumbList"], ["בתשובות AI"]],
 ];
 
 for (const [file, needles, phrases] of newPages) {
@@ -180,6 +183,9 @@ for (const url of [
   "https://optivox.co.il/services/google-maps/",
   "https://optivox.co.il/areas/tel-aviv/",
   "https://optivox.co.il/areas/center/",
+  "https://optivox.co.il/areas/jerusalem/",
+  "https://optivox.co.il/blog/google-business-profile-israel/",
+  "https://optivox.co.il/blog/found-on-google-and-ai/",
 ]) {
   assert(sitemap.includes(url), `sitemap lists ${url}`);
 }
@@ -192,6 +198,8 @@ assert(guidanceSitemap.includes('hreflang="x-default" href="https://optivox.io/b
 assert(!sitemap.replace(guidanceSitemap, "").includes("optivox.io"), "Israel sitemap lists optivox.io only on the guidance article");
 assert(!sitemap.includes("https://optivox.co.il/en/areas/"), "sitemap has no English area URL");
 assert(!sitemap.includes("https://optivox.co.il/en/services/google-maps/"), "sitemap has no English Maps URL");
+const rootNetlify = readFileSync("netlify.toml", "utf8");
+assert(!rootNetlify.includes("#service=:service"), "Israel contact query is not redirected onto a hash");
 
 const llms = readFileSync("dist/llms.txt", "utf8");
 assert(llms.includes("https://optivox.co.il/blog/what-is-geo/"), "llms.txt lists the GEO article");
@@ -220,6 +228,9 @@ assert((seoEn.match(/rel="canonical"/g) ?? []).length === 1, "co.il SEO page has
 assert(llms.includes("https://optivox.co.il/services/google-maps/"), "llms.txt lists Maps");
 assert(llms.includes("https://optivox.co.il/areas/tel-aviv/"), "llms.txt lists Tel Aviv");
 assert(llms.includes("https://optivox.co.il/areas/center/"), "llms.txt lists the center");
+assert(llms.includes("https://optivox.co.il/areas/jerusalem/"), "llms.txt lists Jerusalem");
+assert(llms.includes("https://optivox.co.il/blog/google-business-profile-israel/"), "llms.txt lists the profile article");
+assert(llms.includes("https://optivox.co.il/blog/found-on-google-and-ai/"), "llms.txt lists the findability article");
 
 function articleWords(file) {
   const raw = readFileSync(file, "utf8");

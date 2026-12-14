@@ -134,6 +134,7 @@ const netlify = readFileSync("uae/netlify.toml", "utf8");
 assert(netlify.includes('from = "/ar/*"'), "UAE config routes unknown Arabic paths");
 assert(netlify.includes('to = "/ar/404/"'), "UAE config serves the Arabic 404 page");
 assert(netlify.includes("status = 404"), "UAE Arabic fallback uses status 404");
+assert(!netlify.includes("#service=:service"), "UAE contact query is not redirected onto a hash");
 
 for (const urlPath of ["/", "/about/", "/contact/", "/services/website-development/", "/services/local-seo/", "/services/seo/", "/services/ai-search-optimization/"]) {
   const arPath = urlPath === "/" ? "/ar/" : `/ar${urlPath}`;

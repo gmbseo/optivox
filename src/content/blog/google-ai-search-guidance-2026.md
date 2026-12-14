@@ -1,7 +1,7 @@
 ---
 title: "ההנחיות החדשות של גוגל להופעה ב-AI Overviews וב-AI Mode (דצמבר 2026)"
 metaTitle: "הנחיות גוגל ל-AI Overviews ו-AI Mode | Optivox"
-description: "גוגל אומרת ש-AI Overviews ו-AI Mode עדיין SEO. חמש ההמלצות מדצמבר 2026, המדריך הרשמי, ומיתוסים כמו llms.txt."
+description: "גוגל אומרת ש-AI Overviews ו-AI Mode עדיין SEO. חמש ההמלצות מדצמבר 2026, המדריך הרשמי, ומיתוסים כמו llms.txt. מה זה אומר לעסק קטן בישראל."
 published: 2026-12-10
 updated: 2026-12-10
 order: 6

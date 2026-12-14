@@ -6,6 +6,11 @@
 [build]
 command = "cd .. && npm ci && npm run build:uae"
 publish = "dist"
+# Base directory is uae/, so git pathspecs are taken from the repo root.
+# Exit 0 skips. Any other exit builds, including a missing CACHED_COMMIT_REF.
+# Shared inputs: public/, the UAE Astro config, lockfile, global CSS, and the
+# src components this build actually imports.
+ignore = "if [ -z \"$CACHED_COMMIT_REF\" ] || [ -z \"$COMMIT_REF\" ]; then exit 1; fi; git -C \"$(git rev-parse --show-toplevel)\" diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- uae public astro.config.uae.mjs package.json package-lock.json tsconfig.json src/styles/global.css src/config/site.ts src/env.d.ts src/components/Icon.astro src/components/Topo.astro src/components/Faq.astro src/components/Steps.astro src/components/CarouselControls.astro src/components/GoogleFavorite.astro src/components/GoogleFavoritesScript.astro src/components/Breadcrumbs.astro src/i18n/index.ts src/i18n/ui.ts"
 
 [build.environment]
 NODE_VERSION = "24"
@@ -57,13 +62,10 @@ to = "/sitemap-index.xml"
 status = 301
 force = true
 
-# Keep ?service= from becoming a second indexable contact URL.
-[[redirects]]
-from = "/contact/"
-to = "/contact/#service=:service"
-status = 301
-force = true
-query = {service = ":service"}
+# Do not redirect /contact/?service= or /ar/contact/?service= onto a hash.
+# The fragment is not requested, the query is preserved, and the 301 loops.
+# Both contact pages are real files and return 200. The form reads ?service=
+# and #service=. Canonical stays the path without the query.
 
 # Unknown Arabic paths. Existing files still win, so real /ar/ pages stay 200.
 [[redirects]]

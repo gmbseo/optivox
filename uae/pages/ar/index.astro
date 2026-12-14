@@ -68,7 +68,7 @@ const places = [
 
 <Base
   title="Optivox | تصميم مواقع وتحسين بحث وذكاء اصطناعي في دبي"
-  description="تصميم مواقع وتحسين بحث وتحسين محلي وبحث بالذكاء الاصطناعي للأنشطة في دبي والإمارات، بما في ذلك الشركات الإسرائيلية التي تتوسع إلى هنا. التواصل بالنموذج أو واتساب."
+  description="تصميم مواقع وتحسين بحث وتحسين محلي وبحث بالذكاء الاصطناعي للأنشطة في دبي والإمارات، بما في ذلك الشركات الإسرائيلية المتوسعة. التواصل بالنموذج أو واتساب."
   path="/ar/"
   jsonLd={[faqNode("/ar/", faqs, "ar")]}
 >
@@ -137,7 +137,12 @@ const places = [
       <p class="eyebrow">الخدمات</p>
       <h2 id="services-title" class="h-section mt-4 max-w-3xl">أربع خدمات. اختاروا ما يطابق مكانكم.</h2>
       <p class="lead mt-5 max-w-2xl">
-        تصميم الموقع وتطويره يأتيان أولاً حين لا يستطيع الموقع شرحكم. التحسين المحلي لخرائط جوجل، وفقط حين يكون المكان حقيقياً. تحسين البحث يغطي النتائج العادية. تحسين بحث الذكاء الاصطناعي هو كيف تُقتبس تلك الصفحات نفسها.
+        <a href="/ar/services/website-development/" class="font-semibold text-brand hover:text-accent">تصميم الموقع وتطويره</a> يأتيان أولاً حين لا يستطيع الموقع شرحكم. <a href="/ar/services/local-seo/" class="font-semibold text-brand hover:text-accent">التحسين المحلي</a> لخرائط جوجل، وفقط حين يكون المكان حقيقياً. <a href="/ar/services/seo/" class="font-semibold text-brand hover:text-accent">تحسين محركات البحث</a> يغطي النتائج العادية. <a href="/ar/services/ai-search-optimization/" class="font-semibold text-brand hover:text-accent">تحسين بحث الذكاء الاصطناعي</a> هو كيف تُقتبس تلك الصفحات نفسها.
+      </p>
+      <p class="mt-4 max-w-2xl text-lg leading-relaxed">
+        <a href="/ar/about/" class="font-semibold text-brand hover:text-accent">من نحن</a>
+        , <a href="/ar/contact/" class="font-semibold text-brand hover:text-accent">تواصلوا معنا</a>
+        , <a href="/ar/blog/" class="font-semibold text-brand hover:text-accent">المدونة</a>.
       </p>
       <div class="mt-12 grid gap-5 md:grid-cols-2">
         {services.map((service, index) => <ServiceCard service={service} index={index} heading="h3" />)}

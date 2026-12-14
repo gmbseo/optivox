@@ -1,5 +1,6 @@
 ---
 import AddressLines from "@/components/AddressLines.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import CtaBand from "@/components/CtaBand.astro";
 import Faq from "@/components/Faq.astro";
 import Icon from "@/components/Icon.astro";
@@ -26,6 +27,9 @@ const crumbs = [
 const reading = [
   { href: "/areas/tel-aviv/", label: "קידום אתרים בתל אביב" },
   { href: "/areas/center/", label: "קידום אתרים במרכז" },
+  { href: "/areas/jerusalem/", label: "קידום אתרים בירושלים" },
+  { href: "/blog/google-business-profile-israel/", label: "פרופיל עסק בגוגל לעסק קטן" },
+  { href: "/blog/found-on-google-and-ai/", label: "להימצא בגוגל ובתשובות AI" },
   { href: "/blog/seo-for-small-business/", label: "קידום אתרים לעסקים קטנים" },
   { href: "/blog/what-is-geo/", label: "מה זה GEO" },
 ];
@@ -46,9 +50,19 @@ const reading = [
     <div class="container-site pt-16 pb-16 sm:pt-20 sm:pb-20 lg:pt-24 lg:pb-24">
       <div class="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
         <div>
+          <Breadcrumbs
+            class="mb-8"
+            label="פירורי לחם"
+            items={crumbs.map((crumb) => ({ name: crumb.name, href: href(crumb.path) }))}
+          />
           <p class="eyebrow">{c.eyebrow}</p>
           <h1 class="mt-5 text-[2.6rem] leading-[1.06] sm:text-5xl lg:text-6xl">{c.h1}</h1>
           <p class="lead mt-6 max-w-xl">{c.intro}</p>
+          <p class="mt-4 max-w-xl text-lg leading-relaxed text-muted-foreground">
+            המדריך <a href={href("/blog/google-business-profile-israel/")} class="font-medium text-accent">פרופיל עסק בגוגל לעסק קטן</a> מסביר מה מסדרים בכרטיס עצמו.
+            <a href={href("/services/seo/")} class="font-medium text-accent"> קידום אתרים בגוגל</a> מכסה את העמוד שאחרי הלחיצה, ו
+            <a href={href("/services/website-development/")} class="font-medium text-accent">בניית אתרים לעסקים</a> נכנסת כשאין אתר לשלוח אליו.
+          </p>
           <div class="mt-9 flex flex-wrap gap-3">
             <a href={`${href("/contact/")}#service=google-maps`} class="btn-primary">
               {ui.cta.audit}

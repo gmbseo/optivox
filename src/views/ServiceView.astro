@@ -1,4 +1,5 @@
 ---
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import CtaBand from "@/components/CtaBand.astro";
 import Faq from "@/components/Faq.astro";
 import Icon from "@/components/Icon.astro";
@@ -28,6 +29,33 @@ const crumbs = [
   { name: ui.nav.services, path: "/services/" },
   { name: c.name, path },
 ];
+const discover =
+  lang === "he"
+    ? [
+        { href: "/services/website-development/", label: "בניית אתרים לעסקים" },
+        { href: "/services/seo/", label: "קידום אתרים בגוגל" },
+        { href: "/services/google-maps/", label: "קידום בגוגל מפות" },
+        { href: "/services/ai-search-optimization/", label: "קידום במנועי AI" },
+        { href: "/about/", label: "אודות Optivox" },
+        { href: "/contact/", label: "בדיקת נראות חינם" },
+        ...(slug === "seo"
+          ? [
+              { href: "/areas/tel-aviv/", label: "קידום אתרים בתל אביב" },
+              { href: "/areas/jerusalem/", label: "קידום אתרים בירושלים" },
+              { href: "/blog/seo-for-small-business/", label: "קידום אתרים לעסקים קטנים" },
+            ]
+          : []),
+        ...(slug === "website-development"
+          ? [{ href: "/blog/wordpress-seo/", label: "קידום אתרים לוורדפרס" }]
+          : []),
+      ].filter((item) => item.href !== `/services/${slug}/`)
+    : [
+        { href: "/services/website-development/", label: "website development for Google and AI" },
+        { href: "/services/seo/", label: "organic SEO for Google Search and Maps" },
+        { href: "/services/ai-search-optimization/", label: "AI search optimization" },
+        { href: "/about/", label: "about Optivox" },
+        { href: "/contact/", label: "contact us for a free visibility audit" },
+      ].filter((item) => item.href !== `/services/${slug}/`);
 const reading =
   lang === "he" && slug === "ai-search-optimization"
     ? [
@@ -67,9 +95,23 @@ const local = {
     <div class="container-site pt-16 pb-16 sm:pt-20 sm:pb-20 lg:pt-24 lg:pb-24">
       <div class="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
         <div>
+          <Breadcrumbs
+            class="mb-8"
+            label={lang === "he" ? "פירורי לחם" : "Breadcrumb"}
+            items={crumbs.map((crumb) => ({ name: crumb.name, href: href(crumb.path) }))}
+          />
           <p class="eyebrow">{c.eyebrow}</p>
           <h1 class="mt-5 text-[2.6rem] leading-[1.06] sm:text-5xl lg:text-6xl">{c.h1}</h1>
           <p class="lead mt-6 max-w-xl">{c.intro}</p>
+          <ul class="mt-6 flex max-w-xl flex-col gap-2">
+            {
+              discover.map((item) => (
+                <li>
+                  <a href={href(item.href)} class="font-medium text-accent">{item.label}</a>
+                </li>
+              ))
+            }
+          </ul>
           <div class="mt-9 flex flex-wrap gap-3">
             <a href={`${href("/contact/")}#service=${slug}`} class="btn-primary">
               {ui.cta.audit}

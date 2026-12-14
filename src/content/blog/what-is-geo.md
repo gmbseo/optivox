@@ -1,7 +1,7 @@
 ---
 title: "מה זה GEO: קידום במנועי בינה מלאכותית"
 metaTitle: "מה זה GEO? קידום במנועי AI | Optivox"
-description: "מה זה GEO? קידום שמטרתו שהעסק יופיע בתשובות של ChatGPT, Gemini, Perplexity ו-Google AI Overviews. מה אפשר להשפיע, ומה אי אפשר להבטיח."
+description: "מה זה GEO? קידום שמטרתו שהעסק יופיע בתשובות של ChatGPT, Gemini, Perplexity ו-Google AI Overviews. מה אפשר להשפיע, ומה אי אפשר להבטיח לעסק בישראל."
 published: 2026-12-07
 updated: 2026-12-07
 order: 1

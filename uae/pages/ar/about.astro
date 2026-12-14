@@ -1,4 +1,5 @@
 ---
+import Breadcrumbs from "../../../src/components/Breadcrumbs.astro";
 import Icon from "../../../src/components/Icon.astro";
 import Topo from "../../../src/components/Topo.astro";
 import CtaBand from "../../components/CtaBand.astro";
@@ -23,17 +24,22 @@ const values = [
 
 <Base
   title="عن Optivox في الإمارات"
-  description="Optivox شركة واحدة في سوقين. هذا الموقع للإمارات. موقع إسرائيل هو optivox.co.il. لا مكتب في دبي."
+  description="Optivox شركة واحدة في سوقين. هذا الموقع مكتوب لدبي وأبوظبي وباقي الإمارات. موقع إسرائيل هو optivox.co.il. لا مكتب في دبي، ولا عنوان، ولا بريد عام."
   path="/ar/about/"
   jsonLd={[breadcrumbNode(crumbs)]}
 >
   <section class="relative isolate overflow-hidden bg-paper">
     <Topo class="text-brand/[0.07]" />
     <div class="container-site pt-16 pb-20 sm:pt-20 sm:pb-24 lg:pt-28 lg:pb-32">
+      <Breadcrumbs
+        class="mb-8 justify-center"
+        label="مسار الصفحة"
+        items={crumbs.map((crumb) => ({ name: crumb.name, href: crumb.path }))}
+      />
       <div class="mx-auto max-w-4xl text-center">
         <h1 class="h-display">شركة واحدة. موقع مكتوب للإمارات.</h1>
         <p class="lead mx-auto mt-7 max-w-2xl">
-          Optivox مقرها تل أبيب. <a href={israelEnglishUrl} class="font-semibold text-brand hover:text-accent">Optivox إسرائيل</a> هو موقع ذلك السوق، بالعبرية والإنجليزية. هذا الموقع لدبي وأبوظبي وباقي الإمارات. الصفحات كُتبت هنا. ليست ترجمة لموقع إسرائيل.
+          Optivox مقرها تل أبيب. <a href={israelEnglishUrl} class="font-semibold text-brand hover:text-accent">Optivox إسرائيل</a> هو موقع ذلك السوق، بالعبرية والإنجليزية. هذا الموقع لدبي وأبوظبي وباقي الإمارات. الصفحات كُتبت هنا. ليست ترجمة لموقع إسرائيل. اقرأوا <a href="/ar/services/website-development/" class="font-semibold text-brand hover:text-accent">تصميم المواقع وتطويرها</a> أو <a href="/ar/services/ai-search-optimization/" class="font-semibold text-brand hover:text-accent">تحسين الظهور في بحث الذكاء الاصطناعي</a>، أو <a href="/ar/contact/" class="font-semibold text-brand hover:text-accent">تواصلوا معنا</a>.
         </p>
       </div>
     </div>

@@ -1,4 +1,5 @@
 ---
+import Breadcrumbs from "../../../../src/components/Breadcrumbs.astro";
 import Icon from "../../../../src/components/Icon.astro";
 import Topo from "../../../../src/components/Topo.astro";
 import { localize, services } from "../../../content/services";
@@ -40,7 +41,7 @@ const input =
 
 <Base
   title="تواصلوا مع Optivox"
-  description="تواصلوا مع Optivox بخصوص عمل في دبي والإمارات. استخدموا النموذج أو واتساب. لا مكتب في دبي، ولا رقم هاتف إماراتي، ولا بريد عام."
+  description="تواصلوا مع Optivox بخصوص عمل في دبي وأبوظبي وباقي الإمارات. النموذج أو واتساب فقط، بلا التزام. لا مكتب في دبي، ولا رقم إماراتي، ولا بريد عام."
   path="/ar/contact/"
   jsonLd={[breadcrumbNode(crumbs)]}
 >
@@ -49,9 +50,20 @@ const input =
     <div class="container-site pt-16 pb-20 sm:pt-20 sm:pb-24 lg:pt-24">
       <div class="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
         <div>
+          <Breadcrumbs
+            class="mb-8"
+            label="مسار الصفحة"
+            items={crumbs.map((crumb) => ({ name: crumb.name, href: crumb.path }))}
+          />
           <h1 class="text-5xl leading-[1.05] sm:text-6xl">تواصلوا معنا بخصوص عمل في الإمارات</h1>
           <p class="lead mt-6 max-w-2xl">
             أخبرونا عن النشاط. لا مكتب في دبي ولا عنوان بريد عام. هذا النموذج، أو واتساب، هو كيف تصل الرسالة. يمكنكم إرسال ملاحظة عامة، أو طلب فحص ظهور مجاني.
+          </p>
+          <p class="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
+            <a href="/ar/services/website-development/" class="font-medium text-accent">تصميم المواقع وتطويرها</a>
+            , <a href="/ar/services/ai-search-optimization/" class="font-medium text-accent">تحسين الظهور في بحث الذكاء الاصطناعي</a>
+            , <a href="/ar/about/" class="font-medium text-accent">من نحن</a>
+            , <a href="/ar/blog/" class="font-medium text-accent">المدونة</a>.
           </p>
           <form
             id="contact-form"
@@ -183,6 +195,7 @@ const input =
   type Flow = "contact" | "audit";
 
   const applyServiceFromLocation = () => {
+    // ?service= and #service= both preselect. A redirect from the query to the hash loops.
     const fromQuery = new URLSearchParams(window.location.search).get("service");
     const hash = window.location.hash.replace(/^#/, "");
     const fromHash = hash.startsWith("service=") ? decodeURIComponent(hash.slice("service=".length)) : null;
