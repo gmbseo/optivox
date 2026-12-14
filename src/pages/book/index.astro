@@ -1,0 +1,93 @@
+---
+import "@/styles/global.css";
+import { freeSlots, reserveSlot } from "@/lib/free-slots";
+
+export const prerender = false;
+
+let days: Awaited<ReturnType<typeof freeSlots>> = [];
+let error = "";
+
+if (Astro.request.method === "POST") {
+  const form = await Astro.request.formData();
+  try {
+    await reserveSlot({
+      eventId: String(form.get("eventId") ?? ""),
+      name: String(form.get("name") ?? ""),
+      phone: String(form.get("phone") ?? ""),
+    });
+    return Astro.redirect("/book/?booked=1");
+  } catch (caught) {
+    error = caught instanceof Error ? caught.message : "לא ניתן לשמור את התור";
+  }
+}
+
+const booked = Astro.url.searchParams.get("booked") === "1";
+
+try {
+  days = await freeSlots();
+} catch (caught) {
+  error = error || (caught instanceof Error ? caught.message : "Could not read the calendar");
+}
+---
+
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>זמנים פנויים</title>
+  </head>
+  <body class="min-h-dvh bg-nav text-foreground">
+    <main class="mx-auto flex w-full max-w-xl flex-col gap-6 px-5 py-10">
+      <header class="flex flex-col gap-2">
+        <p class="text-sm text-muted-foreground">Clinic test</p>
+        <h1 class="font-display text-4xl text-brand">זמנים פנויים</h1>
+        <p class="text-sm text-muted-foreground">בחרו שעה, וכתבו שם וטלפון. התור נשמר ביומן.</p>
+      </header>
+      {
+        booked && (
+          <p class="rounded-2xl border border-border bg-white px-4 py-3 text-sm">התור נשמר ביומן.</p>
+        )
+      }
+      {
+        error && <p class="rounded-2xl border border-border bg-white px-4 py-3 text-sm">{error}</p>
+      }
+      {
+        days.length === 0 ? (
+          <p class="rounded-2xl border border-border bg-white px-4 py-3 text-sm">אין מפגשים עם הכותרת free.</p>
+        ) : (
+          <div class="flex flex-col gap-4">
+            {days.map((day) => (
+              <section class="rounded-2xl border border-border bg-white p-4">
+                <h2 class="text-lg font-medium">{day.label}</h2>
+                <ul class="mt-3 flex flex-col gap-3">
+                  {day.slots.map((slot) => (
+                    <li class="rounded-xl bg-muted px-3 py-3 text-sm">
+                      <form method="post" class="flex flex-col gap-3">
+                        <input type="hidden" name="eventId" value={slot.id} />
+                        <div class="flex items-center justify-between gap-3">
+                          <span>{slot.title}</span>
+                          <span dir="ltr">{slot.label}</span>
+                        </div>
+                        <label class="flex flex-col gap-1">
+                          <span>שם</span>
+                          <input name="name" required autocomplete="name" class="rounded-lg border border-border bg-white px-3 py-2" />
+                        </label>
+                        <label class="flex flex-col gap-1">
+                          <span>טלפון</span>
+                          <input name="phone" type="tel" required autocomplete="tel" dir="ltr" class="rounded-lg border border-border bg-white px-3 py-2 text-end" />
+                        </label>
+                        <button type="submit" class="rounded-full bg-brand px-4 py-2 text-white">שמירת התור</button>
+                      </form>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        )
+      }
+    </main>
+  </body>
+</html>

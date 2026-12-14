@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from "astro/config";
+import netlify from "@astrojs/netlify";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { intlOrigin, publicUrl } from "./src/config/domains.ts";
@@ -10,6 +11,16 @@ const site = process.env.SITE_URL ?? process.env.ISRAEL_SITE_URL ?? "https://opt
 
 export default defineConfig({
   site,
+  adapter: netlify({
+    imageCDN: false,
+    devFeatures: {
+      images: false,
+      edgeFunctions: false,
+      environmentVariables: false,
+    },
+  }),
+  output: "static",
+  session: false,
   trailingSlash: "always",
   build: {
     format: "directory",
@@ -18,7 +29,7 @@ export default defineConfig({
     sitemap({
       filter: (page) => {
         const path = new URL(page).pathname;
-        return !path.includes("/thanks/") && !path.endsWith("/404/") && path !== "/404";
+        return !path.includes("/thanks/") && !path.includes("/book/") && !path.endsWith("/404/") && path !== "/404";
       },
       serialize(item) {
         const path = stripLang(new URL(item.url).pathname);

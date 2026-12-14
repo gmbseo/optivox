@@ -9,6 +9,7 @@ export const GET: APIRoute = ({ site }) => {
     "Allow: /",
     "Disallow: /contact/thanks/",
     "Disallow: /en/contact/thanks/",
+    "Disallow: /book/",
     "",
     ...aiCrawlers.flatMap((bot) => [`User-agent: ${bot}`, "Allow: /", ""]),
     "# llms.txt: https://optivox.co.il/llms.txt",
