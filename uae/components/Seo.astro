@@ -1,5 +1,5 @@
 ---
-import { brandName, ogImagePath, uaeUrl } from "../lib/site";
+import { brandName, ogImageAlt, ogImagePath, uaeUrl } from "../lib/site";
 
 interface Props {
   title: string;
@@ -36,13 +36,14 @@ const json = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : "";
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={ogImage} />
-<meta property="og:image:alt" content={`${brandName} logo`} />
-<meta property="og:image:width" content="1280" />
-<meta property="og:image:height" content="1085" />
+<meta property="og:image:alt" content={ogImageAlt} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:type" content="image/jpeg" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={fullTitle} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImage} />
-<meta name="twitter:image:alt" content={`${brandName} logo`} />
+<meta name="twitter:image:alt" content={ogImageAlt} />
 
 {json && <script type="application/ld+json" is:inline set:html={json} />}

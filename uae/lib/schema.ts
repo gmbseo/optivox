@@ -49,8 +49,8 @@ export function organizationNode(lang: "en" | "ar" = "en"): Json {
     image: {
       "@type": "ImageObject",
       url: abs(ogImagePath),
-      width: 1280,
-      height: 1085,
+      width: 1200,
+      height: 630,
     },
     description:
       lang === "ar"
@@ -148,8 +148,8 @@ export function articleNode(article: {
     image: {
       "@type": "ImageObject",
       url: abs(ogImagePath),
-      width: 1280,
-      height: 1085,
+      width: 1200,
+      height: 630,
     },
     author: { "@id": organizationId() },
     publisher: { "@id": organizationId() },

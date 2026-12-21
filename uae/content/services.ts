@@ -232,6 +232,14 @@ export const services: Service[] = [
         q: "How long before we show up in the map pack?",
         a: "There is no honest fixed timeline. It depends on the category, how crowded the area is, whether the listing is eligible, and how complete and consistent the facts are. After the first look we tell you what is blocking you. We don't sell a rank by next Friday.",
       },
+      {
+        q: "What is local search optimization in Dubai?",
+        a: "Local search optimization is another name for local SEO: the work that helps a business appear in Google Maps and the local results when someone nearby searches for its service. In Dubai it centres on the Google Business Profile, with the same name, category, area and phone repeated on the website, plus reviews from real customers. It is not the same as ranking in the ordinary blue-link results.",
+      },
+      {
+        q: "How much does local SEO cost in Dubai?",
+        a: "There is no single price. The cost depends on the starting point: whether the business is eligible for a listing, how complete the Google Business Profile is, whether the website matches it, and how competitive the category is in Dubai or Abu Dhabi. We look at the profile and the site first, then propose a scope. We do not quote a price before seeing what the work involves.",
+      },
     ],
     related: ["website-development", "seo"],
   },

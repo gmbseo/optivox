@@ -6,6 +6,8 @@ import "@/styles/global.css";
 import FloatingContact from "@/components/FloatingContact.astro";
 import Footer from "@/components/Footer.astro";
 import GoogleFavoritesScript from "@/components/GoogleFavoritesScript.astro";
+import GoogleTagManager from "@/components/GoogleTagManager.astro";
+import GoogleTagManagerNoscript from "@/components/GoogleTagManagerNoscript.astro";
 import Header from "@/components/Header.astro";
 import Seo from "@/components/Seo.astro";
 import { langMeta, type Lang } from "@/i18n";
@@ -30,6 +32,7 @@ const graph = buildPageGraph(lang, jsonLd);
 <html lang={lang} dir={langMeta[lang].dir} data-brand="il">
   <head>
     <meta charset="utf-8" />
+    <GoogleTagManager />
     <script is:inline>
       document.documentElement.dataset.site =
         /^(?:www\.)?optivox\.io$/i.test(location.hostname) ? "intl" : "il";
@@ -43,6 +46,7 @@ const graph = buildPageGraph(lang, jsonLd);
     <Seo lang={lang} title={title} description={description} path={path} noindex={noindex} jsonLd={graph} alternates={alternates} />
   </head>
   <body class="flex min-h-dvh flex-col">
+    <GoogleTagManagerNoscript />
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"

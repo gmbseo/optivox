@@ -81,7 +81,40 @@ const { answerFirst = false, class: className } = Astro.props;
     text-underline-offset: 3px;
   }
 
+  .prose-article :global(h4) {
+    margin-top: 1.35rem;
+    font-size: 1.05rem;
+    font-weight: 650;
+    line-height: 1.4;
+    color: var(--color-ink);
+  }
+
   .prose-article :global(strong) {
+    color: var(--color-ink);
+    font-weight: 650;
+  }
+  .prose-article :global(table) {
+    display: block;
+    width: 100%;
+    margin-top: 1.5rem;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-muted-foreground);
+  }
+
+  .prose-article :global(th),
+  .prose-article :global(td) {
+    border: 1px solid var(--color-border);
+    padding: 0.65rem 0.85rem;
+    text-align: start;
+    vertical-align: top;
+    min-width: 8rem;
+  }
+
+  .prose-article :global(th) {
+    background: var(--color-muted);
     color: var(--color-ink);
     font-weight: 650;
   }

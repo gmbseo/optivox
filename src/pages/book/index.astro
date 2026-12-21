@@ -1,5 +1,7 @@
 ---
 import "@/styles/global.css";
+import GoogleTagManager from "@/components/GoogleTagManager.astro";
+import GoogleTagManagerNoscript from "@/components/GoogleTagManagerNoscript.astro";
 import { freeSlots, reserveSlot } from "@/lib/free-slots";
 
 export const prerender = false;
@@ -34,11 +36,13 @@ try {
 <html lang="he" dir="rtl">
   <head>
     <meta charset="utf-8" />
+    <GoogleTagManager />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
     <title>זמנים פנויים</title>
   </head>
   <body class="min-h-dvh bg-nav text-foreground">
+    <GoogleTagManagerNoscript />
     <main class="mx-auto flex w-full max-w-xl flex-col gap-6 px-5 py-10">
       <header class="flex flex-col gap-2">
         <p class="text-sm text-muted-foreground">Clinic test</p>

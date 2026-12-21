@@ -38,6 +38,7 @@ type SiteConfig = {
   };
   logo: string;
   ogImage: string;
+  ogImageEn: string;
 };
 
 export const site: SiteConfig = {
@@ -66,8 +67,21 @@ export const site: SiteConfig = {
     },
   },
   logo: "/menu_logo.webp",
-  ogImage: "/icon.jpeg",
+  ogImage: "/og-image-he.jpg",
+  ogImageEn: "/og-image-en.jpg",
 };
+
+export const ogImageSize = { width: 1200, height: 630, type: "image/jpeg" } as const;
+
+export function ogImagePath(lang: "he" | "en"): string {
+  return lang === "he" ? site.ogImage : site.ogImageEn;
+}
+
+export function ogImageAlt(lang: "he" | "en"): string {
+  return lang === "he"
+    ? "Optivox: מופיעים איפה שמחפשים. קידום אתרים, גוגל מפות ונראות במנועי AI"
+    : "Optivox: Show up where people search. SEO, Google Maps and AI answers";
+}
 
 /** Owner-confirmed hours: every day, 00:00–23:59. */
 export const openingHours = {

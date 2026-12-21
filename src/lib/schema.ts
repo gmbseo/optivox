@@ -1,5 +1,5 @@
 import { israelOrigin, publicUrl } from "@/config/domains";
-import { openingHours, site } from "@/config/site";
+import { ogImagePath, ogImageSize, openingHours, site } from "@/config/site";
 import { langMeta, type Lang } from "@/i18n";
 import { t } from "@/i18n/ui";
 
@@ -40,9 +40,9 @@ export function organizationNode(lang: Lang): Json {
     },
     image: {
       "@type": "ImageObject",
-      url: abs(site.ogImage),
-      width: 1280,
-      height: 1085,
+      url: abs(ogImagePath(lang)),
+      width: ogImageSize.width,
+      height: ogImageSize.height,
     },
     description: t(lang).footer.tagline,
     address: {
@@ -132,7 +132,7 @@ export function faqNode(lang: Lang, path: string, faqs: readonly { q: string; a:
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
+      acceptedAnswer: { "@type": "Answer", text: f.a.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1") },
     })),
   };
 }
@@ -160,9 +160,9 @@ export function articleNode(
     url,
     image: {
       "@type": "ImageObject",
-      url: abs(site.ogImage),
-      width: 1280,
-      height: 1085,
+      url: abs(ogImagePath(lang)),
+      width: ogImageSize.width,
+      height: ogImageSize.height,
     },
     author: { "@id": organizationId() },
     publisher: { "@id": organizationId() },

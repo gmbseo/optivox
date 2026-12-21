@@ -1,5 +1,6 @@
 ---
 import Icon from "./Icon.astro";
+import InlineText from "./InlineText.astro";
 
 interface Props {
   title: string;
@@ -27,7 +28,7 @@ const { title, intro, faqs, class: className } = Astro.props;
                 <Icon name="plus" class="size-4" />
               </span>
             </summary>
-            <p class="max-w-3xl pb-6 leading-relaxed text-muted-foreground">{f.a}</p>
+            <p class="max-w-3xl pb-6 leading-relaxed text-muted-foreground"><InlineText text={f.a} /></p>
           </details>
         ))
       }

@@ -1,6 +1,6 @@
 ---
 import { publicUrl } from "@/config/domains";
-import { site } from "@/config/site";
+import { ogImageAlt, ogImagePath, ogImageSize, site } from "@/config/site";
 import { langMeta, type Lang } from "@/i18n";
 import { hasEnglishPage } from "@/i18n/routes";
 
@@ -19,7 +19,8 @@ interface Props {
 const { lang, title, description, path, noindex = false, jsonLd, alternates } = Astro.props;
 const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
 const canonical = publicUrl(lang, path);
-const ogImage = new URL(site.ogImage, `${publicUrl("he", "/")}`).toString();
+const ogImage = new URL(ogImagePath(lang), `${publicUrl("he", "/")}`).toString();
+const imageAlt = ogImageAlt(lang);
 const other = lang === "he" ? "en" : "he";
 const bilingual = hasEnglishPage(path);
 const json = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : "";
@@ -54,12 +55,14 @@ const json = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : "";
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={ogImage} />
-<meta property="og:image:alt" content={site.name} />
-<meta property="og:image:width" content="1280" />
-<meta property="og:image:height" content="1085" />
+<meta property="og:image:alt" content={imageAlt} />
+<meta property="og:image:width" content={String(ogImageSize.width)} />
+<meta property="og:image:height" content={String(ogImageSize.height)} />
+<meta property="og:image:type" content={ogImageSize.type} />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={fullTitle} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImage} />
+<meta name="twitter:image:alt" content={imageAlt} />
 
 {json && <script type="application/ld+json" is:inline set:html={json} />}

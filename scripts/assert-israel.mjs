@@ -137,7 +137,9 @@ const newPages = [
   ["dist/blog/what-is-geo/index.html", ["BlogPosting", "Article", "FAQPage", "BreadcrumbList", "datePublished"], ["מה זה GEO"]],
   ["dist/blog/seo-for-small-business/index.html", ["BlogPosting", "FAQPage", "BreadcrumbList"], ["קידום אתרים לעסקים קטנים"]],
   ["dist/blog/how-to-choose-an-seo-agency/index.html", ["BlogPosting", "FAQPage", "BreadcrumbList"], ["איך לבחור חברת קידום אתרים"]],
-  ["dist/blog/wordpress-seo/index.html", ["BlogPosting", "FAQPage", "BreadcrumbList"], ["קידום אתרים לוורדפרס"]],
+  ["dist/blog/wordpress-seo/index.html", ["BlogPosting", "FAQPage", "BreadcrumbList"], ["קידום אתרי וורדפרס"]],
+  ["dist/blog/why-site-not-on-google/index.html", ["BlogPosting", "FAQPage", "BreadcrumbList"], ["למה האתר שלי לא מופיע בגוגל"]],
+  ["dist/blog/add-business-google-maps/index.html", ["BlogPosting", "FAQPage", "BreadcrumbList"], ["איך מוסיפים עסק לגוגל מפות"]],
   [
     "dist/blog/how-to-appear-in-ai-answers/index.html",
     ["BlogPosting", "Article", "FAQPage", "BreadcrumbList", "datePublished", "dateModified", "2026-12-10"],
@@ -178,6 +180,8 @@ for (const url of [
   "https://optivox.co.il/blog/seo-for-small-business/",
   "https://optivox.co.il/blog/how-to-choose-an-seo-agency/",
   "https://optivox.co.il/blog/wordpress-seo/",
+  "https://optivox.co.il/blog/why-site-not-on-google/",
+  "https://optivox.co.il/blog/add-business-google-maps/",
   "https://optivox.co.il/blog/how-to-appear-in-ai-answers/",
   "https://optivox.co.il/blog/google-ai-search-guidance-2026/",
   "https://optivox.co.il/services/google-maps/",
@@ -231,6 +235,17 @@ assert(llms.includes("https://optivox.co.il/areas/center/"), "llms.txt lists the
 assert(llms.includes("https://optivox.co.il/areas/jerusalem/"), "llms.txt lists Jerusalem");
 assert(llms.includes("https://optivox.co.il/blog/google-business-profile-israel/"), "llms.txt lists the profile article");
 assert(llms.includes("https://optivox.co.il/blog/found-on-google-and-ai/"), "llms.txt lists the findability article");
+assert(llms.includes("https://optivox.co.il/blog/why-site-not-on-google/"), "llms.txt lists the not-on-Google article");
+assert(llms.includes("https://optivox.co.il/blog/add-business-google-maps/"), "llms.txt lists the add-business Maps article");
+
+const contact = read("dist/contact/index.html");
+assert(contact.includes("https://optivox.co.il/og-image-he.jpg"), "Hebrew contact uses the Hebrew OG banner");
+assert(contact.includes('og:image:width" content="1200"'), "Hebrew contact OG width");
+assert(contact.includes('og:image:height" content="630"'), "Hebrew contact OG height");
+assert(contact.includes("GTM-55XBV4NB"), "Hebrew contact includes GTM");
+assert((contact.match(/googletagmanager.com\/gtm.js/g) ?? []).length === 1, "Hebrew contact loads GTM once");
+const contactEn = read("dist/en/contact/index.html");
+assert(contactEn.includes("https://optivox.co.il/og-image-en.jpg"), "English contact uses the English OG banner");
 
 function articleWords(file) {
   const raw = readFileSync(file, "utf8");

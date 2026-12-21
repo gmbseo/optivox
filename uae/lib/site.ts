@@ -17,7 +17,8 @@ export const israelEnglishUrl = "https://optivox.co.il/en/";
 
 export const brandName = site.name;
 export const logoPath = site.logo;
-export const ogImagePath = site.ogImage;
+export const ogImagePath = site.ogImageEn;
+export const ogImageAlt = "Optivox: Show up where people search. SEO, Google Maps and AI answers";
 
 /** Same WhatsApp thread as the Israel site. Empty hides the link. */
 export function whatsappHref(): string {

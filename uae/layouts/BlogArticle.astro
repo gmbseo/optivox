@@ -14,7 +14,7 @@ type Frontmatter = {
   title: string;
   metaTitle: string;
   description: string;
-  published: string;
+  published: string | Date;
   path: string;
   faqs: FaqItem[];
 };
@@ -24,11 +24,14 @@ const lang = frontmatter.lang;
 const home = lang === "ar" ? { name: "الرئيسية", path: "/ar/" } : { name: "Home", path: "/" };
 const blog = lang === "ar" ? { name: "المدونة", path: "/ar/blog/" } : { name: "Blog", path: "/blog/" };
 const crumbs = [home, blog, { name: frontmatter.title, path: frontmatter.path }];
-const published = frontmatter.published;
-const dateLabel =
-  lang === "ar"
-    ? new Date(`${published}T00:00:00Z`).toLocaleDateString("ar", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
-    : new Date(`${published}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const publishedDate = frontmatter.published instanceof Date ? frontmatter.published : new Date(frontmatter.published);
+const published = publishedDate.toISOString().slice(0, 10);
+const dateLabel = publishedDate.toLocaleDateString(lang === "ar" ? "ar" : "en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
 const serviceHref = pageHref("/services/ai-search-optimization/", lang);
 const contactHref = pageHref("/contact/", lang);
 const aboutHref = pageHref("/about/", lang);

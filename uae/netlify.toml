@@ -10,7 +10,7 @@ publish = "dist"
 # Exit 0 skips. Any other exit builds, including a missing CACHED_COMMIT_REF.
 # Shared inputs: public/, the UAE Astro config, lockfile, global CSS, and the
 # src components this build actually imports.
-ignore = "if [ -z \"$CACHED_COMMIT_REF\" ] || [ -z \"$COMMIT_REF\" ]; then exit 1; fi; git -C \"$(git rev-parse --show-toplevel)\" diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- uae public astro.config.uae.mjs package.json package-lock.json tsconfig.json src/styles/global.css src/config/site.ts src/env.d.ts src/components/Icon.astro src/components/Topo.astro src/components/Faq.astro src/components/Steps.astro src/components/CarouselControls.astro src/components/GoogleFavorite.astro src/components/GoogleFavoritesScript.astro src/components/Breadcrumbs.astro src/i18n/index.ts src/i18n/ui.ts"
+ignore = "if [ -z \"$CACHED_COMMIT_REF\" ] || [ -z \"$COMMIT_REF\" ]; then exit 1; fi; git -C \"$(git rev-parse --show-toplevel)\" diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- uae public astro.config.uae.mjs package.json package-lock.json tsconfig.json src/styles/global.css src/config/site.ts src/env.d.ts src/components/Icon.astro src/components/Topo.astro src/components/Faq.astro src/components/InlineText.astro src/lib/inline.ts src/components/Prose.astro src/components/Steps.astro src/components/CarouselControls.astro src/components/GoogleFavorite.astro src/components/GoogleFavoritesScript.astro src/components/GoogleTagManager.astro src/components/GoogleTagManagerNoscript.astro src/components/Breadcrumbs.astro src/i18n/index.ts src/i18n/ui.ts"
 
 [build.environment]
 NODE_VERSION = "24"
