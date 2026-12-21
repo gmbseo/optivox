@@ -8,6 +8,8 @@ import "@fontsource/noto-naskh-arabic/arabic-600.css";
 import "@fontsource/noto-naskh-arabic/arabic-700.css";
 import "../../src/styles/global.css";
 import GoogleFavoritesScript from "../../src/components/GoogleFavoritesScript.astro";
+import GoogleTagManager from "../../src/components/GoogleTagManager.astro";
+import GoogleTagManagerNoscript from "../../src/components/GoogleTagManagerNoscript.astro";
 import FloatingWhatsApp from "../components/FloatingWhatsApp.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
@@ -38,6 +40,7 @@ const graph = buildPageGraph(jsonLd, lang);
 <html lang={lang} dir={dir}>
   <head>
     <meta charset="utf-8" />
+    <GoogleTagManager />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <GoogleFavoritesScript />
     <meta name="theme-color" content="#f6f2e7" />
@@ -60,6 +63,7 @@ const graph = buildPageGraph(jsonLd, lang);
     </style>
   </head>
   <body class="flex min-h-dvh flex-col">
+    <GoogleTagManagerNoscript />
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"

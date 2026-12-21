@@ -19,6 +19,8 @@ faqs:
     a: "In Search Console. The Insights report shows impressions earned, impression share, and query groups. The generative AI performance report now also shows clicks and average CTR. Google says the average AI Mode search is triple the length of a traditional query."
   - q: "Is there an official Google guide for the Gemini app?"
     a: "No. The December 2026 guidance is about AI Overviews and AI Mode inside Google Search. Google has not published a separate official guide for the Gemini app."
+  - q: "How do I show AI search results to leadership in a quarterly review?"
+    a: "Show the same set of customer questions checked in each AI engine over time, and mark for each one whether your business is named, cited, or missing. Put that next to Search Console data for the pages involved: impressions, clicks and queries. Avoid promising a fixed AI ranking, because answer engines change their sources, and a single check is a snapshot, not a trend."
 ---
 
 Google says that showing up in AI Overviews and AI Mode does not replace SEO. Both features are built on Search ranking and quality systems, so the guidance Google has given for years still applies. In a post on 1 December 2026, and in the guide updated the next day, Google adds five tips for the conversation inside the answer, and says that optimizing for generative AI search is still SEO. AEO, GEO, and AI SEO are names people use. Google does not treat them as a separate track.

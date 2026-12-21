@@ -197,6 +197,11 @@ for (const text of [guidanceEn, guidanceAr]) {
 }
 assert(guidanceEn.includes("Google has not published an official guide for the separate Gemini app"), "English Gemini disclaimer");
 assert(guidanceAr.includes("لم تنشر جوجل دليلاً رسمياً لتطبيق Gemini"), "Arabic Gemini disclaimer");
+assert(!guidanceEn.includes("Invalid Date") && !guidanceAr.includes("Invalid Date"), "guidance dates are valid");
+assert(guidanceEn.includes("10 December 2026") || guidanceEn.includes("December 10, 2026") || guidanceEn.includes("10 December"), "English guidance shows a real date");
+assert(guidanceEn.includes("How do I show AI search results to leadership in a quarterly review?"), "English guidance has the leadership FAQ");
+assert(guidanceEn.includes("https://optivox.io/og-image-en.jpg"), "UAE guidance uses the English OG banner");
+assert(guidanceEn.includes("GTM-55XBV4NB"), "UAE guidance includes GTM");
 
 const blogIndex = read(`${root}/blog/index.html`);
 assert(!blogIndex.includes('hreflang="he-IL"'), "blog index has no cross-site hreflang");

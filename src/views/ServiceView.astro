@@ -43,10 +43,12 @@ const discover =
               { href: "/areas/tel-aviv/", label: "קידום אתרים בתל אביב" },
               { href: "/areas/jerusalem/", label: "קידום אתרים בירושלים" },
               { href: "/blog/seo-for-small-business/", label: "קידום אתרים לעסקים קטנים" },
+              { href: "/blog/wordpress-seo/", label: "קידום אתרי וורדפרס" },
+              { href: "/blog/why-site-not-on-google/", label: "למה האתר שלי לא מופיע בגוגל" },
             ]
           : []),
         ...(slug === "website-development"
-          ? [{ href: "/blog/wordpress-seo/", label: "קידום אתרים לוורדפרס" }]
+          ? [{ href: "/blog/wordpress-seo/", label: "קידום אתרי וורדפרס" }]
           : []),
       ].filter((item) => item.href !== `/services/${slug}/`)
     : [
