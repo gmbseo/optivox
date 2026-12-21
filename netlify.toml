@@ -1,5 +1,5 @@
 [build]
-command = "npm run build"
+command = "node scripts/patch-netlify-skew.mjs && npm run build"
 publish = "dist"
 # Skip this site when the diff does not touch it. Exit 0 skips; any other
 # exit builds, including an empty CACHED_COMMIT_REF on the first build.
