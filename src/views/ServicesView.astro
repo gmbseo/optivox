@@ -4,7 +4,7 @@ import CtaBand from "@/components/CtaBand.astro";
 import Icon from "@/components/Icon.astro";
 import ServiceCard from "@/components/ServiceCard.astro";
 import { googleMaps, googleMapsPath } from "@/content/google-maps";
-import { services } from "@/content/services";
+import { serviceListings } from "@/content/listings";
 import { localePath, type Lang } from "@/i18n";
 import { t } from "@/i18n/ui";
 import Base from "@/layouts/Base.astro";
@@ -17,6 +17,8 @@ interface Props {
 const { lang } = Astro.props;
 const ui = t(lang);
 const href = (path: string) => localePath(lang, path);
+const listings = serviceListings(lang);
+const orderedServices = listings.flatMap((item) => (item.service ? [item.service] : []));
 const crumbs = [
   { name: ui.common.home, path: "/" },
   { name: ui.nav.services, path: "/services/" },
@@ -24,7 +26,7 @@ const crumbs = [
 
 const copy = {
   he: {
-    metaTitle: "בניית אתרים, קידום בגוגל וקידום AI",
+    metaTitle: "קידום בגוגל, מפות, GEO ובניית אתרים",
     metaDescription:
       "בניית אתרים, קידום אורגני בגוגל ובגוגל מפות וקידום במנועי AI כמו ChatGPT ו-Gemini. שלושה שירותים כדי שלקוחות ימצאו אתכם. בלי הבטחת מקום ראשון.",
     h1: "שירותים שעובדים יחד",
@@ -33,7 +35,7 @@ const copy = {
     ctaBody: "בבדיקת הנראות החינמית נבדוק את המצב הקיים ונמליץ על השירות שיביא הכי הרבה ערך עכשיו.",
   },
   en: {
-    metaTitle: "Websites, SEO and AI search optimization",
+    metaTitle: "SEO, AI search optimization and websites",
     metaDescription:
       "Website development, SEO for Google Search and Maps, and AI search optimization for ChatGPT and Gemini. Three services that help customers find you.",
     h1: "Services that work together",
@@ -59,15 +61,15 @@ const copy = {
           {
             lang === "he" ? (
               <>
-                <a href={href("/services/website-development/")} class="font-medium text-accent">בניית אתרים לעסקים</a>
-                , <a href={href("/services/seo/")} class="font-medium text-accent">קידום אתרים בגוגל</a>
+                <a href={href("/services/seo/")} class="font-medium text-accent">קידום אתרים בגוגל</a>
                 , <a href={href("/services/ai-search-optimization/")} class="font-medium text-accent">קידום במנועי AI</a>
+                , <a href={href("/services/website-development/")} class="font-medium text-accent">בניית אתרים לעסקים</a>
                 {" "}או <a href={href("/contact/")} class="font-medium text-accent">בדיקת נראות חינם</a>.
               </>
             ) : (
               <>
-                <a href={href("/services/website-development/")} class="font-medium text-accent">Website development for Google and AI</a>
-                , <a href={href("/services/seo/")} class="font-medium text-accent">organic SEO for Google Search and Maps</a>
+                <a href={href("/services/seo/")} class="font-medium text-accent">organic SEO for Google Search and Maps</a>
+                , <a href={href("/services/website-development/")} class="font-medium text-accent">Website development for Google and AI</a>
                 , <a href={href("/about/")} class="font-medium text-accent">about Optivox</a>
                 , or <a href={href("/contact/")} class="font-medium text-accent">contact us for a free visibility audit</a>.
               </>
@@ -75,8 +77,8 @@ const copy = {
           }
         </p>
       </div>
-      <div class="mt-14 grid gap-5 lg:grid-cols-3">
-        {services.map((s, i) => <ServiceCard service={s} lang={lang} index={i} headingLevel="h2" />)}
+      <div class:list={["mt-14 grid gap-5", listings.length > 3 ? "sm:grid-cols-2" : "lg:grid-cols-3"]}>
+        {listings.map((item, i) => <ServiceCard listing={item} lang={lang} index={i} headingLevel="h2" />)}
       </div>
       {
         lang === "he" && (
@@ -97,7 +99,7 @@ const copy = {
   <section class="section">
     <div class="container-site flex flex-col gap-5">
       {
-        services.map((s, i) => {
+        orderedServices.map((s, i) => {
           const c = s.content[lang];
           return (
             <article class="grid gap-10 rounded-[var(--radius-panel)] border-t-4 border-sun bg-white p-8 shadow-xl shadow-ink/5 sm:p-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16 lg:p-14">

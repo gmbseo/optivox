@@ -1,6 +1,7 @@
 ---
+import { brandName, shortBrandName, siteName, titleHasBrand } from "@/config/brand";
 import { publicUrl } from "@/config/domains";
-import { ogImageAlt, ogImagePath, ogImageSize, site } from "@/config/site";
+import { ogImageAlt, ogImagePath, ogImageSize } from "@/config/site";
 import { langMeta, type Lang } from "@/i18n";
 import { hasEnglishPage } from "@/i18n/routes";
 
@@ -17,7 +18,8 @@ interface Props {
 }
 
 const { lang, title, description, path, noindex = false, jsonLd, alternates } = Astro.props;
-const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
+const brandSuffix = lang === "he" ? brandName : shortBrandName;
+const fullTitle = titleHasBrand(title) ? title : `${title} | ${brandSuffix}`;
 const canonical = publicUrl(lang, path);
 const ogImage = new URL(ogImagePath(lang), `${publicUrl("he", "/")}`).toString();
 const imageAlt = ogImageAlt(lang);
@@ -48,7 +50,7 @@ const json = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : "";
 <link rel="alternate" type="text/plain" href={lang === "he" ? "/llms.txt" : "/en/llms.txt"} title="LLMs.txt" />
 
 <meta property="og:type" content="website" />
-<meta property="og:site_name" content={site.name} />
+<meta property="og:site_name" content={siteName(lang)} />
 <meta property="og:locale" content={langMeta[lang].ogLocale} />
 {bilingual && <meta property="og:locale:alternate" content={langMeta[other].ogLocale} />}
 <meta property="og:title" content={fullTitle} />

@@ -1,3 +1,4 @@
+import { brandName, shortBrandName, socialProfiles } from "@/config/brand";
 import { israelOrigin, publicUrl } from "@/config/domains";
 import { ogImagePath, ogImageSize, openingHours, site } from "@/config/site";
 import { langMeta, type Lang } from "@/i18n";
@@ -28,7 +29,8 @@ export function organizationNode(lang: Lang): Json {
   const node: Json = {
     "@type": ["Organization", "LocalBusiness", "ProfessionalService"],
     "@id": organizationId(),
-    name: site.name,
+    name: brandName,
+    alternateName: shortBrandName,
     url: `${origin()}/`,
     logo: {
       "@type": "ImageObject",
@@ -83,10 +85,9 @@ export function organizationNode(lang: Lang): Json {
     };
   }
 
-  if (gbp) {
-    node.hasMap = gbp;
-    node.sameAs = [gbp];
-  }
+  const sameAs = [...(gbp ? [gbp] : []), ...socialProfiles.map((profile) => profile.href)];
+  if (gbp) node.hasMap = gbp;
+  if (sameAs.length > 0) node.sameAs = sameAs;
 
   return node;
 }
@@ -95,7 +96,8 @@ export function websiteNode(): Json {
   return {
     "@type": "WebSite",
     "@id": websiteId(),
-    name: site.name,
+    name: brandName,
+    alternateName: shortBrandName,
     url: `${origin()}/`,
     inLanguage: ["he-IL", "en"],
     publisher: { "@id": organizationId() },
@@ -178,7 +180,7 @@ export function blogNode(
   return {
     "@type": "Blog",
     "@id": `${url}#blog`,
-    name: "הבלוג של Optivox",
+    name: `הבלוג של ${brandName}`,
     url,
     inLanguage: langMeta[lang].hreflang,
     publisher: { "@id": organizationId() },

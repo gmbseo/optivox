@@ -4,8 +4,7 @@ import Icon from "@/components/Icon.astro";
 import Topo from "@/components/Topo.astro";
 import AddressLines from "@/components/AddressLines.astro";
 import { mapEmbedUrl, site } from "@/config/site";
-import { googleMaps } from "@/content/google-maps";
-import { services } from "@/content/services";
+import { serviceListings } from "@/content/listings";
 import { localePath, type Lang } from "@/i18n";
 import { t } from "@/i18n/ui";
 import Base from "@/layouts/Base.astro";
@@ -18,6 +17,7 @@ interface Props {
 const { lang } = Astro.props;
 const ui = t(lang);
 const href = (path: string) => localePath(lang, path);
+const listings = serviceListings(lang);
 const crumbs = [
   { name: ui.common.home, path: "/" },
   { name: ui.nav.contact, path: "/contact/" },
@@ -231,8 +231,7 @@ const input =
             <div class="sm:col-span-2">
               <label for="service" class={label}>{copy.form.service}</label>
               <select id="service" name="service" class={input}>
-                {services.map((s) => <option value={s.slug}>{s.content[lang].name}</option>)}
-                {lang === "he" && <option value="google-maps">{googleMaps.name}</option>}
+                {listings.map((item) => <option value={item.slug}>{item.name}</option>)}
                 <option value="not-sure" selected>{copy.form.notSure}</option>
               </select>
             </div>

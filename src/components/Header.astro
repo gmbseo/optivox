@@ -1,8 +1,8 @@
 ---
+import { logoAlt } from "@/config/brand";
 import { israelOrigin } from "@/config/domains";
 import { site } from "@/config/site";
-import { googleMaps, googleMapsPath } from "@/content/google-maps";
-import { services } from "@/content/services";
+import { serviceListings } from "@/content/listings";
 import { langMeta, localePath, otherLang, stripLang, type Lang } from "@/i18n";
 import { hasEnglishPage } from "@/i18n/routes";
 import { t } from "@/i18n/ui";
@@ -27,6 +27,7 @@ const links = [
   { label: copy.nav.about, path: "/about/" },
   { label: copy.nav.contact, path: "/contact/" },
 ];
+const listings = serviceListings(lang);
 const isActive = (path: string) => (path === "/" ? current === "/" : current.startsWith(path));
 const servicesActive = isActive("/services/");
 const navLink = "text-sm font-medium text-muted-foreground transition-colors hover:text-foreground";
@@ -43,7 +44,7 @@ const mobileLink = `${mobileLinkBase} text-foreground`;
 <header class="sticky top-0 z-50 border-b border-[#e2ddcf]/60 bg-nav">
   <div class="container-site flex h-16 items-center justify-between gap-4 lg:h-[4.8rem]">
     <a href={href("/")} class="flex shrink-0 items-center">
-      <img src={site.logo} alt={`${site.name} logo`} width="1280" height="472" class="h-11 w-auto lg:h-14" fetchpriority="high" />
+      <img src={site.logo} alt={logoAlt(lang)} width="1280" height="472" class="h-11 w-auto lg:h-14" fetchpriority="high" />
     </a>
 
     <nav class="hidden items-center gap-1 lg:flex" aria-label={copy.nav.main}>
@@ -69,24 +70,14 @@ const mobileLink = `${mobileLinkBase} text-foreground`;
         >
           <ul class="grid w-[400px] gap-1 rounded-xl border border-border bg-white p-4 shadow-lg shadow-ink/5">
             {
-              services.map((s) => (
+              listings.map((item) => (
                 <li>
-                  <a href={href(`/services/${s.slug}/`)} class="block rounded-lg p-3 transition-colors hover:bg-muted">
-                    <span class="font-medium text-foreground">{s.content[lang].name}</span>
-                    <span class="mt-1 block text-sm text-muted-foreground">{s.content[lang].short}</span>
+                  <a href={href(item.path)} class="block rounded-lg p-3 transition-colors hover:bg-muted">
+                    <span class="font-medium text-foreground">{item.name}</span>
+                    <span class="mt-1 block text-sm text-muted-foreground">{item.short}</span>
                   </a>
                 </li>
               ))
-            }
-            {
-              lang === "he" && (
-                <li>
-                  <a href={href(googleMapsPath)} class="block rounded-lg p-3 transition-colors hover:bg-muted">
-                    <span class="font-medium text-foreground">{googleMaps.name}</span>
-                    <span class="mt-1 block text-sm text-muted-foreground">{googleMaps.short}</span>
-                  </a>
-                </li>
-              )
             }
             <li class="border-t border-border pt-2">
               <a href={href("/services/")} class="flex items-center gap-1 rounded-lg p-3 text-sm font-medium text-accent hover:bg-muted">
@@ -140,7 +131,7 @@ const mobileLink = `${mobileLinkBase} text-foreground`;
     data-menu
   >
     <div class="flex h-16 items-center justify-between border-b border-border bg-nav px-4">
-      <img src={site.logo} alt={`${site.name} logo`} width="1280" height="472" class="h-9 w-auto" />
+      <img src={site.logo} alt={logoAlt(lang)} width="1280" height="472" class="h-9 w-auto" />
       <button
         type="button"
         class="inline-flex size-10 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -154,8 +145,7 @@ const mobileLink = `${mobileLinkBase} text-foreground`;
       <a href={href("/")} class={mobileLink} aria-current={ariaCurrent("/")}>{copy.nav.home}</a>
       <div class="flex flex-col">
         <p class="px-3 pb-2 text-xs font-semibold tracking-wider text-muted-foreground uppercase">{copy.nav.services}</p>
-        {services.map((s) => <a href={href(`/services/${s.slug}/`)} class={mobileLink} aria-current={ariaCurrent(`/services/${s.slug}/`)}>{s.content[lang].name}</a>)}
-        {lang === "he" && <a href={href(googleMapsPath)} class={mobileLink} aria-current={ariaCurrent(googleMapsPath)}>{googleMaps.name}</a>}
+        {listings.map((item) => <a href={href(item.path)} class={mobileLink} aria-current={ariaCurrent(item.path)}>{item.name}</a>)}
         <a href={href("/services/")} class:list={[mobileLinkBase, "text-accent"]} aria-current={current === "/services/" ? "page" : undefined}>{copy.nav.allServices}</a>
       </div>
       <div class="flex flex-col border-t border-border pt-4">
