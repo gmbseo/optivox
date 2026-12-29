@@ -6,7 +6,7 @@ import Icon, { type IconName } from "@/components/Icon.astro";
 import ServiceCard from "@/components/ServiceCard.astro";
 import Steps from "@/components/Steps.astro";
 import Topo from "@/components/Topo.astro";
-import { services } from "@/content/services";
+import { serviceListings } from "@/content/listings";
 import { localePath, type Lang } from "@/i18n";
 import { t } from "@/i18n/ui";
 import Base from "@/layouts/Base.astro";
@@ -19,12 +19,13 @@ interface Props {
 const { lang } = Astro.props;
 const ui = t(lang);
 const href = (path: string) => localePath(lang, path);
+const listings = serviceListings(lang);
 
 const copy = {
   he: {
-    metaTitle: "Optivox | בניית אתרים, קידום בגוגל וקידום במנועי AI",
+    metaTitle: "Optivox קידום אתרים | קידום בגוגל מפות, GEO ובניית אתרים",
     metaDescription:
-      "Optivox עוזרת לעסקים קטנים ובינוניים להימצא: אתרים מהירים, קידום אורגני בגוגל ובגוגל מפות, וקידום בתשובות של ChatGPT, Gemini ו-Google AI Overviews.",
+      "Optivox קידום אתרים עוזרת לעסקים קטנים ובינוניים להימצא: קידום אורגני בגוגל ובמפות, קידום בתשובות של ChatGPT, Gemini ו-Google AI Overviews, ואתרים מהירים.",
     h1Lines: ["יותר כניסות לאתר.", "יותר לידים."],
     h1Mark: "יותר מכירות.",
     lead: "אנחנו עוזרים לעסקים להגיע למקומות הראשונים בגוגל ולהפוך מחפשים אנונימיים ללקוחות משלמים.",
@@ -107,9 +108,9 @@ const copy = {
     ctaBody: "נבדוק איך העסק שלכם מופיע בגוגל, במפות ובצ'אטים, ונראה לכם מה הצעד הראשון שהכי שווה לעשות.",
   },
   en: {
-    metaTitle: "Optivox | Websites, SEO and AI search optimization",
+    metaTitle: "Optivox | SEO, AI search optimization and websites",
     metaDescription:
-      "Optivox helps small and mid-sized businesses get found with fast websites, SEO for Google and Maps, and visibility in ChatGPT, Gemini and AI Overviews.",
+      "Optivox helps small and mid-sized businesses get found with SEO for Google and Maps, visibility in ChatGPT, Gemini and AI Overviews, and fast websites.",
     h1Lines: ["More organic traffic.", "More leads."],
     h1Mark: "More sales.",
     lead: "We help businesses reach the top of Google and turn anonymous searchers into paying customers.",
@@ -387,24 +388,24 @@ const heroCard = "rounded-2xl bg-white p-4 shadow-2xl shadow-black/40 ring-1 rin
           <a href={href("/services/")} class="btn-secondary">{ui.nav.allServices}</a>
         </div>
       </div>
-      <div class="mt-12 grid gap-5 lg:grid-cols-3">
-        {services.map((s, i) => <ServiceCard service={s} lang={lang} index={i} />)}
+      <div class:list={["mt-12 grid gap-5", listings.length > 3 ? "sm:grid-cols-2" : "lg:grid-cols-3"]}>
+        {listings.map((item, i) => <ServiceCard listing={item} lang={lang} index={i} />)}
       </div>
       <p class="mt-8 max-w-3xl text-lg leading-relaxed">
         {
           lang === "he" ? (
             <>
-              <a href={href("/services/website-development/")} class="font-medium text-accent">בניית אתרים לעסקים</a>
-              , <a href={href("/services/seo/")} class="font-medium text-accent">קידום אתרים בגוגל</a>
+              <a href={href("/services/seo/")} class="font-medium text-accent">קידום אתרים בגוגל</a>
               , <a href={href("/services/google-maps/")} class="font-medium text-accent">קידום בגוגל מפות</a>
+              , <a href={href("/services/website-development/")} class="font-medium text-accent">בניית אתרים לעסקים</a>
               , <a href={href("/areas/tel-aviv/")} class="font-medium text-accent">קידום אתרים בתל אביב</a>
               , <a href={href("/areas/jerusalem/")} class="font-medium text-accent">קידום אתרים בירושלים</a>
               {" "}או <a href={href("/contact/")} class="font-medium text-accent">בדיקת נראות חינם</a>.
             </>
           ) : (
             <>
-              <a href={href("/services/website-development/")} class="font-medium text-accent">Website development for Google and AI</a>
-              , <a href={href("/services/seo/")} class="font-medium text-accent">organic SEO for Google Search and Maps</a>
+              <a href={href("/services/seo/")} class="font-medium text-accent">organic SEO for Google Search and Maps</a>
+              , <a href={href("/services/website-development/")} class="font-medium text-accent">Website development for Google and AI</a>
               , <a href={href("/about/")} class="font-medium text-accent">about Optivox</a>
               , or <a href={href("/contact/")} class="font-medium text-accent">contact us for a free visibility audit</a>.
             </>

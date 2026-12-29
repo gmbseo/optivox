@@ -1,15 +1,15 @@
+import { brandName } from "@/config/brand";
 import { publicUrl } from "@/config/domains";
 import { addressLines, openingHours, site } from "@/config/site";
 import { areas } from "@/content/areas";
-import { googleMaps, googleMapsPath } from "@/content/google-maps";
-import { services } from "@/content/services";
+import { serviceListings } from "@/content/listings";
 import { type Lang } from "@/i18n";
 import { loadPosts } from "@/lib/blog";
 import { formatIsoDate } from "@/lib/reading";
 
 const summary = {
-  en: "Optivox is an Israeli agency that helps small and mid-sized businesses get found on Google Search, Google Maps and in AI answers (ChatGPT, Gemini, Perplexity, Google AI Overviews). Services: website development, SEO, and AI search optimization (GEO). Hebrew and English.",
-  he: "Optivox היא סוכנות ישראלית שעוזרת לעסקים קטנים ובינוניים להימצא בחיפוש של גוגל, בגוגל מפות ובתשובות של מנועי AI. שירותים: בניית אתרים, קידום אתרים בגוגל, קידום בגוגל מפות וקידום במנועי AI.",
+  en: "Optivox is an Israeli agency that helps small and mid-sized businesses get found on Google Search, Google Maps and in AI answers (ChatGPT, Gemini, Perplexity, Google AI Overviews). Services: SEO, AI search optimization (GEO), and website development. Hebrew and English.",
+  he: "Optivox קידום אתרים היא סוכנות ישראלית שעוזרת לעסקים קטנים ובינוניים להימצא בחיפוש של גוגל, בגוגל מפות ובתשובות של מנועי AI. שירותים: קידום אתרים בגוגל, קידום בגוגל מפות, קידום במנועי AI ובניית אתרים.",
 } satisfies Record<Lang, string>;
 
 const pages = {
@@ -24,7 +24,7 @@ function section(lang: Lang, heading: string): string[] {
     "",
     `- [${pages[lang].home}](${url("/")})`,
     `- [${pages[lang].services}](${url("/services/")})`,
-    ...services.map((s) => `- [${s.content[lang].name}](${url(`/services/${s.slug}/`)}): ${s.content[lang].short}`),
+    ...serviceListings(lang).map((item) => `- [${item.name}](${url(item.path)}): ${item.short}`),
     `- [${pages[lang].about}](${url("/about/")})`,
     `- [${pages[lang].contact}](${url("/contact/")})`,
     `- [${pages[lang].accessibility}](${url("/accessibility/")})`,
@@ -37,7 +37,7 @@ export async function llmsBody(): Promise<string> {
   const posts = await loadPosts();
   const url = (path: string) => publicUrl("he", path);
   const lines = [
-    `# ${site.name}`,
+    `# ${brandName}`,
     "",
     `> ${summary.en}`,
     "",
@@ -60,8 +60,6 @@ export async function llmsBody(): Promise<string> {
   }
 
   const hebrew = section("he", "עמודים (עברית)");
-  const aboutLine = hebrew.findIndex((line) => line.includes(`](${url("/about/")})`));
-  hebrew.splice(aboutLine, 0, `- [${googleMaps.name}](${url(googleMapsPath)}): ${googleMaps.short}`);
 
   lines.push(
     "",

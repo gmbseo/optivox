@@ -1,10 +1,10 @@
 ---
 import AddressLines from "@/components/AddressLines.astro";
 import GoogleFavorite from "@/components/GoogleFavorite.astro";
+import { logoAlt, siteName, socialProfiles } from "@/config/brand";
 import { site } from "@/config/site";
 import { areas } from "@/content/areas";
-import { googleMaps, googleMapsPath } from "@/content/google-maps";
-import { services } from "@/content/services";
+import { serviceListings } from "@/content/listings";
 import { localePath, type Lang } from "@/i18n";
 import { t } from "@/i18n/ui";
 
@@ -15,6 +15,9 @@ interface Props {
 const { lang } = Astro.props;
 const copy = t(lang);
 const href = (path: string) => localePath(lang, path);
+const listings = serviceListings(lang);
+const brand = siteName(lang);
+const socialLabel = lang === "he" ? "רשתות חברתיות" : "Social profiles";
 const year = new Date().getFullYear();
 const heading = "mb-1 text-sm font-semibold text-paper";
 const link = "w-fit text-sm text-paper/55 transition-colors hover:text-paper";
@@ -25,7 +28,7 @@ const col = "flex flex-col items-start gap-3 text-start";
   <div class="container-site grid grid-cols-2 gap-x-8 gap-y-10 py-16 lg:grid-cols-[1.6fr_1fr_1fr_1fr] lg:gap-12 lg:py-20">
     <div class="col-span-2 flex flex-col items-center gap-5 text-center lg:col-span-1 lg:items-start lg:text-start">
       <a href={href("/")} class="w-fit">
-        <img src="/logo_on_dark.webp" alt={`${site.name} logo`} width="1280" height="472" class="h-12 w-auto" loading="lazy" />
+        <img src="/logo_on_dark.webp" alt={logoAlt(lang)} width="1280" height="472" class="h-12 w-auto" loading="lazy" />
       </a>
       <p class="max-w-xs font-display text-xl font-semibold leading-snug text-paper/85 text-pretty">{copy.footer.tagline}</p>
       <a href={href("/contact/")} class="btn-primary px-5 py-2.5 text-sm">{copy.cta.audit}</a>
@@ -33,8 +36,7 @@ const col = "flex flex-col items-start gap-3 text-start";
 
     <div class={col}>
       <p class={heading}>{copy.footer.services}</p>
-      {services.map((s) => <a href={href(`/services/${s.slug}/`)} class={link}>{s.content[lang].name}</a>)}
-      {lang === "he" && <a href={href(googleMapsPath)} class={link}>{googleMaps.name}</a>}
+      {listings.map((item) => <a href={href(item.path)} class={link}>{item.name}</a>)}
     </div>
 
     <div class={col}>
@@ -53,6 +55,20 @@ const col = "flex flex-col items-start gap-3 text-start";
       {site.phone && <a href={`tel:${site.phone.replace(/[^\d+]/g, "")}`} class={link} dir="ltr">{site.phone}</a>}
       <p class="text-sm text-paper/55">{copy.footer.open247}</p>
       {site.whatsapp && <a href={`https://wa.me/${site.whatsapp}`} class={link} rel="noopener">WhatsApp</a>}
+      <nav class="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1" aria-label={socialLabel}>
+        {
+          socialProfiles.map((profile) => (
+            <a
+              href={profile.href}
+              class="inline-flex min-h-11 min-w-11 items-center justify-center px-1 text-xs text-paper/55 transition-colors hover:text-paper"
+              rel="me noopener"
+              target="_blank"
+            >
+              {profile.name}
+            </a>
+          ))
+        }
+      </nav>
       {
         site.googleBusinessProfile && (
           <div class="il-only flex flex-col gap-2">
@@ -66,8 +82,8 @@ const col = "flex flex-col items-start gap-3 text-start";
     </div>
   </div>
   <div class="border-t border-white/10">
-    <div class="container-site flex flex-col items-start gap-4 py-5 sm:flex-row sm:items-center sm:justify-between">
-      <p class="text-xs text-paper/45">© {year} {site.name}. {copy.footer.rights}</p>
+    <div class="container-site flex flex-col items-start gap-4 py-5 pb-36 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:pb-5">
+      <p class="text-xs text-paper/45">© {year} {brand}. {copy.footer.rights}</p>
       <GoogleFavorite lang={lang} placement="footer" />
     </div>
   </div>

@@ -6,7 +6,7 @@ type Faq = { q: string; a: string };
 export const googleMaps = {
   name: "קידום בגוגל מפות",
   short: "פרופיל עסק בגוגל עם קטגוריה, ביקורות ופרטים זהים לאתר.",
-  metaTitle: "קידום בגוגל מפות לעסקים | Optivox",
+  metaTitle: "קידום בגוגל מפות לעסקים | Optivox קידום אתרים",
   metaDescription:
     "קידום בגוגל מפות לעסקים מקומיים: קטגוריה, ביקורות, תמונות ופרטים זהים באתר וב-Google Business Profile. מתחילים בכרטיס עצמו, בלי הבטחת מקום.",
   eyebrow: "קידום אתרים מקומי",

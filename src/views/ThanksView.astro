@@ -1,5 +1,6 @@
 ---
 import Icon from "@/components/Icon.astro";
+import { brandName, shortBrandName } from "@/config/brand";
 import { localePath, type Lang } from "@/i18n";
 import { t } from "@/i18n/ui";
 import Base from "@/layouts/Base.astro";
@@ -52,12 +53,13 @@ const copy = {
   </section>
 </Base>
 
-<pre id="thanks-copy" hidden>{JSON.stringify({ contact: copy.contact, audit: copy.audit })}</pre>
+<pre id="thanks-copy" hidden>{JSON.stringify({ contact: copy.contact, audit: copy.audit, brand: lang === "he" ? brandName : shortBrandName })}</pre>
 
 <script>
   const copy = JSON.parse(document.getElementById("thanks-copy")?.textContent ?? "{}") as {
     contact?: { title: string; body: string };
     audit?: { title: string; body: string };
+    brand?: string;
   };
   const flow = new URLSearchParams(location.search).get("flow") === "audit" ? "audit" : "contact";
   const selected = copy[flow] ?? copy.contact;
@@ -65,5 +67,5 @@ const copy = {
   const body = document.querySelector("[data-thanks-body]");
   if (selected && title) title.textContent = selected.title;
   if (selected && body) body.textContent = selected.body;
-  if (selected) document.title = `${selected.title} | Optivox`;
+  if (selected) document.title = `${selected.title} | ${copy.brand ?? "Optivox"}`;
 </script>

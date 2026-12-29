@@ -10,6 +10,7 @@ import GoogleTagManager from "@/components/GoogleTagManager.astro";
 import GoogleTagManagerNoscript from "@/components/GoogleTagManagerNoscript.astro";
 import Header from "@/components/Header.astro";
 import Seo from "@/components/Seo.astro";
+import { siteName } from "@/config/brand";
 import { langMeta, type Lang } from "@/i18n";
 import { t } from "@/i18n/ui";
 import { buildPageGraph } from "@/lib/schema";
@@ -40,6 +41,8 @@ const graph = buildPageGraph(lang, jsonLd);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <GoogleFavoritesScript />
     <meta name="theme-color" content="#f6f2e7" />
+    <meta name="application-name" content={siteName(lang)} />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/icon.jpeg" type="image/jpeg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
