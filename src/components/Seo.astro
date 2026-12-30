@@ -1,5 +1,5 @@
 ---
-import { brandName, shortBrandName, siteName, titleHasBrand } from "@/config/brand";
+import { brandName, siteName, titleHasBrand } from "@/config/brand";
 import { publicUrl } from "@/config/domains";
 import { ogImageAlt, ogImagePath, ogImageSize } from "@/config/site";
 import { langMeta, type Lang } from "@/i18n";
@@ -18,8 +18,7 @@ interface Props {
 }
 
 const { lang, title, description, path, noindex = false, jsonLd, alternates } = Astro.props;
-const brandSuffix = lang === "he" ? brandName : shortBrandName;
-const fullTitle = titleHasBrand(title) ? title : `${title} | ${brandSuffix}`;
+const fullTitle = titleHasBrand(title) ? title : `${title} | ${brandName}`;
 const canonical = publicUrl(lang, path);
 const ogImage = new URL(ogImagePath(lang), `${publicUrl("he", "/")}`).toString();
 const imageAlt = ogImageAlt(lang);

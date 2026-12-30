@@ -37,7 +37,7 @@ export const services: Service[] = [
       he: {
         name: "בניית אתרים",
         short: "אתר מהיר וברור, שבנוי להימצא בגוגל ולהביא פניות.",
-        metaTitle: "בניית אתרים לעסקים שבנויים להימצא בגוגל | Optivox",
+        metaTitle: "בניית אתרים לעסקים שנמצאים בגוגל | Optivox קידום אתרים",
         metaDescription:
           "בניית אתרים לעסקים קטנים ובינוניים: אתר מהיר לנייד, בנוי לקידום בגוגל ובמנועי AI, עם דרך ברורה ליצור קשר. הדומיין והאתר נשארים שלכם.",
         eyebrow: "בניית אתרים",
@@ -123,7 +123,7 @@ export const services: Service[] = [
       en: {
         name: "Website development",
         short: "Fast, clear websites built to be found and to bring in enquiries.",
-        metaTitle: "Website development for Google and AI",
+        metaTitle: "Website development for Google and AI | Optivox קידום אתרים",
         metaDescription:
           "Websites for small and mid-sized businesses: fast, mobile-first, built for Google and AI search from day one, with a clear path to getting in touch.",
         eyebrow: "Website development",
@@ -216,7 +216,7 @@ export const services: Service[] = [
       he: {
         name: "קידום אתרים בגוגל",
         short: "להופיע גבוה בחיפוש ובגוגל מפות, כשמחפשים בדיוק את מה שאתם עושים.",
-        metaTitle: "קידום אתרים אורגני בגוגל ובגוגל מפות לעסקים | Optivox",
+        metaTitle: "קידום אתרים אורגני בגוגל ובמפות | Optivox קידום אתרים",
         metaDescription:
           "קידום אתרים אורגני לעסקים קטנים ובינוניים: מחקר חיפושים, SEO טכני, עמודי שירות ופרופיל בגוגל. דוח חודשי בשפה פשוטה, בלי הבטחת מקום.",
         eyebrow: "קידום בגוגל (SEO)",
@@ -334,7 +334,7 @@ export const services: Service[] = [
       en: {
         name: "SEO",
         short: "Rank on Google Search and Maps when people look for exactly what you do.",
-        metaTitle: "Organic SEO for Google Search and Google Maps",
+        metaTitle: "Organic SEO for Google and Maps | Optivox קידום אתרים",
         metaDescription:
           "Organic SEO for small and mid-sized businesses: keyword research, technical SEO, content, local SEO and Google Business Profile, with a monthly report.",
         eyebrow: "Search engine optimization",
@@ -521,7 +521,7 @@ export const services: Service[] = [
       en: {
         name: "AI search optimization",
         short: "Get recommended in ChatGPT, Gemini, Perplexity and Google AI Overviews.",
-        metaTitle: "AI search optimization (GEO) for ChatGPT",
+        metaTitle: "AI search optimization (GEO) | Optivox קידום אתרים",
         metaDescription:
           "GEO for businesses: we check what ChatGPT, Gemini, Perplexity and Google AI Overviews say about your market, then build what gets you recommended.",
         eyebrow: "AI search optimization (GEO)",

@@ -1,6 +1,6 @@
 import type { Lang } from "@/i18n";
 
-/** Official Israel-site brand. UAE keeps `site.name` ("Optivox"). */
+/** Official brand on both sites. "Optivox" is the alternateName only. */
 export const brandName = "Optivox קידום אתרים";
 export const shortBrandName = "Optivox";
 
@@ -11,16 +11,17 @@ export const socialProfiles = [
   { name: "Facebook", href: "https://www.facebook.com/optivox/" },
   { name: "YouTube", href: "https://www.youtube.com/@OptivoxGMB" },
   { name: "Pinterest", href: "https://www.pinterest.com/optivoxgmb/" },
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/optivox-manager-5a6a4b457/" },
 ] as const;
 
-export function siteName(lang: Lang): string {
-  return lang === "he" ? brandName : shortBrandName;
+export function siteName(_lang?: Lang): string {
+  return brandName;
 }
 
-export function logoAlt(lang: Lang): string {
-  return lang === "he" ? `${brandName} logo` : `${shortBrandName} logo`;
+export function logoAlt(_lang?: Lang): string {
+  return `${brandName} logo`;
 }
 
 export function titleHasBrand(title: string): boolean {
-  return title.includes(brandName) || title.includes(shortBrandName);
+  return title.includes(brandName);
 }

@@ -4,6 +4,7 @@ import GoogleFavorite from "@/components/GoogleFavorite.astro";
 import Faq from "@/components/Faq.astro";
 import Icon from "@/components/Icon.astro";
 import Prose from "@/components/Prose.astro";
+import { brandName } from "@/config/brand";
 import { googleMaps, googleMapsPath } from "@/content/google-maps";
 import { getService, type ServiceSlug } from "@/content/services";
 import type { BlogPost } from "@/lib/blog";
@@ -94,7 +95,7 @@ const alternates =
       <h1 class="mt-5 text-[2.6rem] leading-[1.06] sm:text-5xl">{post.data.title}</h1>
       <p class="mt-6 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
         <span>
-          נכתב על ידי <a href={href("/about/")} class="font-medium text-ink">Optivox</a>
+          נכתב על ידי <a href={href("/about/")} class="font-medium text-ink">{brandName}</a>
         </span>
         <span aria-hidden="true">·</span>
         <time datetime={published}>{formatHeDate(post.data.published)}</time>

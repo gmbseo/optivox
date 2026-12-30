@@ -57,6 +57,19 @@ for (const [urlPath, file, flags] of pages) {
   assert(!text.includes("@gmail") && !text.includes("optivox.manage"), `${file} publishes no email address`);
   assert(text.includes('"@type":["Organization","ProfessionalService"]') || text.includes('"@type": ["Organization", "ProfessionalService"]'), `${file} organization types`);
   assert(text.includes("https://optivox.co.il/"), `${file} sameAs links the Israel site`);
+  assert(text.includes('"name":"Optivox קידום אתרים"') || text.includes('"name": "Optivox קידום אתרים"'), `${file} schema name is the full brand`);
+  assert(text.includes('"alternateName":"Optivox"') || text.includes('"alternateName": "Optivox"'), `${file} schema alternateName is Optivox`);
+  assert(text.includes("https://www.linkedin.com/in/optivox-manager-5a6a4b457/"), `${file} links LinkedIn`);
+  assert(text.includes("https://x.com/OptivoxGMB"), `${file} links X`);
+  assert(text.includes("https://www.instagram.com/optivoxgmb/"), `${file} links Instagram`);
+  assert(text.includes("https://www.threads.com/@optivoxgmb"), `${file} links Threads`);
+  assert(text.includes("https://www.facebook.com/optivox/"), `${file} links Facebook`);
+  assert(text.includes("https://www.youtube.com/@OptivoxGMB"), `${file} links YouTube`);
+  assert(text.includes("https://www.pinterest.com/optivoxgmb/"), `${file} links Pinterest`);
+  assert(text.includes('property="og:site_name" content="Optivox קידום אתרים"'), `${file} og:site_name is the full brand`);
+  const pageTitle = text.match(/<title>([^<]*)<\/title>/)?.[1] ?? "";
+  assert(pageTitle.includes("Optivox קידום אתרים"), `${file} title uses the full brand (${pageTitle})`);
+  assert(text.includes("© ") && text.includes("Optivox קידום אתרים"), `${file} copyright uses the full brand`);
   assert(text.includes("Dubai") && text.includes("Abu Dhabi"), `${file} names Dubai and Abu Dhabi`);
   assert(text.includes('href="https://optivox.co.il/en/"'), `${file} footer links to Optivox Israel`);
   assert(text.includes("Optivox Israel"), `${file} labels the Israel site`);
@@ -150,6 +163,11 @@ for (const urlPath of ["/", "/about/", "/contact/", "/services/website-developme
   assert(!text.includes("mailto:") && !text.includes("@gmail"), `${file} publishes no email`);
   assert(!text.includes("WeWork") && !text.includes("055-245"), `${file} has no office address or phone`);
   assert(text.includes('"inLanguage":"ar"') || text.includes('"inLanguage": "ar"'), `${file} JSON-LD inLanguage ar`);
+  assert(text.includes('"name":"Optivox קידום אתרים"') || text.includes('"name": "Optivox קידום אתרים"'), `${file} schema name is the full brand`);
+  assert(text.includes("https://www.linkedin.com/in/optivox-manager-5a6a4b457/"), `${file} links LinkedIn`);
+  assert(text.includes('property="og:site_name" content="Optivox קידום אתרים"'), `${file} og:site_name is the full brand`);
+  const arTitle = text.match(/<title>([^<]*)<\/title>/)?.[1] ?? "";
+  assert(arTitle.includes("Optivox קידום אתרים"), `${file} title uses the full brand (${arTitle})`);
   assert(sitemap.includes(`https://optivox.io${arPath}`), `sitemap lists ${arPath}`);
   assertFavorites(text, file, "ar");
 }
@@ -181,6 +199,12 @@ for (const [urlPath, file, lang] of blogPages) {
     assert(text.includes('dir="ltr"'), `${file} is LTR`);
   }
   assert(sitemap.includes(`https://optivox.io${urlPath}`), `sitemap lists ${urlPath}`);
+  assert(text.includes("https://www.linkedin.com/in/optivox-manager-5a6a4b457/"), `${file} links LinkedIn`);
+  const blogTitle = text.match(/<title>([^<]*)<\/title>/)?.[1] ?? "";
+  assert(blogTitle.includes("Optivox קידום אתרים"), `${file} title uses the full brand (${blogTitle})`);
+  if (urlPath !== "/blog/" && urlPath !== "/ar/blog/") {
+    assert(text.includes(">Optivox קידום אתרים</a>"), `${file} byline uses the full brand`);
+  }
   assertFavorites(text, file, lang, urlPath !== "/blog/" && urlPath !== "/ar/blog/");
 }
 

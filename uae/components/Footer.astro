@@ -4,7 +4,7 @@ import { blogPosts } from "../content/blog";
 import { localize, services } from "../content/services";
 import { useUi } from "../content/ui";
 import { langFromPath, pageHref } from "../lib/i18n";
-import { brandName, israelEnglishUrl, whatsappHref } from "../lib/site";
+import { brandName, israelEnglishUrl, socialProfiles, whatsappHref } from "../lib/site";
 
 const lang = langFromPath(Astro.url.pathname);
 const ui = useUi(lang);
@@ -15,6 +15,7 @@ const heading = "mb-1 text-sm font-semibold text-paper";
 const link = "w-fit text-sm text-paper/55 transition-colors hover:text-paper";
 const col = "flex flex-col items-start gap-3 text-start";
 const whatsapp = whatsappHref();
+const socialLabel = lang === "ar" ? "حسابات التواصل" : "Social profiles";
 ---
 
 <footer class="border-t border-white/10 bg-black text-paper">
@@ -70,6 +71,20 @@ const whatsapp = whatsappHref();
       <a href={href("/contact/")} class={link}>{ui.footer.form}</a>
       {whatsapp && <a href={whatsapp} class={link}>{ui.footer.whatsapp}</a>}
       <p class="max-w-xs text-sm text-paper/45">{ui.footer.reach}</p>
+      <nav class="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1" aria-label={socialLabel}>
+        {
+          socialProfiles.map((profile) => (
+            <a
+              href={profile.href}
+              class="inline-flex min-h-11 min-w-11 items-center justify-center px-1 text-xs text-paper/55 transition-colors hover:text-paper"
+              rel="me noopener"
+              target="_blank"
+            >
+              {profile.name}
+            </a>
+          ))
+        }
+      </nav>
     </div>
   </div>
   <div class="border-t border-white/10">

@@ -7,6 +7,7 @@ import type { MarkdownLayoutProps } from "astro";
 import Base from "./Base.astro";
 import { pageHref } from "../lib/i18n";
 import { articleNode, breadcrumbNode, faqNode } from "../lib/schema";
+import { brandName } from "../lib/site";
 
 type FaqItem = { q: string; a: string };
 type Frontmatter = {
@@ -71,7 +72,7 @@ const aboutHref = pageHref("/about/", lang);
       <p class="mt-6 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
         <span>
           {lang === "ar" ? "بقلم" : "Written by"}
-          <a href={aboutHref} class="font-medium text-ink">Optivox</a>
+          <a href={aboutHref} class="font-medium text-ink">{brandName}</a>
         </span>
         <span aria-hidden="true">·</span>
         <time datetime={published}>{dateLabel}</time>

@@ -72,6 +72,12 @@ for (const path of html) {
     assert(text.includes('href="/blog/"'), `${path} links to the blog`);
   }
   assert(!text.includes("/services/local-seo/"), `${path} has no UAE local-seo route`);
+  assert(text.includes("https://www.linkedin.com/in/optivox-manager-5a6a4b457/"), `${path} links LinkedIn`);
+  assert(text.includes('property="og:site_name" content="Optivox קידום אתרים"'), `${path} og:site_name is the full brand`);
+  assert(text.includes("© ") && text.includes("Optivox קידום אתרים"), `${path} copyright uses the full brand`);
+  const pageTitle = text.match(/<title>([^<]*)<\/title>/)?.[1] ?? "";
+  assert(pageTitle.includes("Optivox קידום אתרים"), `${path} title uses the full brand (${pageTitle})`);
+  assert(!/\|\s*Optivox\s*$/.test(pageTitle), `${path} title does not end with short brand (${pageTitle})`);
 
   if (isEnglishHtml(path)) {
     assert(text.includes('href="https://optivox.io/"'), `${path} links to Optivox UAE`);
@@ -98,6 +104,9 @@ for (const path of html) {
     assert(text.includes('data-theme="light"'), `${path} article favorites button is light`);
     assert(text.includes("הוסיפו את האתר למועדפים"), `${path} article favorites caption`);
     assert((text.match(/google-favorites-btn/g) ?? []).length === 2, `${path} has footer and article buttons`);
+    assert(text.includes("נכתב על ידי"), `${path} has a byline`);
+    assert(text.includes(">Optivox קידום אתרים</a>"), `${path} byline uses the full brand`);
+    assert(text.includes('"name":"Optivox קידום אתרים"') || text.includes('"name": "Optivox קידום אתרים"'), `${path} article schema uses the full brand`);
   } else {
     assert(!text.includes('data-theme="light"'), `${path} keeps the light favorites button off non-articles`);
     assert((text.match(/google-favorites-btn/g) ?? []).length === 1, `${path} has one favorites button`);
