@@ -248,7 +248,7 @@ export const services: Service[] = [
     icon: "search",
     name: "SEO",
     short: "Organic search for the English queries your customers in the UAE actually type.",
-    metaTitle: "SEO for businesses in Dubai and the UAE",
+    metaTitle: "SEO for businesses in Dubai",
     metaDescription:
       "SEO for businesses in Dubai, Abu Dhabi and the wider UAE. Pages written for real searches and judged by enquiries, without a promise of first place.",
     eyebrow: "SEO",

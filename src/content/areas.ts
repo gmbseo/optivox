@@ -24,7 +24,7 @@ export const areas: AreaPage[] = [
     slug: "tel-aviv",
     path: "/areas/tel-aviv/",
     nav: "קידום אתרים בתל אביב",
-    metaTitle: "קידום אתרים בתל אביב | Optivox",
+    metaTitle: "קידום אתרים בתל אביב | Optivox קידום אתרים",
     metaDescription:
       "קידום אתרים בתל אביב לעסק עם כתובת אמיתית או אזור שירות אמיתי: פרופיל בגוגל מפות ועמוד שירות אחד. בלי עמוד דל לכל שכונה ובלי הבטחת מקום.",
     eyebrow: "תל אביב-יפו",
@@ -135,7 +135,7 @@ export const areas: AreaPage[] = [
     slug: "center",
     path: "/areas/center/",
     nav: "קידום אתרים במרכז",
-    metaTitle: "קידום אתרים במרכז | Optivox",
+    metaTitle: "קידום אתרים במרכז | Optivox קידום אתרים",
     metaDescription:
       "קידום אתרים במרכז לעסק שמשרת כמה ערים בגוש דן: פרופיל אחד, אזור שירות אמיתי ואתר שמפרט לאן מגיעים. בלי עמוד זהה לכל עיר ובלי הבטחת מקום.",
     eyebrow: "גוש דן והמרכז",
@@ -240,7 +240,7 @@ export const areas: AreaPage[] = [
     slug: "jerusalem",
     path: "/areas/jerusalem/",
     nav: "קידום אתרים בירושלים",
-    metaTitle: "קידום אתרים בירושלים | Optivox",
+    metaTitle: "קידום אתרים בירושלים | Optivox קידום אתרים",
     metaDescription:
       "קידום אתרים בירושלים לעסק עם כתובת או אזור שירות בעיר: פרופיל בגוגל, עמוד שירות, ושכונות רק כשיש מה לומר. בלי פרופיל מתל אביב ובלי הבטחת מקום.",
     eyebrow: "ירושלים",

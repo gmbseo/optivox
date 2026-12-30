@@ -2,7 +2,7 @@
 layout: ../../layouts/BlogArticle.astro
 lang: en
 title: "Google's new guidance for showing up in AI Overviews and AI Mode (December 2026)"
-metaTitle: "Google's AI Overviews guidance | Optivox"
+metaTitle: "Google's AI Overviews guidance | Optivox קידום אתרים"
 description: "Google says AI Overviews and AI Mode are still SEO. The December 2026 tips, the official guide, and what llms.txt does not do."
 published: 2026-12-10
 path: /blog/google-ai-search-guidance-2026/

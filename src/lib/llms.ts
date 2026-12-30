@@ -8,7 +8,7 @@ import { loadPosts } from "@/lib/blog";
 import { formatIsoDate } from "@/lib/reading";
 
 const summary = {
-  en: "Optivox is an Israeli agency that helps small and mid-sized businesses get found on Google Search, Google Maps and in AI answers (ChatGPT, Gemini, Perplexity, Google AI Overviews). Services: SEO, AI search optimization (GEO), and website development. Hebrew and English.",
+  en: "Optivox קידום אתרים is an Israeli agency that helps small and mid-sized businesses get found on Google Search, Google Maps and in AI answers (ChatGPT, Gemini, Perplexity, Google AI Overviews). Services: SEO, AI search optimization (GEO), and website development. Hebrew and English.",
   he: "Optivox קידום אתרים היא סוכנות ישראלית שעוזרת לעסקים קטנים ובינוניים להימצא בחיפוש של גוגל, בגוגל מפות ובתשובות של מנועי AI. שירותים: קידום אתרים בגוגל, קידום בגוגל מפות, קידום במנועי AI ובניית אתרים.",
 } satisfies Record<Lang, string>;
 

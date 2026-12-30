@@ -5,7 +5,7 @@ import { israelEnglishUrl, israelSiteUrl, uaeUrl, whatsappHref } from "../lib/si
 
 export const GET: APIRoute = () => {
   const lines = [
-    "# Optivox",
+    "# Optivox קידום אתרים",
     "",
     "> Optivox.io is the English site of Optivox for the UAE. The same company publishes optivox.co.il for Israel. These are different pages for different markets, not translations of each other.",
     "",

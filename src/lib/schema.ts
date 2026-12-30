@@ -166,8 +166,8 @@ export function articleNode(
       width: ogImageSize.width,
       height: ogImageSize.height,
     },
-    author: { "@id": organizationId() },
-    publisher: { "@id": organizationId() },
+    author: { "@type": "Organization", "@id": organizationId(), name: brandName },
+    publisher: { "@type": "Organization", "@id": organizationId(), name: brandName },
     isPartOf: { "@id": `${publicUrl(lang, "/blog/")}#blog` },
   };
 }
@@ -190,8 +190,8 @@ export function blogNode(
       headline: post.title,
       url: publicUrl(lang, post.path),
       datePublished: post.published,
-      author: { "@id": organizationId() },
-      publisher: { "@id": organizationId() },
+      author: { "@type": "Organization", "@id": organizationId(), name: brandName },
+      publisher: { "@type": "Organization", "@id": organizationId(), name: brandName },
     })),
   };
 }

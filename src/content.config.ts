@@ -9,7 +9,10 @@ const blog = defineCollection({
     metaTitle: z
       .string()
       .max(60)
-      .refine((value) => value.includes("Optivox"), "metaTitle must include Optivox so the title tag is not extended"),
+      .refine(
+        (value) => value.includes("Optivox קידום אתרים"),
+        "metaTitle must include Optivox קידום אתרים so the title tag is not extended",
+      ),
     description: z.string().min(1).max(155),
     published: z.coerce.date(),
     updated: z.coerce.date().optional(),

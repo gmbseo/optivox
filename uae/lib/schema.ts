@@ -1,4 +1,4 @@
-import { brandName, israelSiteUrl, logoPath, ogImagePath, uaeOrigin, uaeUrl } from "./site";
+import { alternateBrandName, brandName, israelSiteUrl, logoPath, ogImagePath, socialProfiles, uaeOrigin, uaeUrl } from "./site";
 
 type Json = Record<string, unknown>;
 
@@ -37,6 +37,7 @@ export function organizationNode(lang: "en" | "ar" = "en"): Json {
     "@type": ["Organization", "ProfessionalService"],
     "@id": organizationId(),
     name: brandName,
+    alternateName: alternateBrandName,
     url: `${uaeOrigin()}/`,
     logo: {
       "@type": "ImageObject",
@@ -58,7 +59,7 @@ export function organizationNode(lang: "en" | "ar" = "en"): Json {
         : "Optivox designs and builds websites and works on SEO, local SEO and AI search for businesses in Dubai, Abu Dhabi and the wider UAE, including Israeli companies expanding there.",
     areaServed,
     knowsLanguage: ["en", "he"],
-    sameAs: [israelSiteUrl],
+    sameAs: [israelSiteUrl, ...socialProfiles.map((profile) => profile.href)],
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer service",
@@ -74,6 +75,7 @@ export function websiteNode(lang: "en" | "ar" = "en"): Json {
     "@type": "WebSite",
     "@id": websiteId(),
     name: brandName,
+    alternateName: alternateBrandName,
     url: lang === "ar" ? uaeUrl("/ar/") : `${uaeOrigin()}/`,
     inLanguage: lang,
     publisher: { "@id": organizationId() },
@@ -151,8 +153,8 @@ export function articleNode(article: {
       width: 1200,
       height: 630,
     },
-    author: { "@id": organizationId() },
-    publisher: { "@id": organizationId() },
+    author: { "@type": "Organization", "@id": organizationId(), name: brandName },
+    publisher: { "@type": "Organization", "@id": organizationId(), name: brandName },
   };
 }
 

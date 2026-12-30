@@ -29,8 +29,9 @@ const links = [
 
 <header class="sticky top-0 z-50 border-b border-[#e2ddcf]/60 bg-nav">
   <div class="container-site flex h-16 items-center justify-between gap-4 lg:h-[4.8rem]">
-    <a href={href("/")} class="flex shrink-0 items-center">
+    <a href={href("/")} class="flex min-w-0 shrink items-center gap-2">
       <img src={logoPath} alt={lang === "ar" ? `شعار ${brandName}` : `${brandName} logo`} width="1280" height="472" class="h-11 w-auto lg:h-14" fetchpriority="high" />
+      <span class="hidden font-display text-sm font-semibold text-foreground lg:flex">{brandName}</span>
     </a>
 
     <nav class="hidden items-center gap-1 lg:flex" aria-label={ui.nav.main}>
@@ -102,7 +103,10 @@ const links = [
     data-menu
   >
     <div class="flex h-16 items-center justify-between border-b border-border bg-nav px-4">
-      <img src={logoPath} alt={lang === "ar" ? `شعار ${brandName}` : `${brandName} logo`} width="1280" height="472" class="h-9 w-auto" />
+      <span class="flex min-w-0 items-center gap-2">
+        <img src={logoPath} alt={lang === "ar" ? `شعار ${brandName}` : `${brandName} logo`} width="1280" height="472" class="h-9 w-auto" />
+        <span class="font-display text-sm font-semibold text-foreground">{brandName}</span>
+      </span>
       <button
         type="button"
         class="inline-flex size-10 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground"
