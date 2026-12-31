@@ -47,7 +47,7 @@ export const site: SiteConfig = {
   phone: "055-245-2289",
   phoneInternational: "+972-55-245-2289",
   whatsapp: "972552452289",
-  googleBusinessProfile: "https://www.google.com/maps?cid=6483451931506385252",
+  googleBusinessProfile: "https://www.google.com/maps?cid=3238501502209971308",
   address: {
     building: "WeWork Midtown",
     street: {
